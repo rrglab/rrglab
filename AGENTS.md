@@ -9,3 +9,5 @@ This repository only publishes navigation. It is not a runtime, tool authority, 
 5. Report the revision, command, outcome, and known gaps. Missing evidence is unknown, not a pass. A GitHub release does not establish production readiness, interoperability, permission or certification.
 
 See [CATALOG.md](CATALOG.md) for project groups, human entry links and known limitations. [llms.txt](llms.txt) gives a compact text entry.
+
+If the raw host is blocked, read [projects.json in the GitHub file view](https://github.com/rrglab/rrglab/blob/main/projects.json) or use the [Contents API fallback and pinned examples](VERIFY.md).

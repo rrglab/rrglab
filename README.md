@@ -4,9 +4,15 @@ We build tools to help teams **run AI with explicit authority, verify the result
 
 The public collection is a set of separately licensed tools, contracts and experiments. It is **not** one hosted platform or a claim that the components are integrated, certified or production-ready.
 
-[Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Machine-readable catalogue](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json)
+[Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
-## Start with a job
+## Try one verified starting point
+
+- **Verify a local result:** [Quality Factory Lite, one synthetic test and receipt](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt).
+- **Check the signed reference:** [HEIMEL v0.2.0, 79 reference vectors](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference).
+- **Try the idea in a browser:** [Proposal is not permission](https://github.com/rrglab/rrglab/tree/main/demos/governance), a synthetic, offline demonstration.
+
+## Browse by job
 
 | I need to… | Start here | Know the boundary |
 | --- | --- | --- |
@@ -30,7 +36,7 @@ The public collection is a set of separately licensed tools, contracts and exper
 
 ## Start as an agent
 
-1. Read [the public entry guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) or [`llms.txt`](https://raw.githubusercontent.com/rrglab/rrglab/main/llms.txt). Select a project by job and limit in [`projects.json`](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json).
+1. Read [the public entry guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) or [`llms.txt` on GitHub](https://github.com/rrglab/rrglab/blob/main/llms.txt). Select a project by job and limit in [`projects.json` on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json). If the raw host is blocked, use the GitHub file view or [Contents API instructions](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#fetch-the-catalogue-without-the-raw-host).
 2. Read the repository’s **README** and **AGENTS.md** on its default branch. For reproducible results, pin **the release commit** and use that revision’s start guide; main may be ahead.
 3. Prefer documented local tests or synthetic examples first. Ask the operator before sending private data to a service, making metered requests, changing infrastructure, or acting outside agreed scope.
 
