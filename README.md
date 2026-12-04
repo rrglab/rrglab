@@ -2,13 +2,21 @@
 
 <a href="https://reht.dev/"><img src="assets/reht-logo.svg" width="176" alt="REHT logo"></a>
 
+**Your Imagination, Realized.**
+
 We build tools to help teams **run AI with explicit authority, verify the results, and retain what they learn** without tying their work to a single model provider. We treat model capacity as an input. The longer-lived value is the evidence, workflows and capabilities a team can govern and reuse.
 
 The public collection is a set of separately licensed tools, contracts and experiments. It is **not** one hosted platform or a claim that the components are integrated, certified or production-ready.
 
 [REHT website](https://reht.dev/) · [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
-## The agent says “done.” What can you prove?
+## Start here
+
+1. **Verify a result.** [Did the right version reach a website?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check) · [Did a local test run at the right commit?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [Does an existing receipt chain verify?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#veritas--verify-an-existing-receipt-chain).
+2. **Check the authority boundary.** [HEIMEL v0.2.0](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference) has 79 public conformance vectors. It is a reference, not production enforcement.
+3. **Try an offline demo.** [Proposal is not permission](https://github.com/rrglab/rrglab/blob/main/demos/governance/index.html) · [What happens if a key supplier goes down?](https://github.com/rrglab/rrglab/blob/main/demos/sovereignty/index.html). Choose **Download raw file** on GitHub and open the HTML in your browser. No account, server, or API key is needed to run either demo locally.
+
+### Demo: The agent says “done.” What can you prove?
 
 **Run one trusted local test → get a receipt → check what it actually says.**
 
@@ -21,12 +29,6 @@ The public collection is a set of separately licensed tools, contracts and exper
 [Run the same example without an API key](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [See the example receipt](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#example-receipt)
 
 This is local evidence for one test. It does not say the whole change is correct or safe to ship, and it is not an independent attestation. Veritas is a separate tool for compatible evidence chains, not the next step in this recipe.
-
-## Start here
-
-1. **Verify a result.** [Did the right version reach a website?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check) · [Did a local test run at the right commit?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [Does an existing receipt chain verify?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#veritas--verify-an-existing-receipt-chain).
-2. **Check the authority boundary.** [HEIMEL v0.2.0](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference) has 79 public conformance vectors. It is a reference, not production enforcement.
-3. **Try an offline demo.** [Proposal is not permission](https://github.com/rrglab/rrglab/blob/main/demos/governance/index.html) · [What happens if a key supplier goes down?](https://github.com/rrglab/rrglab/blob/main/demos/sovereignty/index.html). Choose **Download raw file** on GitHub and open the HTML in your browser. No account, server, or API key is needed to run either demo locally.
 
 <details>
 <summary>Check a website instead: Site Release Check v0.1.0</summary>
