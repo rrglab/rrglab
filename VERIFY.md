@@ -46,12 +46,17 @@ This checks the pinned release against local fixtures. It does not attest to any
 ### Quality Factory Lite · get one receipt
 
 **Observed on 2026-12-04:** PASS: one synthetic test, no skips, receipt names the fixture commit.
-The target is a synthetic one-test repository, not the verifier’s own full suite. The trusted-source flag does not sandbox code.
+The target is a synthetic one-test repository, not the verifier’s own full suite. The trusted-source flag does not sandbox code. The example prints the result, target commit and output digest, then removes the temporary checkout, fixture and raw receipt. A Quality Factory Lite receipt is not a Veritas ledger: the current Veritas CLI does not verify it directly.
 
 ```sh
+(
 set -eu
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+export TMPDIR="$work" HOME="$work"
 export GIT_CONFIG_NOSYSTEM=1
-git clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/pr-verification-lab.git verifier
+GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/pr-verification-lab.git verifier
 test "$(git -C verifier rev-parse HEAD)" = 4b4862905186a945e0a7e00f605d6e0ceaba060c
 git init -q --object-format=sha1 fixture
 mkdir fixture/tests
@@ -71,8 +76,9 @@ import json, sys
 r = json.load(open("receipt.json"))
 assert r["result"] == "PASS" and r["target_sha"] == sys.argv[1]
 assert r["tests_reported"] == 1 and r["skipped_reported"] == 0
-print("PASS: one synthetic test at the expected target commit.")
+print(json.dumps({k:r[k] for k in ("result","target_sha","tests_reported","skipped_reported","output_sha256")}, indent=2))
 PY
+)
 ```
 
 ### Veritas · verify an existing receipt chain
