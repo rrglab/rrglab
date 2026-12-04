@@ -193,3 +193,27 @@ Use Git and Node.js 20+ and npm. GitHub access is needed to fetch the pinned sou
 ```
 
 Maintainer replay, 4 December 2026: 12/12 passed on Node.js 22.23.3. The synthetic 100-run example returned JSON with a comparison and suggested next tests.
+
+## UI/UX Verifier
+
+Use Git, Python 3.11+ with venv, and a machine with the Chromium system libraries. Setup fetches the source, public Python packages, and the Playwright browser. The checks run a trusted synthetic candidate locally and do not need credentials. This is not a full accessibility audit or an untrusted-code sandbox. The disposable directory, including generated screenshots and receipts, is removed at exit.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/uiux-verifier.git source
+  test "$(git -C source rev-parse HEAD)" = 8324b0a678e57ef6555567805ceb8f809c665878
+  cd source
+  export HOME="$work" TMPDIR="$work" PLAYWRIGHT_BROWSERS_PATH="$work/browser" PIP_NO_CACHE_DIR=1
+  python3 -m venv "$work/venv"
+  "$work/venv/bin/python" -m pip install .
+  "$work/venv/bin/python" -m playwright install chromium
+  "$work/venv/bin/python" -m unittest discover -s tests -v
+  "$work/venv/bin/python" -m uiux_verify demo "$work/demo"
+)
+```
+
+Maintainer replay, 4 December 2026: 11/11 tests passed with Playwright 1.62.0. The synthetic browser demo returned passed=true at 390, 768 and 1440 px, with one screenshot per width and a receipt.

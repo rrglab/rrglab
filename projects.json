@@ -335,6 +335,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "8324b0a678e57ef6555567805ceb8f809c665878",
+        "run_in": "new disposable POSIX shell with Git, Python 3.11+ (venv), and Chromium system libraries",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/uiux-verifier.git source\n  test \"$(git -C source rev-parse HEAD)\" = 8324b0a678e57ef6555567805ceb8f809c665878\n  cd source\n  export HOME=\"$work\" TMPDIR=\"$work\" PLAYWRIGHT_BROWSERS_PATH=\"$work/browser\" PIP_NO_CACHE_DIR=1\n  python3 -m venv \"$work/venv\"\n  \"$work/venv/bin/python\" -m pip install .\n  \"$work/venv/bin/python\" -m playwright install chromium\n  \"$work/venv/bin/python\" -m unittest discover -s tests -v\n  \"$work/venv/bin/python\" -m uiux_verify demo \"$work/demo\"\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "11/11 tests passed with Playwright 1.62.0. The synthetic browser demo returned passed=true at 390, 768 and 1440 px, with one screenshot per width and a receipt.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
