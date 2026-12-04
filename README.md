@@ -8,6 +8,20 @@ The public collection is a set of separately licensed tools, contracts and exper
 
 [REHT website](https://reht.dev/) · [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
+## The agent says “done.” What can you prove?
+
+**Run one trusted local test → get a receipt → check what it actually says.**
+
+| In one synthetic run | What the receipt records |
+| --- | --- |
+| **PASS** | 1 test passed, 0 skipped. |
+| **Which code?** | Fixture commit `a5898d7`, not whatever is on main. |
+| **Which output?** | A SHA-256 digest of the output, not a copy of the log. |
+
+[Run the same example without an API key](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [See the example receipt](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#example-receipt)
+
+This is local evidence for one test. It does not say the whole change is correct or safe to ship, and it is not an independent attestation. Veritas is a separate tool for compatible evidence chains, not the next step in this recipe.
+
 ## Start here
 
 1. **Verify a result.** [Did the right version reach a website?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check) · [Did a local test run at the right commit?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [Does an existing receipt chain verify?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#veritas--verify-an-existing-receipt-chain).
@@ -15,7 +29,7 @@ The public collection is a set of separately licensed tools, contracts and exper
 3. **Try an offline demo.** [Proposal is not permission](https://github.com/rrglab/rrglab/blob/main/demos/governance/index.html) · [What happens if a key supplier goes down?](https://github.com/rrglab/rrglab/blob/main/demos/sovereignty/index.html). Choose **Download raw file** on GitHub and open the HTML in your browser. No account, server, or API key is needed to run either demo locally.
 
 <details>
-<summary>Run the first check now: Site Release Check v0.1.0</summary>
+<summary>Check a website instead: Site Release Check v0.1.0</summary>
 
 Requires Git, Node.js 18+ and npm. GitHub access is needed to fetch source; the 9 tests run on local fixtures, without API keys.
 

@@ -81,6 +81,20 @@ PY
 )
 ```
 
+#### Example receipt
+
+These are the five fields printed by the recipe in one synthetic run on 4 December 2026. The fixture commit and output digest may differ on another run; the recipe checks that the receipt identifies the commit it actually used.
+
+```json
+{
+  "result": "PASS",
+  "target_sha": "a5898d7feb176e5ad4e711ac4a4d60d0a4b593cb",
+  "tests_reported": 1,
+  "skipped_reported": 0,
+  "output_sha256": "c1b62dafbd5c9d9f9b8214c458685cd93b45a8655dd635df52d0b58a19083c87"
+}
+```
+
 ### Veritas · verify an existing receipt chain
 
 **Observed on 2026-12-04:** 162 tests passed; the CLI verified a two-entry synthetic receipt chain. GitHub and package-index access are needed for setup; there are no model credentials or hosted verification calls. This verifies chain consistency, not that the recorded events are true or that an unanchored chain is complete.
