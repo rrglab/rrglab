@@ -114,6 +114,30 @@ python3 conformance/verify_public_release.py
 python3 conformance/run_conformance.py --adapter "python3 reference/adapter.py" --implementation "heimel-public-reference-adapter/0.2.0" --configuration-digest dce8fdff9757e9092583d45b7d3a8f2b139532d838332fcc974e84a971e4a870 --output reference-report.json
 ```
 
+#### Optional formal-model replay with TLC v1.8.0
+
+The original TLC download still returns HTTP 404. The following is a **separate replay** of the unchanged models and configurations in HEIMEL v0.2.0 using the official [TLC v1.8.0 artifact](https://github.com/tlaplus/tlaplus/releases/tag/v1.8.0), not a reproduction of the original toolchain. On 2026-12-04, Java 21 and this JAR produced no model-checking errors, with 20,384 distinct states for ConsequenceBoundary and 85,617 for AuthorityConfinement. This verifies the supplied finite configurations, not the deployed implementation.
+
+Requires Git, curl, Java 21 and sha256sum. The network is used for downloads, not for model checking.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  git clone -q --depth 1 --branch v0.2.0 https://github.com/Heimel-open/Heimel-.git heimel
+  test "$(git -C heimel rev-parse HEAD)" = 456e16935ac2cf0b4f47bc1343b5663cad240dea
+  curl -fsSL https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar -o tla2tools.jar
+  echo '05d7411488abe0abaa2a9f6c8cbb2a1cfa5003e25775b3b8e4c80999bb32f63e  tla2tools.jar' | sha256sum -c
+  cd heimel/spec/formal
+  for name in ConsequenceBoundary AuthorityConfinement; do
+    java -Djava.io.tmpdir="$work" -Xmx256m -XX:+UseParallelGC \
+      -cp "$work/tla2tools.jar" tlc2.TLC -workers 2 -cleanup "$name.tla" -config "$name.cfg"
+  done
+)
+```
+
 ### Hermes Unlimited · test the public beta
 
 **Observed on 2026-12-04:** 133 tests and 48 subtests passed; 10 optional browser/host/live checks skipped.
