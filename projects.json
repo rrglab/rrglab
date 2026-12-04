@@ -540,6 +540,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "e03fe8513f539fa99132fc0e0ff85b2364ed89d3",
+        "run_in": "new disposable POSIX shell with Git and Node.js 18+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/captains-bridge.git source\n  test \"$(git -C source rev-parse HEAD)\" = e03fe8513f539fa99132fc0e0ff85b2364ed89d3\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "15/15 tests passed on Node.js 22.23.3; the synthetic inventory check passed.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -695,6 +707,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "5581f27ce061e6fdad6f25699a28594c32fa06eb",
+        "run_in": "new disposable POSIX shell with Git and Node.js 18+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/varde.git source\n  test \"$(git -C source rev-parse HEAD)\" = 5581f27ce061e6fdad6f25699a28594c32fa06eb\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" node examples/demo.mjs\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "16/16 tests passed on Node.js 22.23.3. The demo reported COMPLETE coverage and READY context, with execution_authorized: false.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {

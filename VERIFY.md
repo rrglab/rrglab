@@ -323,3 +323,42 @@ Use Git and Python 3.11+. After fetching the source, this check only renders the
 ```
 
 Maintainer replay, 4 December 2026: 10/10 passed on Python 3.12.3; the synthetic allowlisted flow returned ALLOW and the other returned DENY.
+
+## Captain’s Bridge
+
+Use Git and Node.js 18+ (npm). GitHub access is needed to acquire the source; no package installation or model credentials are needed. The public registry resolves declared tool requirements against explicit inventory. This check exercises local fixtures; it does not authorize a plan, dispatch agents, or connect to live tools.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/captains-bridge.git source
+  test "$(git -C source rev-parse HEAD)" = e03fe8513f539fa99132fc0e0ff85b2364ed89d3
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+)
+```
+
+Maintainer replay, 4 December 2026: 15/15 tests passed on Node.js 22.23.3; the synthetic inventory check passed.
+
+## Varde
+
+Use Git and Node.js 18+ (npm). GitHub access is needed to acquire the source; no package installation or model credentials are needed. The public toolkit packages and recovers task context. This check runs local tests and the bundled example; it does not demonstrate continued execution across worker replacements or authorize execution.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/varde.git source
+  test "$(git -C source rev-parse HEAD)" = 5581f27ce061e6fdad6f25699a28594c32fa06eb
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" node examples/demo.mjs
+)
+```
+
+Maintainer replay, 4 December 2026: 16/16 tests passed on Node.js 22.23.3. The demo reported COMPLETE coverage and READY context, with execution_authorized: false.
