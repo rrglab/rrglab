@@ -275,6 +275,18 @@
         "repository": "https://github.com/rrglab/site-release-check"
       },
       "start_note": "Use the default-branch AGENTS.md for current operator guidance. Start with the offline tests before any live readback.",
+      "quick_check": {
+        "commit": "229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b",
+        "run_in": "new disposable POSIX shell with Git and Node.js 18+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/site-release-check.git checker\n  test \"$(git -C checker rev-parse HEAD)\" = 229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b\n  cd checker\n  env -i PATH=\"$PATH\" HOME=\"$work\" npm test\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "9/9 local fixture tests passed, zero skips, on Node.js 24.22.3. The stale-content fixture is rejected even with HTTP 200.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
+      },
       "model_access": {
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
