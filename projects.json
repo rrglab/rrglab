@@ -1444,21 +1444,27 @@
       "id": "sovereignty-dependency-resilience",
       "title": "Sovereignty: dependency resilience",
       "kind": "offline_synthetic_demo",
-      "guide": "https://github.com/rrglab/rrglab/tree/main/demos/sovereignty",
-      "download": "https://raw.githubusercontent.com/rrglab/rrglab/main/demos/sovereignty/index.html",
+      "guide": "https://github.com/rrglab/rrglab/tree/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/sovereignty",
+      "download": "https://raw.githubusercontent.com/rrglab/rrglab/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/sovereignty/index.html",
       "network_required": false,
       "local_verification": "node --test demos/sovereignty/test.mjs",
-      "scope": "A dependency and fallback example using fixtures only; no live scanner or private delivery components."
+      "scope": "A dependency and fallback example using fixtures only; no live scanner or private delivery components.",
+      "source_commit": "553148db2978a5aabd01aa66d6eb34015d5cc24a",
+      "download_sha256": "81dcaa9d39fbd2fb06cd3c09522a4112b504a84466d97a35bb64b3d915854e92",
+      "verification_guide": "https://github.com/rrglab/rrglab/blob/main/VERIFY.md#offline-demos"
     },
     {
       "id": "proposal-is-not-permission",
       "title": "Proposal is not permission",
       "kind": "offline_synthetic_demo",
-      "guide": "https://github.com/rrglab/rrglab/tree/main/demos/governance",
-      "download": "https://raw.githubusercontent.com/rrglab/rrglab/main/demos/governance/index.html",
+      "guide": "https://github.com/rrglab/rrglab/tree/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/governance",
+      "download": "https://raw.githubusercontent.com/rrglab/rrglab/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/governance/index.html",
       "network_required": false,
       "local_verification": "node --test demos/governance/test.mjs",
-      "scope": "Fictional proposal, exact match, changed recipient and revocation. No execution, authorization or conformance."
+      "scope": "Fictional proposal, exact match, changed recipient and revocation. No execution, authorization or conformance.",
+      "source_commit": "553148db2978a5aabd01aa66d6eb34015d5cc24a",
+      "download_sha256": "2642cca74027e08d58f6ffbfa082af7b6075d1c22d2895eba48b60be82d39fc9",
+      "verification_guide": "https://github.com/rrglab/rrglab/blob/main/VERIFY.md#offline-demos"
     }
   ],
   "methods": [

@@ -217,3 +217,25 @@ Use Git, Python 3.11+ with venv, and a machine with the Chromium system librarie
 ```
 
 Maintainer replay, 4 December 2026: 11/11 tests passed with Playwright 1.62.0. The synthetic browser demo returned passed=true at 390, 768 and 1440 px, with one screenshot per width and a receipt.
+
+## Offline demos
+
+Download the HTML at the pinned revision using GitHub's **Download raw file** action, and open it locally: [Sovereignty dependency resilience](https://github.com/rrglab/rrglab/blob/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/sovereignty/index.html) or [Proposal is not permission](https://github.com/rrglab/rrglab/blob/553148db2978a5aabd01aa66d6eb34015d5cc24a/demos/governance/index.html). The [machine-readable catalogue](projects.json) records SHA-256 for both HTML files. Runtime is offline; source acquisition requires GitHub access.
+
+To replay the synthetic fixture and UI-handler tests, use Git and Node.js:
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  git init -q
+  GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch -q --depth 1 https://github.com/rrglab/rrglab.git 553148db2978a5aabd01aa66d6eb34015d5cc24a
+  git -c advice.detachedHead=false checkout -q --detach FETCH_HEAD
+  test "$(git rev-parse HEAD)" = 553148db2978a5aabd01aa66d6eb34015d5cc24a
+  env -i HOME="$work" PATH="$PATH" TMPDIR="$work" node --test demos/sovereignty/test.mjs demos/governance/test.mjs
+)
+```
+
+Maintainer replay, 4 December 2026: 15/15 on Node.js 22.23.3, zero skips. This replay does not start a browser, scan dependencies or authorize real actions.
