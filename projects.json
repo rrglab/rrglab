@@ -74,6 +74,11 @@
         "observed_on": "2026-12-04",
         "observed_result": "Detached signature and payload verified; 79/79 public reference vectors passed.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -100,6 +105,11 @@
         "source_start": "https://github.com/rrglab/reht-standard/blob/0d97bada5d2823712ac1c61f0f2a27756dc5b587/README.md",
         "agent_instructions": "https://github.com/rrglab/reht-standard/blob/0d97bada5d2823712ac1c61f0f2a27756dc5b587/AGENTS.md",
         "repository": "https://github.com/rrglab/reht-standard"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -126,6 +136,11 @@
         "source_start": "https://github.com/rrglab/racs/blob/0a455cdfd059bf79050bb307b87fe0e0a9e5d631/README.md",
         "agent_instructions": "https://github.com/rrglab/racs/blob/0a455cdfd059bf79050bb307b87fe0e0a9e5d631/AGENTS.md",
         "repository": "https://github.com/rrglab/racs"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -152,6 +167,11 @@
         "source_start": "https://github.com/rrglab/jackets/blob/8a47507d1eed9669f734e32cceb23a9fce990f3f/README.md",
         "agent_instructions": "https://github.com/rrglab/jackets/blob/8a47507d1eed9669f734e32cceb23a9fce990f3f/AGENTS.md",
         "repository": "https://github.com/rrglab/jackets"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -178,6 +198,11 @@
         "source_start": "https://github.com/rrglab/veritas/blob/e7c8682abe42cff10fb003e1ec0cb198b2e65199/README.md",
         "agent_instructions": "https://github.com/rrglab/veritas/blob/e7c8682abe42cff10fb003e1ec0cb198b2e65199/AGENTS.md",
         "repository": "https://github.com/rrglab/veritas"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -217,6 +242,11 @@
         "observed_on": "2026-12-04",
         "observed_result": "PASS: one synthetic test, no skips, receipt names the fixture commit.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -244,7 +274,12 @@
         "agent_instructions": null,
         "repository": "https://github.com/rrglab/site-release-check"
       },
-      "start_note": "Use the default-branch AGENTS.md for current operator guidance. Start with the offline tests before any live readback."
+      "start_note": "Use the default-branch AGENTS.md for current operator guidance. Start with the offline tests before any live readback.",
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
+      }
     },
     {
       "id": "uiux-verifier",
@@ -271,7 +306,12 @@
         "agent_instructions": null,
         "repository": "https://github.com/rrglab/uiux-verifier"
       },
-      "start_note": "Agent guide is on main. Browser test setup may download Playwright Chromium; local browser tests and dependency preparation are distinct."
+      "start_note": "Agent guide is on main. Browser test setup may download Playwright Chromium; local browser tests and dependency preparation are distinct.",
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
+      }
     },
     {
       "id": "revisjonsvakt",
@@ -297,6 +337,11 @@
         "source_start": "https://github.com/rrglab/revisjonsvakt/blob/0d463052f282248688dd7d8ed04718c8a6281f2e/README.md",
         "agent_instructions": "https://github.com/rrglab/revisjonsvakt/blob/0d463052f282248688dd7d8ed04718c8a6281f2e/AGENTS.md",
         "repository": "https://github.com/rrglab/revisjonsvakt"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -323,6 +368,11 @@
         "source_start": "https://github.com/rrglab/agent-exposure-discovery/blob/d85731d5d012932827d78a998cc392c559ac01a7/README.md",
         "agent_instructions": "https://github.com/rrglab/agent-exposure-discovery/blob/d85731d5d012932827d78a998cc392c559ac01a7/AGENTS.md",
         "repository": "https://github.com/rrglab/agent-exposure-discovery"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -350,7 +400,12 @@
         "agent_instructions": "https://github.com/rrglab/no-it-phone-home/blob/82e040404416768b02c7fa5f49f424fa57667f1a/AGENTS.md",
         "repository": "https://github.com/rrglab/no-it-phone-home"
       },
-      "start_note": "Do not use the install/remove paths in a quick start or apply firewall changes on an occupied machine."
+      "start_note": "Do not use the install/remove paths in a quick start or apply firewall changes on an occupied machine.",
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
+      }
     },
     {
       "id": "agent-harness",
@@ -377,7 +432,12 @@
         "agent_instructions": null,
         "repository": "https://github.com/rrglab/agent-harness"
       },
-      "start_note": "Start with local tests or documented offline scenario; production clients are outside this release."
+      "start_note": "Start with local tests or documented offline scenario; production clients are outside this release.",
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
+      }
     },
     {
       "id": "captains-bridge",
@@ -403,6 +463,11 @@
         "source_start": "https://github.com/rrglab/captains-bridge/blob/e03fe8513f539fa99132fc0e0ff85b2364ed89d3/README.md",
         "agent_instructions": "https://github.com/rrglab/captains-bridge/blob/e03fe8513f539fa99132fc0e0ff85b2364ed89d3/AGENTS.md",
         "repository": "https://github.com/rrglab/captains-bridge"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -429,6 +494,11 @@
         "source_start": "https://github.com/rrglab/valo-skills-registry/blob/6270967ce57d26e33b47e35671f15202b7af4049/README.md",
         "agent_instructions": "https://github.com/rrglab/valo-skills-registry/blob/6270967ce57d26e33b47e35671f15202b7af4049/AGENTS.md",
         "repository": "https://github.com/rrglab/valo-skills-registry"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -455,6 +525,11 @@
         "source_start": "https://github.com/rrglab/dirigent/blob/309ddb522c91700ed0a68116896ea96eb3a60d02/README.md",
         "agent_instructions": "https://github.com/rrglab/dirigent/blob/309ddb522c91700ed0a68116896ea96eb3a60d02/AGENTS.md",
         "repository": "https://github.com/rrglab/dirigent"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -481,6 +556,11 @@
         "source_start": "https://github.com/rrglab/world-commander/blob/f3d720c2db7426e1eb90a3b9aded51f7a96f9168/README.md",
         "agent_instructions": "https://github.com/rrglab/world-commander/blob/f3d720c2db7426e1eb90a3b9aded51f7a96f9168/AGENTS.md",
         "repository": "https://github.com/rrglab/world-commander"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -507,6 +587,11 @@
         "source_start": "https://github.com/rrglab/dyade/blob/3f84d233ba9e11190197506f544b52f6fbd904d0/README.md",
         "agent_instructions": "https://github.com/rrglab/dyade/blob/3f84d233ba9e11190197506f544b52f6fbd904d0/AGENTS.md",
         "repository": "https://github.com/rrglab/dyade"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -533,6 +618,11 @@
         "source_start": "https://github.com/rrglab/varde/blob/5581f27ce061e6fdad6f25699a28594c32fa06eb/README.md",
         "agent_instructions": "https://github.com/rrglab/varde/blob/5581f27ce061e6fdad6f25699a28594c32fa06eb/AGENTS.md",
         "repository": "https://github.com/rrglab/varde"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -559,6 +649,11 @@
         "source_start": "https://github.com/rrglab/workflow-isa-compiler/blob/3fce086c7996afc6b7f032e674c1b2d7bb25b7e7/README.md",
         "agent_instructions": "https://github.com/rrglab/workflow-isa-compiler/blob/3fce086c7996afc6b7f032e674c1b2d7bb25b7e7/AGENTS.md",
         "repository": "https://github.com/rrglab/workflow-isa-compiler"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -585,6 +680,11 @@
         "source_start": "https://github.com/rrglab/valo-function-fabric/blob/0f386ac6554d76e0e6a6d71f40937cd30c044932/README.md",
         "agent_instructions": "https://github.com/rrglab/valo-function-fabric/blob/0f386ac6554d76e0e6a6d71f40937cd30c044932/AGENTS.md",
         "repository": "https://github.com/rrglab/valo-function-fabric"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -611,6 +711,11 @@
         "source_start": "https://github.com/rrglab/jevrouter/blob/82eac774a489990ce12f15c00e965092e8a594f4/README.md",
         "agent_instructions": "https://github.com/rrglab/jevrouter/blob/82eac774a489990ce12f15c00e965092e8a594f4/AGENTS.md",
         "repository": "https://github.com/rrglab/jevrouter"
+      },
+      "model_access": {
+        "mode": "provider-routing",
+        "notes": "Documented demo and supported routing providers; live routing requires explicit configuration.",
+        "browser_url": null
       }
     },
     {
@@ -650,6 +755,11 @@
         "observed_on": "2026-12-04",
         "observed_result": "133 tests and 48 subtests passed; 10 optional browser/host/live checks skipped.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
+      },
+      "model_access": {
+        "mode": "host-plugin",
+        "notes": "Uses an approved Hermes Agent host; the public plugin does not grant dispatch authority.",
+        "browser_url": null
       }
     },
     {
@@ -669,7 +779,12 @@
         "agent_instructions": "https://github.com/rrglab/hermes-agent/blob/main/AGENTS.md"
       },
       "release": null,
-      "upstream": "https://github.com/NousResearch/hermes-agent"
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "model_access": {
+        "mode": "upstream-provider",
+        "notes": "Upstream provider selection via hermes model; use source-specific setup instructions.",
+        "browser_url": null
+      }
     },
     {
       "id": "speider",
@@ -695,6 +810,11 @@
         "source_start": "https://github.com/rrglab/speider/blob/a5b82c1e189a6803e1117731503ec9f83bc61f6e/README.md",
         "agent_instructions": "https://github.com/rrglab/speider/blob/a5b82c1e189a6803e1117731503ec9f83bc61f6e/AGENTS.md",
         "repository": "https://github.com/rrglab/speider"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -721,6 +841,11 @@
         "source_start": "https://github.com/rrglab/baro/blob/69b9924b3abf3da70daa088704a5bf565793268e/README.md",
         "agent_instructions": "https://github.com/rrglab/baro/blob/69b9924b3abf3da70daa088704a5bf565793268e/AGENTS.md",
         "repository": "https://github.com/rrglab/baro"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -748,7 +873,12 @@
         "agent_instructions": null,
         "repository": "https://github.com/rrglab/idea-factory"
       },
-      "start_note": "For v0.1.0 follow the README pinned to the release commit; newer exploration and the main-branch agent file are not part of that tag."
+      "start_note": "For v0.1.0 follow the README pinned to the release commit; newer exploration and the main-branch agent file are not part of that tag.",
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
+      }
     },
     {
       "id": "inquiry-engine",
@@ -775,7 +905,12 @@
         "agent_instructions": "https://github.com/rrglab/inquiry-engine/blob/f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38/AGENTS.md",
         "repository": "https://github.com/rrglab/inquiry-engine"
       },
-      "start_note": "Start with no-key tests. Take provider examples as separate opt-in work with explicit network and spend permission."
+      "start_note": "Start with no-key tests. Take provider examples as separate opt-in work with explicit network and spend permission.",
+      "model_access": {
+        "mode": "optional-provider",
+        "notes": "OpenAI-compatible endpoint configured with INQUIRY_BASE_URL, INQUIRY_MODEL and optional INQUIRY_API_KEY.",
+        "browser_url": null
+      }
     },
     {
       "id": "oracle-simulator",
@@ -794,13 +929,18 @@
         "agent_instructions": "https://github.com/rrglab/oracle-simulator/blob/main/AGENTS.md"
       },
       "release": {
-        "tag": "v0.1.0",
-        "commit": "0c447127878f0c07d212e8eedb9853f261aa9a51",
+        "tag": "v0.3.0",
+        "commit": "1ac63bfbdadbe6fc5e2bcdf008d024106017e0b4",
         "github_prerelease": false,
-        "url": "https://github.com/rrglab/oracle-simulator/releases/tag/v0.1.0",
-        "source_start": "https://github.com/rrglab/oracle-simulator/blob/0c447127878f0c07d212e8eedb9853f261aa9a51/README.md",
-        "agent_instructions": "https://github.com/rrglab/oracle-simulator/blob/0c447127878f0c07d212e8eedb9853f261aa9a51/AGENTS.md",
+        "url": "https://github.com/rrglab/oracle-simulator/releases/tag/v0.3.0",
+        "source_start": "https://github.com/rrglab/oracle-simulator/blob/1ac63bfbdadbe6fc5e2bcdf008d024106017e0b4/README.md",
+        "agent_instructions": "https://github.com/rrglab/oracle-simulator/blob/1ac63bfbdadbe6fc5e2bcdf008d024106017e0b4/AGENTS.md",
         "repository": "https://github.com/rrglab/oracle-simulator"
+      },
+      "model_access": {
+        "mode": "optional-provider",
+        "notes": "OpenAI-compatible API via local server; public browser supports portable prompt and JSON import.",
+        "browser_url": "https://rrglab.github.io/oracle-simulator/"
       }
     },
     {
@@ -827,6 +967,11 @@
         "source_start": "https://github.com/rrglab/emos-game/blob/9f70de424b56ed6d37b4a246000a354e81f64fdd/README.md",
         "agent_instructions": "https://github.com/rrglab/emos-game/blob/9f70de424b56ed6d37b4a246000a354e81f64fdd/AGENTS.md",
         "repository": "https://github.com/rrglab/emos-game"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -853,6 +998,11 @@
         "source_start": "https://github.com/rrglab/janus/blob/2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f/README.md",
         "agent_instructions": "https://github.com/rrglab/janus/blob/2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f/AGENTS.md",
         "repository": "https://github.com/rrglab/janus"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -879,6 +1029,11 @@
         "source_start": "https://github.com/rrglab/cavo/blob/874cbd35f4fb6738efd3612ab2363dd2bfceec65/README.md",
         "agent_instructions": "https://github.com/rrglab/cavo/blob/874cbd35f4fb6738efd3612ab2363dd2bfceec65/AGENTS.md",
         "repository": "https://github.com/rrglab/cavo"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -905,6 +1060,11 @@
         "source_start": "https://github.com/rrglab/vaig/blob/759c70079814e691378ada85738e6966fa2c5234/README.md",
         "agent_instructions": "https://github.com/rrglab/vaig/blob/759c70079814e691378ada85738e6966fa2c5234/AGENTS.md",
         "repository": "https://github.com/rrglab/vaig"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -931,6 +1091,11 @@
         "source_start": "https://github.com/rrglab/dio/blob/4b0d2975d5edac38ec0033d3e2f843a36b3c95c4/README.md",
         "agent_instructions": "https://github.com/rrglab/dio/blob/4b0d2975d5edac38ec0033d3e2f843a36b3c95c4/AGENTS.md",
         "repository": "https://github.com/rrglab/dio"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -957,6 +1122,11 @@
         "source_start": "https://github.com/rrglab/model-provenance-api/blob/5d99260c0a99e8b2d4b719f712c15bfa1d94f47c/README.md",
         "agent_instructions": "https://github.com/rrglab/model-provenance-api/blob/5d99260c0a99e8b2d4b719f712c15bfa1d94f47c/AGENTS.md",
         "repository": "https://github.com/rrglab/model-provenance-api"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -983,6 +1153,11 @@
         "source_start": "https://github.com/rrglab/personal-data-vault/blob/937de0ef86a9b9186ef277ea27b4f37c644c4049/README.md",
         "agent_instructions": "https://github.com/rrglab/personal-data-vault/blob/937de0ef86a9b9186ef277ea27b4f37c644c4049/AGENTS.md",
         "repository": "https://github.com/rrglab/personal-data-vault"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1009,6 +1184,11 @@
         "source_start": "https://github.com/rrglab/babelfish/blob/f919c6c7de7c554982dd34a1fc7ce7feb0c7357f/README.md",
         "agent_instructions": "https://github.com/rrglab/babelfish/blob/f919c6c7de7c554982dd34a1fc7ce7feb0c7357f/AGENTS.md",
         "repository": "https://github.com/rrglab/babelfish"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1035,6 +1215,11 @@
         "source_start": "https://github.com/rrglab/factory-dashboard/blob/70a53855516c856bf65a14be335d878c82d5ffa7/README.md",
         "agent_instructions": "https://github.com/rrglab/factory-dashboard/blob/70a53855516c856bf65a14be335d878c82d5ffa7/AGENTS.md",
         "repository": "https://github.com/rrglab/factory-dashboard"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1061,6 +1246,11 @@
         "source_start": "https://github.com/rrglab/roomit/blob/63096f280cc2a60c51033584b0a262a0e5deee6f/README.md",
         "agent_instructions": "https://github.com/rrglab/roomit/blob/63096f280cc2a60c51033584b0a262a0e5deee6f/AGENTS.md",
         "repository": "https://github.com/rrglab/roomit"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1087,6 +1277,11 @@
         "source_start": "https://github.com/rrglab/game-intelligence-sdk/blob/960397e25ceef27e3c79525144cfaf6cb0b8734e/README.md",
         "agent_instructions": "https://github.com/rrglab/game-intelligence-sdk/blob/960397e25ceef27e3c79525144cfaf6cb0b8734e/AGENTS.md",
         "repository": "https://github.com/rrglab/game-intelligence-sdk"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1113,6 +1308,11 @@
         "source_start": "https://github.com/rrglab/valo-spatial/blob/afed84f697fc1494fd269b4053adec76464481da/README.md",
         "agent_instructions": "https://github.com/rrglab/valo-spatial/blob/afed84f697fc1494fd269b4053adec76464481da/AGENTS.md",
         "repository": "https://github.com/rrglab/valo-spatial"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     },
     {
@@ -1139,6 +1339,11 @@
         "source_start": "https://github.com/rrglab/valo-transcription/blob/8f622fffa61f6b2802fdce215f57ff1001cae495/README.md",
         "agent_instructions": "https://github.com/rrglab/valo-transcription/blob/8f622fffa61f6b2802fdce215f57ff1001cae495/AGENTS.md",
         "repository": "https://github.com/rrglab/valo-transcription"
+      },
+      "model_access": {
+        "mode": "local-model",
+        "notes": "Optional faster-whisper local CPU inference; model download may require network.",
+        "browser_url": null
       }
     },
     {
@@ -1165,6 +1370,11 @@
         "source_start": "https://github.com/rrglab/voiceguard/blob/e32e5a5f0792267d2f2881274b7feb31b3bfad76/README.md",
         "agent_instructions": "https://github.com/rrglab/voiceguard/blob/e32e5a5f0792267d2f2881274b7feb31b3bfad76/AGENTS.md",
         "repository": "https://github.com/rrglab/voiceguard"
+      },
+      "model_access": {
+        "mode": "external-agent",
+        "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
+        "browser_url": null
       }
     }
   ],
@@ -1205,5 +1415,11 @@
   "public_repository_count": 43,
   "project_count": 42,
   "scope_note": "42 project entries plus the rrglab profile/catalogue repository. The latter is not a project entry.",
-  "verification_guide": "https://github.com/rrglab/rrglab/blob/main/VERIFY.md"
+  "verification_guide": "https://github.com/rrglab/rrglab/blob/main/VERIFY.md",
+  "model_access_policy": {
+    "default": "external-agent",
+    "provider_required": false,
+    "guide": "https://github.com/rrglab/rrglab/blob/main/AGENTS.md",
+    "boundary": "Public interfaces only. No automatic provider calls, credentials, private data or external effects."
+  }
 }

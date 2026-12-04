@@ -39,6 +39,9 @@ def validate(doc):
         ids.add(ident)
         need(p["group"] in groups, f"{ident}: unknown group")
         need(github_path(p["repository"]) == ["rrglab", ident], f"{ident}: mismatched project URL")
+        access = p["model_access"]
+        need(access["mode"] in {"external-agent", "optional-provider", "provider-routing", "upstream-provider", "host-plugin", "local-model"} and isinstance(access["notes"], str) and bool(access["notes"].strip()), f"{ident}: missing access mode")
+        need(access["browser_url"] is None or access["browser_url"] == f"https://rrglab.github.io/{ident}/", f"{ident}: unexpected browser URL")
         guide = p["documentation"]
         for key, file in (("readme", "README.md"), ("agent_instructions", "AGENTS.md")):
             need(github_path(guide[key]) == ["rrglab", ident, "blob", guide["ref"], file],

@@ -24,3 +24,6 @@
 - [Hermes Unlimited public beta](https://github.com/rrglab/hermes-unlimited/releases/tag/source-v0.2.0-beta.8-r1): Standalone public plugin preview; no production dispatch.
 
 A main-branch README may be newer than a release. Prefer the pinned release start guide for execution. Do not send private data, incur cost, or perform live actions without authorization.
+
+## Model access
+The projects.json model_access field identifies documented provider, local-model, host-plugin and external-agent modes. External-agent access does not imply a built-in model API. [Oracle Simulator](https://rrglab.github.io/oracle-simulator/) supports portable model proposals and an optional local provider adapter.
