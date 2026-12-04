@@ -19,6 +19,8 @@ The public collection is a set of separately licensed tools, contracts and exper
 
 **Try it offline:** [Sovereignty dependency demo](https://github.com/rrglab/rrglab/tree/main/demos/sovereignty). See what happens when a supplier goes down and why testing one fallback may not restore a whole service.
 
+**Learn the boundary:** [Proposal is not permission](https://github.com/rrglab/rrglab/tree/main/demos/governance) is a local governance demo. [Independent incident coding](https://github.com/rrglab/rrglab/tree/main/methods/independent-incident-coding) shows how to keep conflicting assessments and leave an unsupported conclusion unresolved.
+
 ## How the pieces relate
 
 - **Discover and compare:** Speider and BARO observe signals; Idea Factory, Inquiry Engine and Oracle Simulator let you test explicit alternatives. Oracle reuses public Idea Factory modules.

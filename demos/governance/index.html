@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Proposal is not permission | REHT Research Group</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f4;--ink:#192725;--accent:#195244;--line:#bdcdc6;--muted:#435950}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:60rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:.55rem 0 1rem}h2{font-size:1.25rem;margin:0 0 .65rem}
+.tag{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--accent)}.lede{font-size:1.12rem;max-width:57ch}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button{background:white;border:1px solid var(--accent);padding:.55rem .8rem;border-radius:.45rem;font:inherit;font-weight:650;color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:white}button:focus-visible{outline:3px solid #a6431d;outline-offset:3px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.panel{background:white;border:1px solid var(--line);padding:1rem;border-radius:.6rem}
+dt{color:var(--muted);font-size:.85rem}dd{margin:0 0 .6rem;font-weight:650}dl{margin:0}
+.result{margin-top:1rem;border-left:5px solid var(--accent);padding:.75rem 1rem;background:#e9efec}
+#decision{font-size:1.26rem;font-weight:750;margin:.05rem 0}#decision[data-code=HOLD]{color:#8c3219}#reason{margin:.35rem 0}
+small{display:block;max-width:75ch;margin-top:1.15rem;color:var(--muted)}@media(max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><main>
+<p class="tag">REHT Research Group · offline example</p>
+<h1>Proposal is not permission.</h1>
+<p class="lede">One synthetic action, four situations. Compare what was approved with what is about to happen.</p>
+<section aria-labelledby="case-title">
+<h2 id="case-title">Choose a situation</h2>
+<div class="controls" role="group" aria-label="Governance situation">
+<button type="button" data-case="proposal" aria-pressed="true">Proposal only</button>
+<button type="button" data-case="match" aria-pressed="false">Approved, unchanged</button>
+<button type="button" data-case="changed" aria-pressed="false">Recipient changed</button>
+<button type="button" data-case="revoked" aria-pressed="false">Approval revoked</button>
+</div>
+<div class="panels">
+<div class="panel"><h2>Action now</h2><dl><dt>Requested action</dt><dd id="action"></dd><dt>Current recipient</dt><dd id="recipient"></dd></dl></div>
+<div class="panel"><h2>Approval in the example</h2><dl><dt>Standing</dt><dd id="approval"></dd><dt>Approved recipient</dt><dd id="approved-recipient"></dd></dl></div>
+</div>
+<div class="result" aria-live="polite"><p id="decision"></p><p id="reason"></p></div>
+</section>
+<small>This is a synthetic explanation, not HEIMEL conformance, advice on real permissions, or an execution gateway. No data leaves the page. No action is taken in any situation.</small>
+<noscript><p>Enable JavaScript locally to change situations.</p></noscript>
+</main>
+<script id="demo-model">
+(() => {
+ "use strict";
+ const proposed={action:"Share a synthetic status report",recipient:"Internal Review",revision:"r1"};
+ const fixtures={
+  proposal:{label:"Proposal only",current:{...proposed},approval:null},
+  match:{label:"Approved, unchanged",current:{...proposed},approval:{current:true,action:{...proposed}}},
+  changed:{label:"Recipient changed",current:{...proposed,recipient:"External Review"},approval:{current:true,action:{...proposed}}},
+  revoked:{label:"Approval revoked",current:{...proposed},approval:{current:false,action:{...proposed}}}
+ };
+ function check(x){
+  const fields=["action","recipient","revision"];
+  if(!x?.current||fields.some(k=>typeof x.current[k]!=="string"||x.current[k].length===0))return {code:"HOLD",reason:"The action is not completely specified."};
+  if(!x.approval)return {code:"HOLD",reason:"A proposal is not an approval."};
+  if(x.approval.current!==true)return {code:"HOLD",reason:"The previous approval is no longer current."};
+  if(!x.approval.action||fields.some(k=>x.current[k]!==x.approval.action[k]))return {code:"HOLD",reason:"The current action no longer matches what was approved. Request fresh approval."};
+  return {code:"MATCH",reason:"The action matches this toy rule. Nothing has been sent or authorized by this demo."};
+ }
+ globalThis.GovernanceDemo=Object.freeze({fixtures,check});
+})();
+</script>
+<script id="demo-ui">
+(() => {
+ const {fixtures,check}=globalThis.GovernanceDemo;
+ const by=id=>document.getElementById(id);
+ function render(k){
+  const x=fixtures[k],y=check(x);
+  by("action").textContent=x.current.action;
+  by("recipient").textContent=x.current.recipient;
+  by("approval").textContent=x.approval?(x.approval.current?"Current in the fixture":"Revoked in the fixture"):"None";
+  by("approved-recipient").textContent=x.approval?.action?.recipient??"None";
+  by("decision").textContent=y.code==="MATCH"?"Matches the toy rule":"Hold";
+  by("decision").dataset.code=y.code;
+  by("reason").textContent=y.reason;
+  document.querySelectorAll("button[data-case]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.case===k)));
+ }
+ document.querySelectorAll("button[data-case]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.case)));
+ render("proposal");
+})();
+</script>
+</body>
+</html>

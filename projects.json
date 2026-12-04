@@ -1101,6 +1101,27 @@
       "network_required": false,
       "local_verification": "node --test demos/sovereignty/test.mjs",
       "scope": "A dependency and fallback example using fixtures only; no live scanner or private delivery components."
+    },
+    {
+      "id": "proposal-is-not-permission",
+      "title": "Proposal is not permission",
+      "kind": "offline_synthetic_demo",
+      "guide": "https://github.com/rrglab/rrglab/tree/main/demos/governance",
+      "download": "https://raw.githubusercontent.com/rrglab/rrglab/main/demos/governance/index.html",
+      "network_required": false,
+      "local_verification": "node --test demos/governance/test.mjs",
+      "scope": "Fictional proposal, exact match, changed recipient and revocation. No execution, authorization or conformance."
+    }
+  ],
+  "methods": [
+    {
+      "id": "independent-incident-coding",
+      "title": "Independent incident coding",
+      "kind": "public_method_sample",
+      "guide": "https://github.com/rrglab/rrglab/tree/main/methods/independent-incident-coding",
+      "network_required": false,
+      "local_verification": "cd methods/independent-incident-coding && python3 -m unittest -v test_compare.py",
+      "scope": "Fictional case, source references, independent coding, explicit adjudication and unresolved outcomes; no empirical corpus."
     }
   ]
 }

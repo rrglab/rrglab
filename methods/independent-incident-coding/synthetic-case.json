@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "case_id": "fixture-inventory-01",
+  "scope": "A fictional stock-count mismatch. This file contains no real incident, person, organization or source.",
+  "questions": [
+    "mismatch_recorded",
+    "mismatch_changed_customer_order",
+    "cause_established"
+  ],
+  "source_registry": [
+    {
+      "id": "sim-count",
+      "kind": "synthetic record",
+      "observation": "A test log records two different quantities for an inventory item."
+    },
+    {
+      "id": "sim-note",
+      "kind": "synthetic note",
+      "observation": "A simulated note says the order might have changed. No order receipt is included."
+    }
+  ],
+  "codings": [
+    {
+      "coder": "reviewer-a",
+      "claim": "independent submission before comparison",
+      "findings": {
+        "mismatch_recorded": {
+          "assessment": "supported",
+          "sources": [
+            "sim-count"
+          ],
+          "reason": "The fixture log records the discrepancy."
+        },
+        "mismatch_changed_customer_order": {
+          "assessment": "supported",
+          "sources": [
+            "sim-note"
+          ],
+          "reason": "Read the note as a report of a changed order."
+        },
+        "cause_established": {
+          "assessment": "unresolved",
+          "sources": [],
+          "reason": "There is no causal evidence in the supplied fixture."
+        }
+      }
+    },
+    {
+      "coder": "reviewer-b",
+      "claim": "independent submission before comparison",
+      "findings": {
+        "mismatch_recorded": {
+          "assessment": "supported",
+          "sources": [
+            "sim-count"
+          ],
+          "reason": "The two different counts are recorded."
+        },
+        "mismatch_changed_customer_order": {
+          "assessment": "unresolved",
+          "sources": [
+            "sim-note"
+          ],
+          "reason": "The note does not specify an observed effect."
+        },
+        "cause_established": {
+          "assessment": "unresolved",
+          "sources": [],
+          "reason": "The discrepancy alone cannot establish a cause."
+        }
+      }
+    }
+  ],
+  "adjudication": {
+    "reviewer": "reviewer-c",
+    "findings": {
+      "mismatch_changed_customer_order": {
+        "assessment": "unresolved",
+        "sources": [
+          "sim-note"
+        ],
+        "reason": "The note is conditional and no order receipt was supplied. Retain both original assessments."
+      }
+    }
+  }
+}

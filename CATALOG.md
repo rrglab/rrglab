@@ -10,6 +10,8 @@ Five historical artifacts have no agent guide at the release commit: Agent Harne
 
 Is an action authorized now, and what evidence supports that decision?
 
+**Standalone example:** [Proposal is not permission](demos/governance/) is a synthetic, offline illustration. It does not implement the HEIMEL checks.
+
 - **[HEIMEL](https://github.com/rrglab/heimel)** · [Start](https://github.com/rrglab/heimel/blob/main/README.md) · [Agent guide](https://github.com/rrglab/heimel/blob/main/AGENTS.md) · [v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0) · [release start](https://github.com/Heimel-open/Heimel-/blob/456e16935ac2cf0b4f47bc1343b5663cad240dea/START_HERE.txt) · Apache-2.0 · signed reference
   Consequence-time authority contract and public reference conformance. Use the canonical signed v0.2.0 at Heimel-open. The rrglab repository is a reference mirror; no new signed release or production authorization is implied.
 
@@ -92,6 +94,8 @@ Plan scoped work, resume it, keep context and check what actually happened.
 Collect public signals, generate hypotheses and compare explicit assumptions.
 
 **Standalone example:** [Sovereignty dependency resilience](demos/sovereignty/) runs locally with synthetic data and no live scans.
+
+**Method sample:** [Independent incident coding](methods/independent-incident-coding/) includes a fictional case, a comparison CLI and an explicit record of disagreement.
 
 - **[Speider](https://github.com/rrglab/speider)** · [Start](https://github.com/rrglab/speider/blob/main/README.md) · [Agent guide](https://github.com/rrglab/speider/blob/main/AGENTS.md) · [v0.1.0](https://github.com/rrglab/speider/releases/tag/v0.1.0) · [release start](https://github.com/rrglab/speider/blob/a5b82c1e189a6803e1117731503ec9f83bc61f6e/README.md) · MIT · source release
   Collect and normalize public RSS, JSON and TED signals. Start with the offline demo; live feeds require authorized access and may fail silently as empty results.
