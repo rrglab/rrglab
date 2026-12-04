@@ -281,3 +281,45 @@ Use the pinned v0.3.0 recipe below. The reference to v0.1.0 in the tagged README
 Maintainer replay, 4 December 2026: 37/37 core tests and the static build plus web/Node parity passed on Node.js 22.23.3; no live provider calls.
 
 The full `npm test` adds the thermal composition adapter and requires Python 3 with SciPy importable by the `python3` on PATH. Without SciPy the released adapter can report `Unexpected end of JSON input` rather than naming the missing dependency. With Python 3.12.3, SciPy 1.17.1 and NumPy 2.5.5 in a temporary venv ahead of system Python on PATH, all 44/44 tests passed.
+
+## RACS
+
+Use Git and Python 3.11+. Fetching the source and installing the release’s test dependencies require network access; the tests themselves need no keys or live service. The golden vectors check canonicalization, digests and schema behavior, not who granted authority or whether an action ran.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.2.2-r1 https://github.com/rrglab/racs.git source
+  test "$(git -C source rev-parse HEAD)" = 0a455cdfd059bf79050bb307b87fe0e0a9e5d631
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+)
+```
+
+Maintainer replay, 4 December 2026: 15/15 passed on Python 3.12.3 with pytest 9.2.0, jsonschema 4.26.0 and jsoncanon 0.2.4.
+
+## No IT Phone Home
+
+Use Git and Python 3.11+. After fetching the source, this check only renders the example policy and evaluates two synthetic flows. Do not run `install` or `remove` as part of this check. No firewall rules are applied; this does not verify live enforcement.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/no-it-phone-home.git source
+  test "$(git -C source rev-parse HEAD)" = 82e040404416768b02c7fa5f49f424fa57667f1a
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m unittest -v
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 niph.py render --policy examples/policy.json
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 niph.py evaluate --policy examples/policy.json --flows examples/flows.jsonl
+)
+```
+
+Maintainer replay, 4 December 2026: 10/10 passed on Python 3.12.3; the synthetic allowlisted flow returned ALLOW and the other returned DENY.

@@ -141,6 +141,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "0a455cdfd059bf79050bb307b87fe0e0a9e5d631",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.2.2-r1 https://github.com/rrglab/racs.git source\n  test \"$(git -C source rev-parse HEAD)\" = 0a455cdfd059bf79050bb307b87fe0e0a9e5d631\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "15/15 passed on Python 3.12.3 with pytest 9.2.0, jsonschema 4.26.0 and jsoncanon 0.2.4.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -441,6 +453,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "82e040404416768b02c7fa5f49f424fa57667f1a",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/no-it-phone-home.git source\n  test \"$(git -C source rev-parse HEAD)\" = 82e040404416768b02c7fa5f49f424fa57667f1a\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m unittest -v\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 niph.py render --policy examples/policy.json\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 niph.py evaluate --policy examples/policy.json --flows examples/flows.jsonl\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "10/10 passed on Python 3.12.3; the synthetic allowlisted flow returned ALLOW and the other returned DENY.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
