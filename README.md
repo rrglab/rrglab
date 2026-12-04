@@ -1,10 +1,12 @@
 # REHT Research Group
 
+<a href="https://reht.dev/"><img src="assets/reht-logo.svg" width="176" alt="REHT logo"></a>
+
 We build tools to help teams **run AI with explicit authority, verify the results, and retain what they learn** without tying their work to a single model provider. We treat model capacity as an input. The longer-lived value is the evidence, workflows and capabilities a team can govern and reuse.
 
 The public collection is a set of separately licensed tools, contracts and experiments. It is **not** one hosted platform or a claim that the components are integrated, certified or production-ready.
 
-[Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
+[REHT website](https://reht.dev/) · [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
 ## Start here
 
