@@ -614,6 +614,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "309ddb522c91700ed0a68116896ea96eb3a60d02",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/dirigent.git source\n  test \"$(git -C source rev-parse HEAD)\" = 309ddb522c91700ed0a68116896ea96eb3a60d02\n  cd source\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e .\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m unittest discover -s tests -v\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "11/11 on Python 3.12.3, including a worker switch after actual process death and rejection of a false success claim. The demo returned PASS: verified synthetic mission.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -750,6 +762,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "3fce086c7996afc6b7f032e674c1b2d7bb25b7e7",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/workflow-isa-compiler.git source\n  test \"$(git -C source rev-parse HEAD)\" = 3fce086c7996afc6b7f032e674c1b2d7bb25b7e7\n  cd source\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir '.[test]'\n  env -i PATH=\"$work/venv/bin:$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "37/37 on Python 3.12.3 with pytest 9.2.0 and Pydantic 2.14.4.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {

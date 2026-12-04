@@ -362,3 +362,46 @@ Use Git and Node.js 18+ (npm). GitHub access is needed to acquire the source; no
 ```
 
 Maintainer replay, 4 December 2026: 16/16 tests passed on Node.js 22.23.3. The demo reported COMPLETE coverage and READY context, with execution_authorized: false.
+
+## Dirigent
+
+Use Git and Python 3.11+ with venv on Linux or macOS. Network access is needed to fetch source and install package dependencies, not to run the fixtures. Runs a trusted, synthetic worker and compares its output against an explicit acceptance contract. The suite covers persistence and recovery; context rollback does not roll back files or external effects. This release includes no sandbox or live provider.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/dirigent.git source
+  test "$(git -C source rev-parse HEAD)" = 309ddb522c91700ed0a68116896ea96eb3a60d02
+  cd source
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e .
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest discover -s tests -v
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 11/11 on Python 3.12.3, including a worker switch after actual process death and rejection of a false success claim. The demo returned PASS: verified synthetic mission.
+
+## Workflow ISA Compiler
+
+Use Git and Python 3.11+ with venv on Linux or macOS. Network access is needed to fetch source and install package dependencies, not to run the fixtures. Runs local fixtures for static workflow graph validation. Compilation neither runs the graph nor authorizes its steps.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/workflow-isa-compiler.git source
+  test "$(git -C source rev-parse HEAD)" = 3fce086c7996afc6b7f032e674c1b2d7bb25b7e7
+  cd source
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir '.[test]'
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+)
+```
+
+Maintainer replay, 5 December 2026: 37/37 on Python 3.12.3 with pytest 9.2.0 and Pydantic 2.14.4.
