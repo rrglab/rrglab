@@ -222,22 +222,22 @@
         "agent_instructions": "https://github.com/rrglab/pr-verification-lab/blob/main/AGENTS.md"
       },
       "release": {
-        "tag": "v0.1.0",
-        "commit": "c3ef9f73d3d64c1074a0dc5365d3edca30864063",
+        "tag": "v0.1.1",
+        "commit": "4b4862905186a945e0a7e00f605d6e0ceaba060c",
         "github_prerelease": false,
-        "url": "https://github.com/rrglab/pr-verification-lab/releases/tag/v0.1.0",
-        "source_start": "https://github.com/rrglab/pr-verification-lab/blob/c3ef9f73d3d64c1074a0dc5365d3edca30864063/README.md",
-        "agent_instructions": "https://github.com/rrglab/pr-verification-lab/blob/c3ef9f73d3d64c1074a0dc5365d3edca30864063/AGENTS.md",
+        "url": "https://github.com/rrglab/pr-verification-lab/releases/tag/v0.1.1",
+        "source_start": "https://github.com/rrglab/pr-verification-lab/blob/4b4862905186a945e0a7e00f605d6e0ceaba060c/README.md",
+        "agent_instructions": "https://github.com/rrglab/pr-verification-lab/blob/4b4862905186a945e0a7e00f605d6e0ceaba060c/AGENTS.md",
         "repository": "https://github.com/rrglab/pr-verification-lab"
       },
       "start_note": "Local verifier and optional reusable workflows are separate. A missing runtime or skipped test does not count as a pass.",
       "quick_check": {
-        "commit": "c3ef9f73d3d64c1074a0dc5365d3edca30864063",
+        "commit": "4b4862905186a945e0a7e00f605d6e0ceaba060c",
         "run_in": "new disposable POSIX shell workspace",
         "setup_network_required": true,
         "model_credentials_required": false,
         "steps": [
-          "set -eu\nexport GIT_CONFIG_NOSYSTEM=1\ngit clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/pr-verification-lab.git verifier\ntest \"$(git -C verifier rev-parse HEAD)\" = c3ef9f73d3d64c1074a0dc5365d3edca30864063\ngit init -q --object-format=sha1 fixture\nmkdir fixture/tests\ncat > fixture/tests/test_fixture.py <<'PY'\nimport unittest\n\nclass SyntheticTest(unittest.TestCase):\n    def test_sum(self):\n        self.assertEqual(2 + 3, 5)\nPY\ngit -C fixture add tests/test_fixture.py\ngit -C fixture -c user.name=Fixture -c user.email=fixture@example.test commit -qm 'Add synthetic test'\ncommit=\"$(git -C fixture rev-parse HEAD)\"\npython3 verifier/scripts/verify.py --repo fixture --sha \"$commit\" --profile python-unittest --trusted-source > receipt.json\npython3 - \"$commit\" <<'PY'\nimport json, sys\nr = json.load(open(\"receipt.json\"))\nassert r[\"result\"] == \"PASS\" and r[\"target_sha\"] == sys.argv[1]\nassert r[\"tests_reported\"] == 1 and r[\"skipped_reported\"] == 0\nprint(\"PASS: one synthetic test at the expected target commit.\")\nPY"
+          "set -eu\nexport GIT_CONFIG_NOSYSTEM=1\ngit clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/pr-verification-lab.git verifier\ntest \"$(git -C verifier rev-parse HEAD)\" = 4b4862905186a945e0a7e00f605d6e0ceaba060c\ngit init -q --object-format=sha1 fixture\nmkdir fixture/tests\ncat > fixture/tests/test_fixture.py <<'PY'\nimport unittest\n\nclass SyntheticTest(unittest.TestCase):\n    def test_sum(self):\n        self.assertEqual(2 + 3, 5)\nPY\ngit -C fixture add tests/test_fixture.py\ngit -C fixture -c user.name=Fixture -c user.email=fixture@example.test commit -qm 'Add synthetic test'\ncommit=\"$(git -C fixture rev-parse HEAD)\"\npython3 verifier/scripts/verify.py --repo fixture --sha \"$commit\" --profile python-unittest --trusted-source > receipt.json\npython3 - \"$commit\" <<'PY'\nimport json, sys\nr = json.load(open(\"receipt.json\"))\nassert r[\"result\"] == \"PASS\" and r[\"target_sha\"] == sys.argv[1]\nassert r[\"tests_reported\"] == 1 and r[\"skipped_reported\"] == 0\nprint(\"PASS: one synthetic test at the expected target commit.\")\nPY"
         ],
         "observed_on": "2026-12-04",
         "observed_result": "PASS: one synthetic test, no skips, receipt names the fixture commit.",

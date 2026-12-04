@@ -51,8 +51,8 @@ The target is a synthetic one-test repository, not the verifier’s own full sui
 ```sh
 set -eu
 export GIT_CONFIG_NOSYSTEM=1
-git clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/pr-verification-lab.git verifier
-test "$(git -C verifier rev-parse HEAD)" = c3ef9f73d3d64c1074a0dc5365d3edca30864063
+git clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/pr-verification-lab.git verifier
+test "$(git -C verifier rev-parse HEAD)" = 4b4862905186a945e0a7e00f605d6e0ceaba060c
 git init -q --object-format=sha1 fixture
 mkdir fixture/tests
 cat > fixture/tests/test_fixture.py <<'PY'
