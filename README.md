@@ -6,7 +6,16 @@ The public collection is a set of separately licensed tools, contracts and exper
 
 [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
-**Start here: did the expected version actually reach a website?** [Site Release Check v0.1.0](https://github.com/rrglab/site-release-check/releases/tag/v0.1.0) checks what a website serves, not just whether deployment reported success. Try it first on a local test server: Git and Node.js 18+ with npm, no API keys or dependencies to install. GitHub access is needed only to fetch the source.
+## Start here
+
+1. **Verify a result.** [Did the right version reach a website?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check) · [Did a local test run at the right commit?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt) · [Does an existing receipt chain verify?](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#veritas--verify-an-existing-receipt-chain).
+2. **Check the authority boundary.** [HEIMEL v0.2.0](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference) has 79 public conformance vectors. It is a reference, not production enforcement.
+3. **Try an offline demo.** [Proposal is not permission](https://github.com/rrglab/rrglab/blob/main/demos/governance/index.html) · [What happens if a key supplier goes down?](https://github.com/rrglab/rrglab/blob/main/demos/sovereignty/index.html). Choose **Download raw file** on GitHub and open the HTML in your browser. No account, server, or API key is needed to run either demo locally.
+
+<details>
+<summary>Run the first check now: Site Release Check v0.1.0</summary>
+
+Requires Git, Node.js 18+ and npm. GitHub access is needed to fetch source; the 9 tests run on local fixtures, without API keys.
 
 ```sh
 (
@@ -21,13 +30,10 @@ The public collection is a set of separately licensed tools, contracts and exper
 )
 ```
 
-Expected: 9 tests pass, including rejection of stale content served with HTTP 200. [What this check proves and does not prove](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check).
+</details>
 
-## Other starting points
-
-- **Verify a local result:** [Quality Factory Lite, one synthetic test and receipt](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt).
-- **Check the signed reference:** [HEIMEL v0.2.0, 79 reference vectors](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference).
-- **Try the idea in a browser:** [Proposal is not permission](https://github.com/rrglab/rrglab/tree/main/demos/governance), a synthetic, offline demonstration.
+<details>
+<summary>Browse the full collection by job and see how projects relate</summary>
 
 ## Browse by job
 
@@ -51,6 +57,8 @@ Expected: 9 tests pass, including rejection of stale content served with HTTP 20
 - **Govern and verify:** REHT Standard, HEIMEL and RACS describe different parts of the authorization or evidence boundary. Quality Factory Lite produces local test receipts; Veritas verifies evidence. Cavo reconciles usage and invoices without claiming ROI.
 - **Integrate selectively:** Hermes Unlimited is a plugin for Hermes Agent, which has its own [upstream project](https://github.com/NousResearch/hermes-agent). The rest of this map is a guide to roles, not an assurance that every pair interoperates.
 
+</details>
+
 ## Model access
 
 All public projects have an agent entry point and are usable through their
@@ -65,7 +73,7 @@ permission to use credentials, spend money or send private information.
 ## Start as an agent
 
 1. Read [the public entry guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) or [`llms.txt` on GitHub](https://github.com/rrglab/rrglab/blob/main/llms.txt). Select a project by job and limit in [`projects.json` on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json). If the raw host is blocked, use the GitHub file view or [Contents API instructions](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#fetch-the-catalogue-without-the-raw-host).
-2. Read the repository’s **README** and **AGENTS.md** on its default branch. For reproducible results, pin **the release commit** and use that revision’s start guide; main may be ahead.
+2. Use the catalogue’s `quick_check.steps` if present. Otherwise verify the **release commit** before running compatible commands. Default-branch guides are for orientation and may describe newer features.
 3. Prefer documented local tests or synthetic examples first. Ask the operator before sending private data to a service, making metered requests, changing infrastructure, or acting outside agreed scope.
 
 Most downloads are GitHub **source releases**, not packages published to a registry. Beta, draft, prototype and signed reference are distinct statuses. The catalogue links the exact artifact and license.
