@@ -239,3 +239,25 @@ To replay the synthetic fixture and UI-handler tests, use Git and Node.js:
 ```
 
 Maintainer replay, 4 December 2026: 15/15 on Node.js 22.23.3, zero skips. This replay does not start a browser, scan dependencies or authorize real actions.
+
+## Oracle Simulator
+
+Use the pinned v0.3.0 recipe below. The reference to v0.1.0 in the tagged README is older than this release and does not describe its build. With Git and Node.js 20+ (npm), the core suite and static site build/parity check require no package installation, API key or live model; GitHub access is needed to fetch source. Parity is not an interactive browser test or evidence that synthetic predictions hold in the real world.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.3.0 https://github.com/rrglab/oracle-simulator.git source
+  test "$(git -C source rev-parse HEAD)" = 1ac63bfbdadbe6fc5e2bcdf008d024106017e0b4
+  cd source
+  env -i HOME="$work" PATH="$PATH" TMPDIR="$work" npm run test:core
+  env -i HOME="$work" PATH="$PATH" TMPDIR="$work" npm run test:web
+)
+```
+
+Maintainer replay, 4 December 2026: 37/37 core tests and the static build plus web/Node parity passed on Node.js 22.23.3; no live provider calls.
+
+The full `npm test` adds the thermal composition adapter and requires Python 3 with SciPy importable by the `python3` on PATH. Without SciPy the released adapter can report `Unexpected end of JSON input` rather than naming the missing dependency. With Python 3.12.3, SciPy 1.17.1 and NumPy 2.5.5 in a temporary venv ahead of system Python on PATH, all 44/44 tests passed.
