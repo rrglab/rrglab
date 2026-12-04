@@ -152,3 +152,44 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir -r requirements-test.txt
 .venv/bin/python -m pytest -q -p no:cacheprovider tests
 ```
+
+## Agent Harness
+
+Use Git and Python 3.11+. GitHub access is needed to fetch the pinned source. No packages or model credentials. This does not establish verifier independence or authorization.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/agent-harness.git source
+  test "$(git -C source rev-parse HEAD)" = abecb8ba1458f455dd66da79f67a970ce842ae4f
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m unittest discover -s tests -v
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m examples.verify_file
+)
+```
+
+Maintainer replay, 4 December 2026: 13/13 passed on Python 3.12.3. The file demo verified the result on attempt 2, not on the first worker claim.
+
+## Idea Factory
+
+Use Git and Node.js 20+ and npm. GitHub access is needed to fetch the pinned source. Initial setup also fetches three locked npm packages. The scenario is not market validation.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/idea-factory.git source
+  test "$(git -C source rev-parse HEAD)" = 03b1ca5d509ad331698d4c6002175d77faf76be4
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm ci --ignore-scripts --no-audit --no-fund
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm test
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm --silent run evaluate -- examples/service.json 100
+)
+```
+
+Maintainer replay, 4 December 2026: 12/12 passed on Node.js 22.23.3. The synthetic 100-run example returned JSON with a comparison and suggested next tests.

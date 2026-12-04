@@ -461,6 +461,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "abecb8ba1458f455dd66da79f67a970ce842ae4f",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/agent-harness.git source\n  test \"$(git -C source rev-parse HEAD)\" = abecb8ba1458f455dd66da79f67a970ce842ae4f\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m unittest discover -s tests -v\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m examples.verify_file\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "13/13 passed on Python 3.12.3. The file demo verified the result on attempt 2, not on the first worker claim.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -902,6 +914,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "03b1ca5d509ad331698d4c6002175d77faf76be4",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ and npm",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/idea-factory.git source\n  test \"$(git -C source rev-parse HEAD)\" = 03b1ca5d509ad331698d4c6002175d77faf76be4\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm ci --ignore-scripts --no-audit --no-fund\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm test\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm --silent run evaluate -- examples/service.json 100\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "12/12 passed on Node.js 22.23.3. The synthetic 100-run example returned JSON with a comparison and suggested next tests.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
