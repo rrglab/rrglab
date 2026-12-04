@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dependency resilience demo | REHT Research Group</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f5;--ink:#172724;--muted:#425852;--line:#bdcbc5;--accent:#155443;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:67rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.02;margin:.55rem 0 1rem;letter-spacing:-.045em;max-width:16ch}
+h2{font-size:1.28rem;margin:0 0 .65rem}.tag{font-size:.83rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--accent)}
+.lede{font-size:1.13rem;max-width:55ch;margin:0 0 1.6rem}.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+button{border:1px solid var(--accent);background:var(--card);color:var(--accent);font:inherit;font-weight:650;border-radius:.45rem;padding:.58rem .8rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:#fff}button:focus-visible{outline:3px solid #a2411d;outline-offset:3px}
+.status{min-height:3rem;margin:.6rem 0 1rem}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1rem 0}
+.tile{border:1px solid var(--line);border-radius:.56rem;padding:.75rem 1rem;background:var(--card);display:flex;flex-direction:column}
+.tile strong{font-size:1.8rem;line-height:1.2}.tile span{font-size:.92rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:1rem;margin-top:1.5rem}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:24rem}
+th,td{padding:.55rem .4rem;vertical-align:top;border-bottom:1px solid #dce5e1}thead th{font-size:.83rem;color:var(--muted)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.deps{margin:0;padding-left:1.1rem;font-size:.88rem}.deps li+li{margin-top:.18rem}
+.badge{display:inline-block;border-radius:.35rem;padding:.12rem .38rem;font-weight:700;font-size:.75rem;line-height:1.35}
+.available .badge,.badge.available{background:#d8ede4;color:#174b3c}.badge.fallback{background:#dce9f8;color:#1c4679}
+.badge.blocked{background:#f5dfd7;color:#772b1a}.badge.unknown{background:#eeeadb;color:#5b480d}
+.notes{color:var(--muted);font-size:.88rem;max-width:78ch;margin-top:1.15rem}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="tag">REHT Research Group · synthetic, offline demo</p>
+<h1>Who do your services depend on?</h1>
+<p class="lede">Explore how a shared supplier affects several services at once, and why a promised alternative is not the same as a tested fallback.</p></header>
+<section aria-labelledby="scenario-title">
+<h2 id="scenario-title">Choose a scenario</h2>
+<div class="controls" role="group" aria-label="Synthetic scenario">
+<button type="button" data-case="normal" aria-pressed="true">Baseline</button>
+<button type="button" data-case="outage" aria-pressed="false">Provider A unavailable</button>
+<button type="button" data-case="rehearsal" aria-pressed="false">After a fallback test</button>
+</div>
+<p id="explanation" class="status"></p>
+<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+<div id="metrics" class="metrics" aria-label="Service outcomes"></div>
+</section>
+<div class="layout">
+<section class="card" aria-labelledby="dependencies-title"><h2 id="dependencies-title">Service dependencies</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable dependency table"><table><thead><tr><th scope="col">Service</th><th scope="col">Outcome</th><th scope="col">Required inputs</th></tr></thead>
+<tbody id="service-rows"></tbody></table></div></section>
+<aside class="card" aria-labelledby="concentration-title"><h2 id="concentration-title">Concentration</h2>
+<p>Number of services that name the same primary provider. A service is counted once per provider.</p><ul id="concentration"></ul></aside>
+</div>
+<p class="notes"><strong>What this does not show:</strong> Real availability, hidden supplier chains, tested migration, jurisdiction, or verified infrastructure independence. A provider labelled “In-house” may still depend on others. “Unassessed” means the fixture does not establish the dependency; it does not mean resilient. No live scans, network calls or provider integrations.</p>
+<noscript><p>Enable JavaScript locally to explore the synthetic scenarios.</p></noscript>
+</main>
+<script id="demo-model">
+(() => {
+  "use strict";
+  const sample = {
+    services: [
+      {name:"Document intake", requirements:[
+        {name:"Identity", primary:"Provider A", evidence:"fixture: identity mapping"},
+        {name:"File storage", primary:"Provider A", evidence:"fixture: storage mapping",
+         fallback:{provider:"Provider B", evidence:"unverified"}}]},
+      {name:"Case decisions", requirements:[
+        {name:"Identity", primary:"Provider A", evidence:"fixture: identity mapping",
+         fallback:{provider:"In-house", evidence:"verified"}},
+        {name:"Decision log", primary:"In-house", evidence:"fixture: log mapping"}]},
+      {name:"Invoice review", requirements:[
+        {name:"Receipt storage", primary:"Provider B", evidence:"fixture: invoice mapping"}]},
+      {name:"Support inbox", requirements:[
+        {name:"Inbox gateway", primary:null, evidence:"no observation in this fixture"}]}
+    ]
+  };
+  const scenarios = {
+    normal:{label:"Baseline",unavailable:[],verified:[]},
+    outage:{label:"Provider A unavailable",unavailable:["Provider A"],verified:[]},
+    rehearsal:{label:"After a fallback test",unavailable:["Provider A"],verified:["Document intake/File storage"]}
+  };
+  function evaluate(data, scenario) {
+    const down=new Set(scenario.unavailable);
+    const upgrades=new Set(scenario.verified);
+    const concentration=new Map();
+    const rows=data.services.map(service=>{
+      const requirements=service.requirements.map(r=>{
+        if(r.primary) {
+          if(!concentration.has(r.primary))concentration.set(r.primary,new Set());
+          concentration.get(r.primary).add(service.name);
+        }
+        const fallback=r.fallback;
+        const confirmed=fallback&&(fallback.evidence==="verified"||upgrades.has(service.name+"/"+r.name));
+        let status="available", used=r.primary;
+        if(!r.primary){status="unknown";used=null;}
+        else if(down.has(r.primary)){
+          if(confirmed&&fallback.provider!==r.primary&&!down.has(fallback.provider)){
+            status="fallback";used=fallback.provider;
+          }else{status="blocked";used=null;}
+        }
+        return {name:r.name,primary:r.primary,evidence:r.evidence,fallback:fallback?.provider??null,
+          fallbackVerified:!!confirmed,status,used};
+      });
+      const has=k=>requirements.some(r=>r.status===k);
+      const status=has("blocked")?"blocked":has("unknown")?"unknown":has("fallback")?"fallback":"available";
+      return {name:service.name,status,requirements};
+    });
+    const totals=Object.fromEntries(["available","fallback","blocked","unknown"].map(k=>[k,rows.filter(r=>r.status===k).length]));
+    return {rows,totals,concentration:[...concentration].map(([provider,services])=>({provider,count:services.size})).sort((a,b)=>b.count-a.count||a.provider.localeCompare(b.provider,"en"))};
+  }
+  globalThis.SovereigntyDemo=Object.freeze({sample,scenarios,evaluate});
+})();
+</script>
+<script id="demo-ui">
+(() => {
+  const {sample,scenarios,evaluate}=globalThis.SovereigntyDemo;
+  const labels={available:"Available",fallback:"On verified fallback",blocked:"Blocked",unknown:"Unassessed"};
+  const hints={
+    normal:"Both document intake and case decisions depend on Provider A. The support inbox is unassessed, not independent.",
+    outage:"Case decisions can switch to a tested alternative. Document intake cannot: its storage fallback is unverified, and identity is still required.",
+    rehearsal:"Testing the storage fallback is useful, but it does not unblock document intake. Identity is still an unresolved dependency."
+  };
+  const $=id=>document.getElementById(id);
+  function add(parent,tag,value,klass) {
+    const node=document.createElement(tag);
+    if(klass)node.className=klass;
+    node.textContent=value;
+    parent.append(node);
+    return node;
+  }
+  function render(key) {
+    const result=evaluate(sample,scenarios[key]);
+    $("explanation").textContent=hints[key];
+    $("result-status").textContent=`${scenarios[key].label}: ${result.totals.blocked} blocked, ${result.totals.unknown} unassessed.`;
+    for(const button of document.querySelectorAll("[data-case]"))button.setAttribute("aria-pressed",String(button.dataset.case===key));
+    const tiles=$("metrics");tiles.replaceChildren();
+    for(const [k,label] of Object.entries(labels)){
+      const tile=add(tiles,"div","","tile "+k);
+      add(tile,"strong",String(result.totals[k]));add(tile,"span",label);
+    }
+    const providers=$("concentration");providers.replaceChildren();
+    for(const x of result.concentration)add(providers,"li",`${x.provider}: ${x.count} service${x.count===1?"":"s"}`);
+    const tbody=$("service-rows");tbody.replaceChildren();
+    for(const row of result.rows) {
+      const tr=add(tbody,"tr","");
+      const name=add(tr,"th",row.name);name.scope="row";
+      const state=add(tr,"td","");add(state,"span",labels[row.status],"badge "+row.status);
+      const deps=add(tr,"td","");const ul=add(deps,"ul","","deps");
+      for(const r of row.requirements) {
+        let text=`${r.name}: ${r.primary??"provider unknown"}`;
+        if(r.fallback)text+=`; alternate ${r.fallback} (${r.fallbackVerified?"verified in fixture":"unverified"})`;
+        if(r.status==="fallback")text+=`; using ${r.used}`;
+        else if(r.status==="blocked")text+="; blocked";
+        const li=add(ul,"li",text);
+        li.title=r.evidence;
+      }
+    }
+  }
+  document.querySelectorAll("[data-case]").forEach(button=>button.addEventListener("click",()=>render(button.dataset.case)));
+  render("normal");
+})();
+</script>
+</body>
+</html>

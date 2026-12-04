@@ -17,6 +17,8 @@ The public collection is a set of separately licensed tools, contracts and exper
 | Inspect AI spend or collect public signals | [Cavo](https://github.com/rrglab/cavo), [Speider](https://github.com/rrglab/speider), [BARO](https://github.com/rrglab/baro) | Distinguish observed costs and signals from causal impact. |
 | Try the Hermes plugin or scout model providers | [Hermes Unlimited beta](https://github.com/rrglab/hermes-unlimited), [JevRouter](https://github.com/rrglab/jevrouter) | Start offline. A beta or a provider listing is not a qualified execution route. |
 
+**Try it offline:** [Sovereignty dependency demo](https://github.com/rrglab/rrglab/tree/main/demos/sovereignty). See what happens when a supplier goes down and why testing one fallback may not restore a whole service.
+
 ## How the pieces relate
 
 - **Discover and compare:** Speider and BARO observe signals; Idea Factory, Inquiry Engine and Oracle Simulator let you test explicit alternatives. Oracle reuses public Idea Factory modules.

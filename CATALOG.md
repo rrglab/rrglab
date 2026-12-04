@@ -91,6 +91,8 @@ Plan scoped work, resume it, keep context and check what actually happened.
 
 Collect public signals, generate hypotheses and compare explicit assumptions.
 
+**Standalone example:** [Sovereignty dependency resilience](demos/sovereignty/) runs locally with synthetic data and no live scans.
+
 - **[Speider](https://github.com/rrglab/speider)** · [Start](https://github.com/rrglab/speider/blob/main/README.md) · [Agent guide](https://github.com/rrglab/speider/blob/main/AGENTS.md) · [v0.1.0](https://github.com/rrglab/speider/releases/tag/v0.1.0) · [release start](https://github.com/rrglab/speider/blob/a5b82c1e189a6803e1117731503ec9f83bc61f6e/README.md) · MIT · source release
   Collect and normalize public RSS, JSON and TED signals. Start with the offline demo; live feeds require authorized access and may fail silently as empty results.
 

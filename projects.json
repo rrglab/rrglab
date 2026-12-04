@@ -1090,5 +1090,17 @@
       }
     }
   ],
-  "version_note": "Default-branch guidance is always indexed. When release.agent_instructions is null, that historical artifact has no AGENTS.md; use its release start guide and use main only to orient."
+  "version_note": "Default-branch guidance is always indexed. When release.agent_instructions is null, that historical artifact has no AGENTS.md; use its release start guide and use main only to orient.",
+  "demos": [
+    {
+      "id": "sovereignty-dependency-resilience",
+      "title": "Sovereignty: dependency resilience",
+      "kind": "offline_synthetic_demo",
+      "guide": "https://github.com/rrglab/rrglab/tree/main/demos/sovereignty",
+      "download": "https://raw.githubusercontent.com/rrglab/rrglab/main/demos/sovereignty/index.html",
+      "network_required": false,
+      "local_verification": "node --test demos/sovereignty/test.mjs",
+      "scope": "A dependency and fallback example using fixtures only; no live scanner or private delivery components."
+    }
+  ]
 }
