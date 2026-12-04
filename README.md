@@ -1,20 +1,33 @@
 # REHT Research Group
 
-Open-source tools and reference implementations for coordinating, governing and verifying AI-assisted work.
+We build tools to help teams **run AI with explicit authority, verify the results, and retain what they learn** without tying their work to a single model provider. We treat model capacity as an input. The longer-lived value is the evidence, workflows and capabilities a team can govern and reuse.
 
-## How the public projects fit together
+The public collection is a set of separately licensed tools, contracts and experiments. It is **not** one hosted platform or a claim that the components are integrated, certified or production-ready.
 
-| Project | Role | Boundary |
+[Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Machine-readable catalogue](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json)
+
+## Start with a job
+
+| I need to… | Start here | Know the boundary |
 | --- | --- | --- |
-| [Hermes Unlimited](https://github.com/rrglab/hermes-unlimited) | Public beta for coordinating requests and services through Hermes Agent | Coordination is not permission to act. |
-| [RACS](https://github.com/rrglab/racs) | Schemas and conformance vectors for action bindings, check reports and execution receipts | A conforming artifact does not prove authority or execution. |
-| [HEIMEL](https://github.com/rrglab/heimel) | Public reference and conformance suite for checking authority at the point where an action has an effect | Reference conformance is not proof of production authorization. The [signed v0.2.0 release](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0) is published separately. |
-| [Veritas](https://github.com/rrglab/veritas) | Tools to record and independently verify receipts and tamper-evident evidence chains | Integrity does not prove that an observation is true or authorize an action. |
+| Understand what an agent is allowed to do | [HEIMEL signed reference](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0), [REHT working draft](https://github.com/rrglab/reht-standard), [RACS](https://github.com/rrglab/racs) | Contracts and reference checks are not production authorization. |
+| Check a test run, receipt or web release | [Quality Factory Lite](https://github.com/rrglab/pr-verification-lab), [Veritas](https://github.com/rrglab/veritas), [Site Release Check](https://github.com/rrglab/site-release-check) | Test results and receipts are evidence, not a substitute for trust policy. |
+| Run or resume bounded work | [Agent Harness](https://github.com/rrglab/agent-harness), [Dirigent](https://github.com/rrglab/dirigent), [Varde](https://github.com/rrglab/varde) | Start locally with trusted inputs. Permission and sandboxing are separate. |
+| Explore an idea or compare scenarios | [Oracle Simulator](https://github.com/rrglab/oracle-simulator), [Idea Factory](https://github.com/rrglab/idea-factory), [Inquiry Engine](https://github.com/rrglab/inquiry-engine) | Assumptions and simulations are not forecasts. Start with the offline examples. |
+| Inspect AI spend or collect public signals | [Cavo](https://github.com/rrglab/cavo), [Speider](https://github.com/rrglab/speider), [BARO](https://github.com/rrglab/baro) | Distinguish observed costs and signals from causal impact. |
+| Try the Hermes plugin or scout model providers | [Hermes Unlimited beta](https://github.com/rrglab/hermes-unlimited), [JevRouter](https://github.com/rrglab/jevrouter) | Start offline. A beta or a provider listing is not a qualified execution route. |
 
-These roles describe complementary interfaces, not a deployed integration or an end-to-end certification.
+## How the pieces relate
 
-## Start here
+- **Discover and compare:** Speider and BARO observe signals; Idea Factory, Inquiry Engine and Oracle Simulator let you test explicit alternatives. Oracle reuses public Idea Factory modules.
+- **Plan and run:** Captain’s Bridge and Skills Registry describe available capabilities. Workflow ISA Compiler builds static workflow artifacts. Agent Harness and Dirigent address execution; Varde and Dyade address continuity.
+- **Govern and verify:** REHT Standard, HEIMEL and RACS describe different parts of the authorization or evidence boundary. Quality Factory Lite produces local test receipts; Veritas verifies evidence. Cavo reconciles usage and invoices without claiming ROI.
+- **Integrate selectively:** Hermes Unlimited is a plugin for Hermes Agent, which has its own [upstream project](https://github.com/NousResearch/hermes-agent). The rest of this map is a guide to roles, not an assurance that every pair interoperates.
 
-- Read the chosen repository's README for a local quick start, prerequisites and limitations.
-- For agent use, follow the repository's own `AGENTS.md`.
-- For the vendor-neutral specification, see [REHT Standard](https://github.com/rrglab/reht-standard), a public working draft.
+## Start as an agent
+
+1. Read [the public entry guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) or [`llms.txt`](https://raw.githubusercontent.com/rrglab/rrglab/main/llms.txt). Select a project by job and limit in [`projects.json`](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json).
+2. Read the repository’s **README** and **AGENTS.md** on its default branch. For reproducible results, pin **the release commit** and use that revision’s start guide; main may be ahead.
+3. Prefer documented local tests or synthetic examples first. Ask the operator before sending private data to a service, making metered requests, changing infrastructure, or acting outside agreed scope.
+
+Most downloads are GitHub **source releases**, not packages published to a registry. Beta, draft, prototype and signed reference are distinct statuses. The catalogue links the exact artifact and license.

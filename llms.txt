@@ -1,0 +1,16 @@
+# REHT Research Group
+
+> Public tools and specifications for verifiable AI execution, evidence, continuity and simulation. These are separate projects, not a hosted platform or a grant of authority.
+
+## Start
+- [Public home](https://github.com/rrglab): Who we are and where to start by job.
+- [Complete human catalogue](https://github.com/rrglab/rrglab/blob/main/CATALOG.md): Project purposes, limits, README, AGENTS and release links.
+- [Machine-readable project catalogue](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json): Current documentation paths, release tags and pinned commits.
+- [Agent entry](https://github.com/rrglab/rrglab/blob/main/AGENTS.md): Choose a tool, pin the release and start offline.
+
+## References
+- [HEIMEL v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0): Canonical signed reference; not production authorization.
+- [REHT Standard working draft](https://github.com/rrglab/reht-standard/releases/tag/v0.5.0-draft.1): Not a stable standard or certification.
+- [Hermes Unlimited public beta](https://github.com/rrglab/hermes-unlimited/releases/tag/source-v0.2.0-beta.8-r1): Standalone public plugin preview; no production dispatch.
+
+A main-branch README may be newer than a release. Prefer the pinned release start guide for execution. Do not send private data, incur cost, or perform live actions without authorization.

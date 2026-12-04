@@ -1,0 +1,1052 @@
+{
+  "schema_version": "1.0",
+  "catalogue_date": "2026-12-04",
+  "organization": "REHT Research Group",
+  "scope": "Public rrglab project repositories, including the separate upstream Hermes Agent fork and the HEIMEL public reference mirror; excludes the GitHub profile repository itself.",
+  "catalogue": "https://github.com/rrglab/rrglab/blob/main/CATALOG.md",
+  "agent_start": "https://github.com/rrglab/rrglab/blob/main/AGENTS.md",
+  "groups": [
+    {
+      "id": "authority",
+      "name": "Authority and conformance",
+      "purpose": "Is an action authorized now, and what evidence supports that decision?"
+    },
+    {
+      "id": "verification",
+      "name": "Verification and quality",
+      "purpose": "Measure observed behavior and verify receipts, tests or web releases."
+    },
+    {
+      "id": "execution",
+      "name": "Agent execution and continuity",
+      "purpose": "Plan scoped work, resume it, keep context and check what actually happened."
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery, simulation and signals",
+      "purpose": "Collect public signals, generate hypotheses and compare explicit assumptions."
+    },
+    {
+      "id": "stewardship",
+      "name": "Provenance, spending and local data",
+      "purpose": "Record evidence and reconcile costs without turning assertions into proof."
+    },
+    {
+      "id": "applied",
+      "name": "Applied and experimental tools",
+      "purpose": "Bounded public examples for voice, spatial, game and human-facing workflows."
+    }
+  ],
+  "projects": [
+    {
+      "id": "heimel",
+      "name": "HEIMEL",
+      "group": "authority",
+      "kind": "signed_reference",
+      "repository_role": "reference_mirror",
+      "github_fork": false,
+      "summary": "Consequence-time authority contract and public reference conformance.",
+      "limits": "Use the canonical signed v0.2.0 at Heimel-open. The rrglab repository is a reference mirror; no new signed release or production authorization is implied.",
+      "repository": "https://github.com/rrglab/heimel",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/heimel/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/heimel/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.2.0",
+        "commit": "456e16935ac2cf0b4f47bc1343b5663cad240dea",
+        "github_prerelease": false,
+        "url": "https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0",
+        "source_start": "https://github.com/Heimel-open/Heimel-/blob/456e16935ac2cf0b4f47bc1343b5663cad240dea/START_HERE.txt"
+      }
+    },
+    {
+      "id": "reht-standard",
+      "name": "REHT Standard",
+      "group": "authority",
+      "kind": "working_draft",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Vendor-neutral execution admissibility and evidence specification.",
+      "limits": "Public working draft, not an adopted standard, certification or deployed service.",
+      "repository": "https://github.com/rrglab/reht-standard",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/reht-standard/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/reht-standard/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.5.0-draft.1",
+        "commit": "0d97bada5d2823712ac1c61f0f2a27756dc5b587",
+        "github_prerelease": true,
+        "url": "https://github.com/rrglab/reht-standard/releases/tag/v0.5.0-draft.1",
+        "source_start": "https://github.com/rrglab/reht-standard/blob/0d97bada5d2823712ac1c61f0f2a27756dc5b587/README.md"
+      }
+    },
+    {
+      "id": "racs",
+      "name": "RACS",
+      "group": "authority",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Portable action and evidence contracts with conformance vectors.",
+      "limits": "Schema and vector checks do not grant authority or prove execution.",
+      "repository": "https://github.com/rrglab/racs",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/racs/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/racs/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.2.2-r1",
+        "commit": "0a455cdfd059bf79050bb307b87fe0e0a9e5d631",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/racs/releases/tag/source-v0.2.2-r1",
+        "source_start": "https://github.com/rrglab/racs/blob/0a455cdfd059bf79050bb307b87fe0e0a9e5d631/README.md"
+      }
+    },
+    {
+      "id": "jackets",
+      "name": "Jackets",
+      "group": "authority",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Agent mandates, scoped entitlement, revocation and admission contracts.",
+      "limits": "In-memory contracts; not an identity provider, runtime authorization gateway or sandbox.",
+      "repository": "https://github.com/rrglab/jackets",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/jackets/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/jackets/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "8a47507d1eed9669f734e32cceb23a9fce990f3f",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/jackets/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/jackets/blob/8a47507d1eed9669f734e32cceb23a9fce990f3f/README.md"
+      }
+    },
+    {
+      "id": "veritas",
+      "name": "Veritas",
+      "group": "verification",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Verify portable receipts, attestations and evidence against configured trust.",
+      "limits": "Trust inputs matter; verification does not prove every upstream assertion.",
+      "repository": "https://github.com/rrglab/veritas",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/veritas/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/veritas/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.2.0-r1",
+        "commit": "e7c8682abe42cff10fb003e1ec0cb198b2e65199",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/veritas/releases/tag/source-v0.2.0-r1",
+        "source_start": "https://github.com/rrglab/veritas/blob/e7c8682abe42cff10fb003e1ec0cb198b2e65199/README.md"
+      }
+    },
+    {
+      "id": "pr-verification-lab",
+      "name": "Quality Factory Lite",
+      "group": "verification",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Run commit-pinned local Python or Node tests and record receipts.",
+      "limits": "Run only code you trust. Optional GitHub workflows are separate from the local verifier.",
+      "repository": "https://github.com/rrglab/pr-verification-lab",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/pr-verification-lab/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/pr-verification-lab/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "c3ef9f73d3d64c1074a0dc5365d3edca30864063",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/pr-verification-lab/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/pr-verification-lab/blob/c3ef9f73d3d64c1074a0dc5365d3edca30864063/README.md"
+      },
+      "start_note": "Local verifier and optional reusable workflows are separate. A missing runtime or skipped test does not count as a pass."
+    },
+    {
+      "id": "site-release-check",
+      "name": "Site Release Check",
+      "group": "verification",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Compare the contents served at a release URL with a supplied contract.",
+      "limits": "Run against a site you own or are authorized to inspect; not proof of all production behavior.",
+      "repository": "https://github.com/rrglab/site-release-check",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/site-release-check/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/site-release-check/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/site-release-check/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/site-release-check/blob/229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b/README.md"
+      },
+      "start_note": "Use the default-branch AGENTS.md for current operator guidance. Start with the offline tests before any live readback."
+    },
+    {
+      "id": "uiux-verifier",
+      "name": "UI/UX Verifier",
+      "group": "verification",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Run browser acceptance checks on a trusted local UI prototype.",
+      "limits": "Browser setup is required for browser checks; scripted checks do not replace user research.",
+      "repository": "https://github.com/rrglab/uiux-verifier",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/uiux-verifier/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/uiux-verifier/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "8324b0a678e57ef6555567805ceb8f809c665878",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/uiux-verifier/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/uiux-verifier/blob/8324b0a678e57ef6555567805ceb8f809c665878/README.md"
+      },
+      "start_note": "Agent guide is on main. Browser test setup may download Playwright Chromium; local browser tests and dependency preparation are distinct."
+    },
+    {
+      "id": "revisjonsvakt",
+      "name": "Revisjonsvakt",
+      "group": "verification",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Find indicators such as coverage exclusions and unsupported claims in local source.",
+      "limits": "Heuristics, not vulnerability proof; reports can quote source. Scan only authorized inputs.",
+      "repository": "https://github.com/rrglab/revisjonsvakt",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/revisjonsvakt/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/revisjonsvakt/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "0d463052f282248688dd7d8ed04718c8a6281f2e",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/revisjonsvakt/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/revisjonsvakt/blob/0d463052f282248688dd7d8ed04718c8a6281f2e/README.md"
+      }
+    },
+    {
+      "id": "agent-exposure-discovery",
+      "name": "Agent Exposure Discovery",
+      "group": "verification",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Inventory recognized agent processes and TCP connection scopes on local Linux.",
+      "limits": "Passive and permission-limited; not an intrusion detector or proof of exfiltration.",
+      "repository": "https://github.com/rrglab/agent-exposure-discovery",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/agent-exposure-discovery/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/agent-exposure-discovery/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "d85731d5d012932827d78a998cc392c559ac01a7",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/agent-exposure-discovery/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/agent-exposure-discovery/blob/d85731d5d012932827d78a998cc392c559ac01a7/README.md"
+      }
+    },
+    {
+      "id": "no-it-phone-home",
+      "name": "No IT Phone Home",
+      "group": "verification",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Render default-deny egress policy and evaluate example flows offline.",
+      "limits": "Start with offline render/evaluate. Live enforcement is unverified; applying rules can break connectivity.",
+      "repository": "https://github.com/rrglab/no-it-phone-home",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/no-it-phone-home/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/no-it-phone-home/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "82e040404416768b02c7fa5f49f424fa57667f1a",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/no-it-phone-home/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/no-it-phone-home/blob/82e040404416768b02c7fa5f49f424fa57667f1a/README.md"
+      },
+      "start_note": "Do not use the install/remove paths in a quick start or apply firewall changes on an occupied machine."
+    },
+    {
+      "id": "agent-harness",
+      "name": "Agent Harness",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "A model-neutral loop for checking execution and outcomes.",
+      "limits": "A source release does not qualify integrations or authorize external actions.",
+      "repository": "https://github.com/rrglab/agent-harness",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/agent-harness/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/agent-harness/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "abecb8ba1458f455dd66da79f67a970ce842ae4f",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/agent-harness/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/agent-harness/blob/abecb8ba1458f455dd66da79f67a970ce842ae4f/README.md"
+      },
+      "start_note": "Start with local tests or documented offline scenario; production clients are outside this release."
+    },
+    {
+      "id": "captains-bridge",
+      "name": "Captain’s Bridge",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Register skills and resolve declared tool requirements against scoped inventory.",
+      "limits": "Public registry extract only; no private connectors, live routing or execution authority.",
+      "repository": "https://github.com/rrglab/captains-bridge",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/captains-bridge/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/captains-bridge/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "e03fe8513f539fa99132fc0e0ff85b2364ed89d3",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/captains-bridge/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/captains-bridge/blob/e03fe8513f539fa99132fc0e0ff85b2364ed89d3/README.md"
+      }
+    },
+    {
+      "id": "valo-skills-registry",
+      "name": "VALO Skills Registry",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Resolve exact declared capabilities and fingerprint skill metadata.",
+      "limits": "Does not install or run skills, verify actual evidence, or grant permission.",
+      "repository": "https://github.com/rrglab/valo-skills-registry",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/valo-skills-registry/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/valo-skills-registry/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "6270967ce57d26e33b47e35671f15202b7af4049",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/valo-skills-registry/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/valo-skills-registry/blob/6270967ce57d26e33b47e35671f15202b7af4049/README.md"
+      }
+    },
+    {
+      "id": "dirigent",
+      "name": "Dirigent",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Local mission state, durable dispatch outbox and restart recovery.",
+      "limits": "Trusted workers only; no sandbox or rollback of external effects.",
+      "repository": "https://github.com/rrglab/dirigent",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/dirigent/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/dirigent/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "309ddb522c91700ed0a68116896ea96eb3a60d02",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/dirigent/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/dirigent/blob/309ddb522c91700ed0a68116896ea96eb3a60d02/README.md"
+      }
+    },
+    {
+      "id": "world-commander",
+      "name": "World Commander",
+      "group": "execution",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Durable local scheduling, restarts and outcome-verification callbacks.",
+      "limits": "Explicit acceptance is separate from process success; not a hosted orchestration service.",
+      "repository": "https://github.com/rrglab/world-commander",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/world-commander/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/world-commander/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.1.0-r1",
+        "commit": "f3d720c2db7426e1eb90a3b9aded51f7a96f9168",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/world-commander/releases/tag/source-v0.1.0-r1",
+        "source_start": "https://github.com/rrglab/world-commander/blob/f3d720c2db7426e1eb90a3b9aded51f7a96f9168/README.md"
+      }
+    },
+    {
+      "id": "dyade",
+      "name": "Dyade",
+      "group": "execution",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Local session history, scoped search and versioned agent memory.",
+      "limits": "Public library, not the full private runtime. Forgetting retracts visibility, not physical erasure; limit access to authorized history.",
+      "repository": "https://github.com/rrglab/dyade",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/dyade/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/dyade/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.1.0-r1",
+        "commit": "3f84d233ba9e11190197506f544b52f6fbd904d0",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/dyade/releases/tag/source-v0.1.0-r1",
+        "source_start": "https://github.com/rrglab/dyade/blob/3f84d233ba9e11190197506f544b52f6fbd904d0/README.md"
+      }
+    },
+    {
+      "id": "varde",
+      "name": "Varde",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Portable session snapshots and evidence-anchored task continuity.",
+      "limits": "Standalone extract; a readiness result is not authority to execute.",
+      "repository": "https://github.com/rrglab/varde",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/varde/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/varde/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "5581f27ce061e6fdad6f25699a28594c32fa06eb",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/varde/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/varde/blob/5581f27ce061e6fdad6f25699a28594c32fa06eb/README.md"
+      }
+    },
+    {
+      "id": "workflow-isa-compiler",
+      "name": "Workflow ISA Compiler",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Compile typed workflow graphs to inspectable static artifacts.",
+      "limits": "No workflow executor, private runtime or deployment connector.",
+      "repository": "https://github.com/rrglab/workflow-isa-compiler",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/workflow-isa-compiler/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/workflow-isa-compiler/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "3fce086c7996afc6b7f032e674c1b2d7bb25b7e7",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/workflow-isa-compiler/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/workflow-isa-compiler/blob/3fce086c7996afc6b7f032e674c1b2d7bb25b7e7/README.md"
+      }
+    },
+    {
+      "id": "valo-function-fabric",
+      "name": "VALO Function Fabric",
+      "group": "execution",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Typed function, graph and pack contracts with refinement checks.",
+      "limits": "Declarative contracts only; not a compiler, runtime or permission system.",
+      "repository": "https://github.com/rrglab/valo-function-fabric",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/valo-function-fabric/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/valo-function-fabric/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v1.1.0",
+        "commit": "0f386ac6554d76e0e6a6d71f40937cd30c044932",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/valo-function-fabric/releases/tag/v1.1.0",
+        "source_start": "https://github.com/rrglab/valo-function-fabric/blob/0f386ac6554d76e0e6a6d71f40937cd30c044932/README.md"
+      }
+    },
+    {
+      "id": "jevrouter",
+      "name": "JevRouter",
+      "group": "execution",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": true,
+      "summary": "Model routing and read-only Compute Scout discovery; start with the offline RRGLab demo.",
+      "limits": "Catalog entries are not available capacity; offline examples do not dispatch or validate a live provider.",
+      "repository": "https://github.com/rrglab/jevrouter",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/jevrouter/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/jevrouter/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.1.0-r1",
+        "commit": "82eac774a489990ce12f15c00e965092e8a594f4",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/jevrouter/releases/tag/source-v0.1.0-r1",
+        "source_start": "https://github.com/rrglab/jevrouter/blob/82eac774a489990ce12f15c00e965092e8a594f4/README.md"
+      }
+    },
+    {
+      "id": "hermes-unlimited",
+      "name": "Hermes Unlimited",
+      "group": "execution",
+      "kind": "beta",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Public plugin beta for scoped companies, services, requests and results in Hermes Agent.",
+      "limits": "No production dispatch or payments. Read the v0.2.0-beta.8 source refresh, not a stable release.",
+      "repository": "https://github.com/rrglab/hermes-unlimited",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/hermes-unlimited/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/hermes-unlimited/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.2.0-beta.8-r1",
+        "commit": "d7fd52b94c6f07981591cb8206393acea469e1e1",
+        "github_prerelease": true,
+        "url": "https://github.com/rrglab/hermes-unlimited/releases/tag/source-v0.2.0-beta.8-r1",
+        "source_start": "https://github.com/rrglab/hermes-unlimited/blob/d7fd52b94c6f07981591cb8206393acea469e1e1/README.md"
+      },
+      "start_note": "Use the standalone test path first; the beta release does not authorize company dispatch."
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent fork",
+      "group": "execution",
+      "kind": "upstream_fork",
+      "repository_role": "upstream_fork",
+      "github_fork": true,
+      "summary": "Upstream Hermes Agent fork; separate from the REHT Hermes Unlimited plugin.",
+      "limits": "Upstream attribution and instructions apply; not a separate REHT release.",
+      "repository": "https://github.com/rrglab/hermes-agent",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/hermes-agent/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/hermes-agent/blob/main/AGENTS.md"
+      },
+      "release": null
+    },
+    {
+      "id": "speider",
+      "name": "Speider",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Collect and normalize public RSS, JSON and TED signals.",
+      "limits": "Start with the offline demo; live feeds require authorized access and may fail silently as empty results.",
+      "repository": "https://github.com/rrglab/speider",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/speider/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/speider/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "a5b82c1e189a6803e1117731503ec9f83bc61f6e",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/speider/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/speider/blob/a5b82c1e189a6803e1117731503ec9f83bc61f6e/README.md"
+      }
+    },
+    {
+      "id": "baro",
+      "name": "BARO",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Deterministic signal and baseline observation pipeline.",
+      "limits": "Observations and receipts are not causal or decision evidence on their own.",
+      "repository": "https://github.com/rrglab/baro",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/baro/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/baro/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.2.0",
+        "commit": "69b9924b3abf3da70daa088704a5bf565793268e",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/baro/releases/tag/v0.2.0",
+        "source_start": "https://github.com/rrglab/baro/blob/69b9924b3abf3da70daa088704a5bf565793268e/README.md"
+      }
+    },
+    {
+      "id": "idea-factory",
+      "name": "Idea Factory",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Reproducible hypothesis testing and scenario simulation.",
+      "limits": "The v0.1.0 release and newer main-branch exploration differ; do not infer empirical truth from simulations.",
+      "repository": "https://github.com/rrglab/idea-factory",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/idea-factory/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/idea-factory/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "03b1ca5d509ad331698d4c6002175d77faf76be4",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/idea-factory/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/idea-factory/blob/03b1ca5d509ad331698d4c6002175d77faf76be4/README.md"
+      },
+      "start_note": "For v0.1.0 follow the README pinned to the release commit; newer exploration and the main-branch agent file are not part of that tag."
+    },
+    {
+      "id": "inquiry-engine",
+      "name": "Inquiry Engine",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Divergent ideation, counterfactuals, falsification and prospective experiments.",
+      "limits": "Start offline; configured model runs can send inputs and incur costs. Results are not empirical validation.",
+      "repository": "https://github.com/rrglab/inquiry-engine",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/inquiry-engine/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/inquiry-engine/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/inquiry-engine/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/inquiry-engine/blob/f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38/README.md"
+      },
+      "start_note": "Start with no-key tests. Take provider examples as separate opt-in work with explicit network and spend permission."
+    },
+    {
+      "id": "oracle-simulator",
+      "name": "Oracle Simulator",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Bounded question-to-simulation, scenario exploration and reproducible replay.",
+      "limits": "Only the public simulator. No private decision engine or later internal research. Optional SciPy solver.",
+      "repository": "https://github.com/rrglab/oracle-simulator",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/oracle-simulator/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/oracle-simulator/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "0c447127878f0c07d212e8eedb9853f261aa9a51",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/oracle-simulator/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/oracle-simulator/blob/0c447127878f0c07d212e8eedb9853f261aa9a51/README.md"
+      }
+    },
+    {
+      "id": "emos-game",
+      "name": "EMOS Game",
+      "group": "discovery",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Generate seeded enterprise scenarios and replay synthetic action streams.",
+      "limits": "Illustrative assumptions, not real-world frequencies or validated economics.",
+      "repository": "https://github.com/rrglab/emos-game",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/emos-game/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/emos-game/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "9f70de424b56ed6d37b4a246000a354e81f64fdd",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/emos-game/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/emos-game/blob/9f70de424b56ed6d37b4a246000a354e81f64fdd/README.md"
+      }
+    },
+    {
+      "id": "janus",
+      "name": "Janus",
+      "group": "stewardship",
+      "kind": "source_snapshot",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Temporal fact journal and evidence-backed hypothesis toolkit.",
+      "limits": "Evidence linkage is not proof of the proposition.",
+      "repository": "https://github.com/rrglab/janus",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/janus/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/janus/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "source-v0.1.0-r1",
+        "commit": "2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/janus/releases/tag/source-v0.1.0-r1",
+        "source_start": "https://github.com/rrglab/janus/blob/2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f/README.md"
+      }
+    },
+    {
+      "id": "cavo",
+      "name": "Cavo",
+      "group": "stewardship",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Reconcile AI usage, invoices and task-level cost observations.",
+      "limits": "Use v0.1.1 for clean installation; accounting evidence does not establish causal ROI.",
+      "repository": "https://github.com/rrglab/cavo",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/cavo/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/cavo/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.1",
+        "commit": "874cbd35f4fb6738efd3612ab2363dd2bfceec65",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/cavo/releases/tag/v0.1.1",
+        "source_start": "https://github.com/rrglab/cavo/blob/874cbd35f4fb6738efd3612ab2363dd2bfceec65/README.md"
+      }
+    },
+    {
+      "id": "vaig",
+      "name": "VAIG",
+      "group": "stewardship",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Standalone evidence and risk assessment instruments.",
+      "limits": "An unverified assessment is not attestation or execution authority.",
+      "repository": "https://github.com/rrglab/vaig",
+      "license": "Apache-2.0",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/vaig/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/vaig/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "759c70079814e691378ada85738e6966fa2c5234",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/vaig/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/vaig/blob/759c70079814e691378ada85738e6966fa2c5234/README.md"
+      }
+    },
+    {
+      "id": "dio",
+      "name": "DIO",
+      "group": "stewardship",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Structure evidence references and verify bundle and transparency-log integrity.",
+      "limits": "Public synthetic examples; integrity relative to trusted keys is not truth, identity or causation.",
+      "repository": "https://github.com/rrglab/dio",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/dio/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/dio/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "4b0d2975d5edac38ec0033d3e2f843a36b3c95c4",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/dio/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/dio/blob/4b0d2975d5edac38ec0033d3e2f843a36b3c95c4/README.md"
+      }
+    },
+    {
+      "id": "model-provenance-api",
+      "name": "Model Provenance API",
+      "group": "stewardship",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Record claims about model lifecycle and artifact lineage.",
+      "limits": "Local in-memory demo with no authentication or cryptographic verification. Never expose it to untrusted clients.",
+      "repository": "https://github.com/rrglab/model-provenance-api",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/model-provenance-api/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/model-provenance-api/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "5d99260c0a99e8b2d4b719f712c15bfa1d94f47c",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/model-provenance-api/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/model-provenance-api/blob/5d99260c0a99e8b2d4b719f712c15bfa1d94f47c/README.md"
+      }
+    },
+    {
+      "id": "personal-data-vault",
+      "name": "Personal Data Vault",
+      "group": "stewardship",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Prototype for encrypted, compartmentalized in-memory JSON.",
+      "limits": "Not durable storage or a production secret manager. Do not migrate existing encrypted data.",
+      "repository": "https://github.com/rrglab/personal-data-vault",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/personal-data-vault/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/personal-data-vault/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "937de0ef86a9b9186ef277ea27b4f37c644c4049",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/personal-data-vault/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/personal-data-vault/blob/937de0ef86a9b9186ef277ea27b4f37c644c4049/README.md"
+      }
+    },
+    {
+      "id": "babelfish",
+      "name": "Babel Fish",
+      "group": "applied",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Find missing intake fields and prepare reviewable submission drafts.",
+      "limits": "Unsigned drafts only; does not submit, grant authority or connect to agencies.",
+      "repository": "https://github.com/rrglab/babelfish",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/babelfish/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/babelfish/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "f919c6c7de7c554982dd34a1fc7ce7feb0c7357f",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/babelfish/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/babelfish/blob/f919c6c7de7c554982dd34a1fc7ce7feb0c7357f/README.md"
+      }
+    },
+    {
+      "id": "factory-dashboard",
+      "name": "Factory Dashboard",
+      "group": "applied",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Render a caller-supplied registry to static HTML.",
+      "limits": "Synthetic examples; not live monitoring or an authoritative factory registry.",
+      "repository": "https://github.com/rrglab/factory-dashboard",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/factory-dashboard/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/factory-dashboard/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "70a53855516c856bf65a14be335d878c82d5ffa7",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/factory-dashboard/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/factory-dashboard/blob/70a53855516c856bf65a14be335d878c82d5ffa7/README.md"
+      }
+    },
+    {
+      "id": "roomit",
+      "name": "Roomit",
+      "group": "applied",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Local visual practice coach with synthetic conversation exercises.",
+      "limits": "No microphone capture, speech synthesis or external advice; not a validated health or learning intervention.",
+      "repository": "https://github.com/rrglab/roomit",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/roomit/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/roomit/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "63096f280cc2a60c51033584b0a262a0e5deee6f",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/roomit/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/roomit/blob/63096f280cc2a60c51033584b0a262a0e5deee6f/README.md"
+      }
+    },
+    {
+      "id": "game-intelligence-sdk",
+      "name": "Game Intelligence SDK",
+      "group": "applied",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Validate the structure of publisher-facing game agent manifests.",
+      "limits": "Does not run candidates, verify digest contents or qualify agents for competition.",
+      "repository": "https://github.com/rrglab/game-intelligence-sdk",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/game-intelligence-sdk/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/game-intelligence-sdk/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "960397e25ceef27e3c79525144cfaf6cb0b8734e",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/game-intelligence-sdk/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/game-intelligence-sdk/blob/960397e25ceef27e3c79525144cfaf6cb0b8734e/README.md"
+      }
+    },
+    {
+      "id": "valo-spatial",
+      "name": "VALO Spatial",
+      "group": "applied",
+      "kind": "prototype",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Local scene contracts, GLB structural checks and schematic preview.",
+      "limits": "Structure checks do not guarantee safe rendering; the demo is not a 3D reconstruction.",
+      "repository": "https://github.com/rrglab/valo-spatial",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/valo-spatial/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/valo-spatial/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "afed84f697fc1494fd269b4053adec76464481da",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/valo-spatial/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/valo-spatial/blob/afed84f697fc1494fd269b4053adec76464481da/README.md"
+      }
+    },
+    {
+      "id": "valo-transcription",
+      "name": "VALO Transcription",
+      "group": "applied",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Preserve podcast source fingerprints and optionally generate local timestamped transcripts.",
+      "limits": "Offline tests cover catalog logic, not live audio retrieval or transcription quality; use media you have rights to process.",
+      "repository": "https://github.com/rrglab/valo-transcription",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/valo-transcription/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/valo-transcription/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "8f622fffa61f6b2802fdce215f57ff1001cae495",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/valo-transcription/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/valo-transcription/blob/8f622fffa61f6b2802fdce215f57ff1001cae495/README.md"
+      }
+    },
+    {
+      "id": "voiceguard",
+      "name": "VoiceGuard",
+      "group": "applied",
+      "kind": "toolkit",
+      "repository_role": "published_project",
+      "github_fork": false,
+      "summary": "Describe voice source fingerprints, rights references and revocation metadata.",
+      "limits": "No audio synthesis or identity, consent or permission verification.",
+      "repository": "https://github.com/rrglab/voiceguard",
+      "license": "MIT",
+      "documentation": {
+        "ref": "main",
+        "readme": "https://github.com/rrglab/voiceguard/blob/main/README.md",
+        "agent_instructions": "https://github.com/rrglab/voiceguard/blob/main/AGENTS.md"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "commit": "e32e5a5f0792267d2f2881274b7feb31b3bfad76",
+        "github_prerelease": false,
+        "url": "https://github.com/rrglab/voiceguard/releases/tag/v0.1.0",
+        "source_start": "https://github.com/rrglab/voiceguard/blob/e32e5a5f0792267d2f2881274b7feb31b3bfad76/README.md"
+      }
+    }
+  ]
+}
