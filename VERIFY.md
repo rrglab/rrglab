@@ -17,10 +17,10 @@ From a local copy of this repo, validate the catalogue and optionally compare sp
 
 ```sh
 python3 verify_catalog.py
-python3 verify_catalog.py --check-release site-release-check --check-release pr-verification-lab --check-release heimel --check-release hermes-unlimited
+python3 verify_catalog.py --check-release veritas --check-release site-release-check --check-release pr-verification-lab --check-release heimel --check-release hermes-unlimited
 ```
 
-## Four small checks without model API credentials
+## Five small checks without model API credentials
 
 Use a new disposable workspace for each block (for example, `cd "$(mktemp -d)"` and remove it when finished). Fetching source or test dependencies requires ordinary network access. None of the checks below calls a model or needs a provider key. There is no promise of sandboxing.
 
@@ -73,6 +73,27 @@ assert r["result"] == "PASS" and r["target_sha"] == sys.argv[1]
 assert r["tests_reported"] == 1 and r["skipped_reported"] == 0
 print("PASS: one synthetic test at the expected target commit.")
 PY
+```
+
+### Veritas · verify an existing receipt chain
+
+**Observed on 2026-12-04:** 162 tests passed; the CLI verified a two-entry synthetic receipt chain. GitHub and package-index access are needed for setup; there are no model credentials or hosted verification calls. This verifies chain consistency, not that the recorded events are true or that an unanchored chain is complete.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.2.0-r1 https://github.com/rrglab/veritas.git veritas
+  test "$(git -C veritas rev-parse HEAD)" = e7c8682abe42cff10fb003e1ec0cb198b2e65199
+  cd veritas
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv .venv
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" .venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir -q -e '.[dev]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" .venv/bin/python -m pytest -q -p no:cacheprovider
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" .venv/bin/python examples/demo.py
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" .venv/bin/veritas-verify demo-ledger.jsonl
+)
 ```
 
 ### HEIMEL · verify the signed reference

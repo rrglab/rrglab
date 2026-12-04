@@ -16,8 +16,9 @@
 - [Independent incident coding](https://github.com/rrglab/rrglab/tree/main/methods/independent-incident-coding): Public method and synthetic case.
 
 ## Reproduce
+- [Verify a synthetic receipt chain with Veritas](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#veritas--verify-an-existing-receipt-chain): branch-independent source release, local Python replay.
 - [Project data in normal GitHub view](https://github.com/rrglab/rrglab/blob/main/projects.json): Use this if the raw host is blocked.
-- [Verify the catalogue and four pinned checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md): Includes a GitHub Contents API fallback.
+- [Verify the catalogue and five pinned checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md): Includes a GitHub Contents API fallback.
 
 ## References
 - [HEIMEL v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0): Canonical signed reference; not production authorization.

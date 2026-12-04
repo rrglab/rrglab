@@ -199,6 +199,18 @@
         "agent_instructions": "https://github.com/rrglab/veritas/blob/e7c8682abe42cff10fb003e1ec0cb198b2e65199/AGENTS.md",
         "repository": "https://github.com/rrglab/veritas"
       },
+      "quick_check": {
+        "commit": "e7c8682abe42cff10fb003e1ec0cb198b2e65199",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.2.0-r1 https://github.com/rrglab/veritas.git veritas\n  test \"$(git -C veritas rev-parse HEAD)\" = e7c8682abe42cff10fb003e1ec0cb198b2e65199\n  cd veritas\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv .venv\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" .venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir -q -e '.[dev]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" .venv/bin/python -m pytest -q -p no:cacheprovider\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" .venv/bin/python examples/demo.py\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" .venv/bin/veritas-verify demo-ledger.jsonl\n)"
+        ],
+        "observed_on": "2026-12-04",
+        "observed_result": "162 tests passed; the CLI verified a two-entry synthetic receipt chain.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
+      },
       "model_access": {
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
