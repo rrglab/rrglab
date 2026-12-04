@@ -78,7 +78,11 @@ PY
 ### HEIMEL · verify the signed reference
 
 **Observed on 2026-12-04:** Detached signature and payload verified; 79/79 public reference vectors passed.
-Use the canonical release repository below. The rrglab mirror is for orientation, not a second signed release. A reference result is not production authorization.
+Use a Git checkout of the canonical release below, not GitHub's source ZIP/tarball: the verifier reads the tracked-files list. The rrglab mirror is for orientation, not a second signed release.
+
+The signature checks the manifest against the key bundled in that release. Its SHA-256 fingerprint (DER SubjectPublicKeyInfo) is `b3a3e9d5797ce9e24450996b66c5780e211da861a72547ed94ba9f7fe6c77452`. This is an identification aid, not an independently authenticated trust anchor. No independent identity or production authorization follows from the signature.
+
+This example runs the reference conformance suite, not TLC model checking. The TLC asset pinned by the immutable release returned HTTP 404 when checked on 2026-12-04; the release's formal-model workflow is not reproduced here.
 
 ```sh
 set -eu

@@ -46,7 +46,7 @@
       "repository_role": "reference_mirror",
       "github_fork": false,
       "summary": "Consequence-time authority contract and public reference conformance.",
-      "limits": "Use the canonical signed v0.2.0 at Heimel-open. The rrglab repository is a reference mirror; no new signed release or production authorization is implied.",
+      "limits": "Use quick_check in a Git checkout of canonical v0.2.0; a source archive is not enough. The signature checks the bundled key, not independently authenticated origin. The rrglab repository is an orientation mirror.",
       "repository": "https://github.com/rrglab/heimel",
       "license": "Apache-2.0",
       "documentation": {

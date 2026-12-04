@@ -6,7 +6,7 @@ This catalogue covers 42 project entries; the 43rd public repository is this pro
 
 Each project has a human start on the default branch, an agent guide, and a versioned artifact when available. **Start** is documentation on main. **Release** is a pinned piece of source or the canonical signed reference. For exact behavior, read the start guide at the release revision rather than assuming it matches main. Use local synthetic examples before any optional live action.
 
-Five historical artifacts have no agent guide at the release commit: Agent Harness, HEIMEL, Idea Factory, Site Release Check and UI/UX Verifier. The **Agent guide** links still give current orientation; the individual **release start** links give instructions at the released revision. Historical tags were not moved.
+Five historical artifacts have no agent guide at the release commit: Agent Harness, HEIMEL, Idea Factory, Site Release Check and UI/UX Verifier. The **Agent guide** links still give current orientation; **Release start** links identify documents in the released tree, not commands guaranteed to check out that tree. Prefer [the pinned quick checks](VERIFY.md) where offered. Historical tags were not moved.
 
 ## Authority and conformance
 
@@ -14,7 +14,7 @@ Is an action authorized now, and what evidence supports that decision?
 
 **Standalone example:** [Proposal is not permission](demos/governance/) is a synthetic, offline illustration, not a HEIMEL implementation.
 
-- **[HEIMEL](https://github.com/rrglab/heimel)** · [Start](https://github.com/rrglab/heimel/blob/main/README.md) · [Agent guide](https://github.com/rrglab/heimel/blob/main/AGENTS.md) · [v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0) · [release start](https://github.com/Heimel-open/Heimel-/blob/456e16935ac2cf0b4f47bc1343b5663cad240dea/START_HERE.txt) · Apache-2.0 · signed reference
+- **[HEIMEL](https://github.com/rrglab/heimel)** · [Start](https://github.com/rrglab/heimel/blob/main/README.md) · [Agent guide](https://github.com/rrglab/heimel/blob/main/AGENTS.md) · [v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0) · [release start](https://github.com/Heimel-open/Heimel-/blob/456e16935ac2cf0b4f47bc1343b5663cad240dea/START_HERE.txt) · [Pinned local check and signature limits](VERIFY.md#heimel--verify-the-signed-reference) · Apache-2.0 · signed reference
   Consequence-time authority contract and public reference conformance. Use the canonical signed v0.2.0 at Heimel-open. The rrglab repository is a reference mirror; no new signed release or production authorization is implied.
 
 - **[REHT Standard](https://github.com/rrglab/reht-standard)** · [Start](https://github.com/rrglab/reht-standard/blob/main/README.md) · [Agent guide](https://github.com/rrglab/reht-standard/blob/main/AGENTS.md) · [v0.5.0-draft.1](https://github.com/rrglab/reht-standard/releases/tag/v0.5.0-draft.1) · [release start](https://github.com/rrglab/reht-standard/blob/0d97bada5d2823712ac1c61f0f2a27756dc5b587/README.md) · Apache-2.0 · working draft
