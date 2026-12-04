@@ -4,6 +4,8 @@
 
 Each project has a human start on the default branch, an agent guide, and a versioned artifact when available. **Start** is documentation on main. **Release** is a pinned piece of source or the canonical signed reference. For exact behavior, read the start guide at the release revision rather than assuming it matches main. Use local synthetic examples before any optional live action.
 
+Five historical artifacts have no agent guide at the release commit: Agent Harness, HEIMEL, Idea Factory, Site Release Check and UI/UX Verifier. The **Agent guide** links still give current orientation; the individual **release start** links give instructions at the released revision. Historical tags were not moved.
+
 ## Authority and conformance
 
 Is an action authorized now, and what evidence supports that decision?
