@@ -34,6 +34,17 @@ The public collection is a set of separately licensed tools, contracts and exper
 - **Govern and verify:** REHT Standard, HEIMEL and RACS describe different parts of the authorization or evidence boundary. Quality Factory Lite produces local test receipts; Veritas verifies evidence. Cavo reconciles usage and invoices without claiming ROI.
 - **Integrate selectively:** Hermes Unlimited is a plugin for Hermes Agent, which has its own [upstream project](https://github.com/NousResearch/hermes-agent). The rest of this map is a guide to roles, not an assurance that every pair interoperates.
 
+## Model access
+
+All public projects have an agent entry point and are usable through their
+documented interfaces. See `model_access` in [projects.json](https://github.com/rrglab/rrglab/blob/main/projects.json)
+for the documented access mode of each project. Where model calls are supported,
+use the project's own explicit provider configuration. For example, the
+[Oracle browser simulator](https://rrglab.github.io/oracle-simulator/) accepts
+portable model proposals; its local server supports OpenAI-compatible endpoints.
+Deterministic tools do not acquire an LLM dependency. Model access is not
+permission to use credentials, spend money or send private information.
+
 ## Start as an agent
 
 1. Read [the public entry guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) or [`llms.txt` on GitHub](https://github.com/rrglab/rrglab/blob/main/llms.txt). Select a project by job and limit in [`projects.json` on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json). If the raw host is blocked, use the GitHub file view or [Contents API instructions](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#fetch-the-catalogue-without-the-raw-host).

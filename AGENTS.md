@@ -11,3 +11,8 @@ This repository only publishes navigation. It is not a runtime, tool authority, 
 See [CATALOG.md](CATALOG.md) for project groups, human entry links and known limitations. [llms.txt](llms.txt) gives a compact text entry.
 
 If the raw host is blocked, read [projects.json in the GitHub file view](https://github.com/rrglab/rrglab/blob/main/projects.json) or use the [Contents API fallback and pinned examples](VERIFY.md).
+
+For model-assisted work, inspect the selected project's `model_access` entry in
+projects.json. External-agent mode means use the documented local interface,
+not a built-in provider adapter. Prefer the offline path; obtain explicit
+authorization before configuring or calling an external model.

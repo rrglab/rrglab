@@ -15,6 +15,14 @@ class CatalogueTests(unittest.TestCase):
         self.data = json.loads((HERE / "projects.json").read_text())
         self.rows = subject.validate(self.data)
 
+    def test_every_project_declares_model_access(self):
+        self.assertEqual(len(self.rows), self.data["project_count"])
+        doc = copy.deepcopy(self.data)
+        del doc["projects"][0]["model_access"]
+        with self.assertRaises(KeyError):
+            subject.validate(doc)
+        self.assertEqual(self.rows["oracle-simulator"]["model_access"]["mode"], "optional-provider")
+
     def test_one_upstream_fork_without_release(self):
         self.assertEqual([p["id"] for p in self.rows.values() if not p["release"]], ["hermes-agent"])
 
