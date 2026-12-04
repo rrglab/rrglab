@@ -6,7 +6,24 @@ The public collection is a set of separately licensed tools, contracts and exper
 
 [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
-## Try one verified starting point
+**Start here: did the expected version actually reach a website?** [Site Release Check v0.1.0](https://github.com/rrglab/site-release-check/releases/tag/v0.1.0) checks what a website serves, not just whether deployment reported success. Try it first on a local test server: Git and Node.js 18+ with npm, no API keys or dependencies to install. GitHub access is needed only to fetch the source.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/site-release-check.git checker
+  test "$(git -C checker rev-parse HEAD)" = 229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b
+  cd checker
+  env -i PATH="$PATH" HOME="$work" npm test
+)
+```
+
+Expected: 9 tests pass, including rejection of stale content served with HTTP 200. [What this check proves and does not prove](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check).
+
+## Other starting points
 
 - **Verify a local result:** [Quality Factory Lite, one synthetic test and receipt](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt).
 - **Check the signed reference:** [HEIMEL v0.2.0, 79 reference vectors](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#heimel--verify-the-signed-reference).
@@ -17,7 +34,7 @@ The public collection is a set of separately licensed tools, contracts and exper
 | I need to… | Start here | Know the boundary |
 | --- | --- | --- |
 | Understand what an agent is allowed to do | [HEIMEL signed reference](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0), [REHT working draft](https://github.com/rrglab/reht-standard), [RACS](https://github.com/rrglab/racs) | Contracts and reference checks are not production authorization. |
-| Check a test run, receipt or web release | [Quality Factory Lite](https://github.com/rrglab/pr-verification-lab), [Veritas](https://github.com/rrglab/veritas), [Site Release Check](https://github.com/rrglab/site-release-check) | Test results and receipts are evidence, not a substitute for trust policy. |
+| Check a test run, receipt or web release | **Test a trusted checkout and issue a receipt:** [Quality Factory Lite](https://github.com/rrglab/pr-verification-lab). **Check evidence you already have:** [Veritas](https://github.com/rrglab/veritas). **Check the content a website serves:** [Site Release Check](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check). | Test results and receipts are evidence, not a substitute for trust policy. |
 | Run or resume bounded work | [Agent Harness](https://github.com/rrglab/agent-harness), [Dirigent](https://github.com/rrglab/dirigent), [Varde](https://github.com/rrglab/varde) | Start locally with trusted inputs. Permission and sandboxing are separate. |
 | Explore an idea or compare scenarios | [Oracle Simulator](https://github.com/rrglab/oracle-simulator), [Idea Factory](https://github.com/rrglab/idea-factory), [Inquiry Engine](https://github.com/rrglab/inquiry-engine) | Assumptions and simulations are not forecasts. Start with the offline examples. |
 | Inspect AI spend or collect public signals | [Cavo](https://github.com/rrglab/cavo), [Speider](https://github.com/rrglab/speider), [BARO](https://github.com/rrglab/baro) | Distinguish observed costs and signals from causal impact. |

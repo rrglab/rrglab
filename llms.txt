@@ -3,6 +3,7 @@
 > Public tools and specifications for verifiable AI execution, evidence, continuity and simulation. These are separate projects, not a hosted platform or a grant of authority.
 
 ## Start
+- [Site Release Check v0.1.0: verify what a website serves](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#site-release-check): pinned commit `229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b`; local Node.js fixtures, no model credentials. GitHub access is needed to fetch source.
 - [Public home](https://github.com/rrglab): Who we are and where to start by job.
 - [Complete human catalogue](https://github.com/rrglab/rrglab/blob/main/CATALOG.md): Project purposes, limits, README, AGENTS and release links.
 - [Machine-readable project catalogue](https://raw.githubusercontent.com/rrglab/rrglab/main/projects.json): Current documentation paths, release tags and pinned commits.
@@ -16,7 +17,7 @@
 
 ## Reproduce
 - [Project data in normal GitHub view](https://github.com/rrglab/rrglab/blob/main/projects.json): Use this if the raw host is blocked.
-- [Verify the catalogue and three pinned checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md): Includes a GitHub Contents API fallback.
+- [Verify the catalogue and four pinned checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md): Includes a GitHub Contents API fallback.
 
 ## References
 - [HEIMEL v0.2.0](https://github.com/Heimel-open/Heimel-/releases/tag/v0.2.0): Canonical signed reference; not production authorization.

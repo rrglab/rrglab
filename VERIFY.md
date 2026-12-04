@@ -17,12 +17,31 @@ From a local copy of this repo, validate the catalogue and optionally compare sp
 
 ```sh
 python3 verify_catalog.py
-python3 verify_catalog.py --check-release pr-verification-lab --check-release heimel --check-release hermes-unlimited
+python3 verify_catalog.py --check-release site-release-check --check-release pr-verification-lab --check-release heimel --check-release hermes-unlimited
 ```
 
-## Three small checks without model API credentials
+## Four small checks without model API credentials
 
 Use a new disposable workspace for each block (for example, `cd "$(mktemp -d)"` and remove it when finished). Fetching source or test dependencies requires ordinary network access. None of the checks below calls a model or needs a provider key. There is no promise of sandboxing.
+
+### Site Release Check
+
+**Observed on 2026-12-04:** 9/9 passed, zero skips (Node.js 24.22.3). The tests serve synthetic content on localhost and verify it over HTTP. They also reject stale content even when the server reports HTTP 200. GitHub access is needed to fetch [v0.1.0](https://github.com/rrglab/site-release-check/releases/tag/v0.1.0); no external website or model provider is used by the tests.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/site-release-check.git checker
+  test "$(git -C checker rev-parse HEAD)" = 229ffd9f40ab6dfaab581ae6a70353ac08ef5d7b
+  cd checker
+  env -i PATH="$PATH" HOME="$work" npm test
+)
+```
+
+This checks the pinned release against local fixtures. It does not attest to any live deployment, its provenance, or browser behavior. Do not run the bundled example contract as an offline test: it points to example.com.
 
 ### Quality Factory Lite · get one receipt
 
