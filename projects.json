@@ -657,6 +657,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "f3d720c2db7426e1eb90a3b9aded51f7a96f9168",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/world-commander.git source\n  test \"$(git -C source rev-parse HEAD)\" = f3d720c2db7426e1eb90a3b9aded51f7a96f9168\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir pytest\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "29 tests and 4 subtests passed on Python 3.12.3 with pytest 9.2.0.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -688,6 +700,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "3f84d233ba9e11190197506f544b52f6fbd904d0",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv and SQLite FTS5",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/dyade.git source\n  test \"$(git -C source rev-parse HEAD)\" = 3f84d233ba9e11190197506f544b52f6fbd904d0\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir pytest\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" dyade_unified_memory.py --help\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "8/8 on Python 3.12.3 with pytest 9.2.0; CLI help also succeeded.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1148,6 +1172,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/janus.git source\n  test \"$(git -C source rev-parse HEAD)\" = 2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "19/19 on Python 3.12.3 with pytest 9.2.0, Pydantic 2.14.4 and jsonschema 4.26.0.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {

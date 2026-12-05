@@ -405,3 +405,67 @@ Use Git and Python 3.11+ with venv on Linux or macOS. Network access is needed t
 ```
 
 Maintainer replay, 5 December 2026: 37/37 on Python 3.12.3 with pytest 9.2.0 and Pydantic 2.14.4.
+
+## Dyade
+
+Use Git and Python 3.11+ with venv. Network access is needed to fetch source and install test dependencies, not to run the fixtures. Requires SQLite FTS5 in Python. Tests use temporary fixture databases, not any user’s session history. Forget retracts the current view; it is not deletion of stored revisions.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/dyade.git source
+  test "$(git -C source rev-parse HEAD)" = 3f84d233ba9e11190197506f544b52f6fbd904d0
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir pytest
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" dyade_unified_memory.py --help
+)
+```
+
+Maintainer replay, 5 December 2026: 8/8 on Python 3.12.3 with pytest 9.2.0; CLI help also succeeded.
+
+## Janus
+
+Use Git and Python 3.11+ with venv. Network access is needed to fetch source and install test dependencies, not to run the fixtures. Uses synthetic observations to test time-scoped queries, evidence and outcome assessments. These are not causal assessments or proof of production tenant isolation.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/janus.git source
+  test "$(git -C source rev-parse HEAD)" = 2bbbb48cf5c80574e4002cb0214dfdfcd1b2181f
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+)
+```
+
+Maintainer replay, 5 December 2026: 19/19 on Python 3.12.3 with pytest 9.2.0, Pydantic 2.14.4 and jsonschema 4.26.0.
+
+## World Commander
+
+Use Git and Python 3.11+ with venv. Network access is needed to fetch source and install test dependencies, not to run the fixtures. Exercises local synthetic jobs only. No live adapter, remote worker or real effect is required. Job state and independent verification are separate.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/world-commander.git source
+  test "$(git -C source rev-parse HEAD)" = f3d720c2db7426e1eb90a3b9aded51f7a96f9168
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir pytest
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+)
+```
+
+Maintainer replay, 5 December 2026: 29 tests and 4 subtests passed on Python 3.12.3 with pytest 9.2.0.
