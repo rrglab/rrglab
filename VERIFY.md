@@ -719,3 +719,86 @@ Use Git and Python 3.11+ with venv. Fetching source and installing test dependen
 ```
 
 Maintainer replay, 5 December 2026: 10/10 on Python 3.12.3 with pytest 9.2.0.
+
+## DIO
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Checks a synthetic case and integrity fixtures. Valid structure or signatures are not proof of the claims, identities, or causal links in a case.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/dio.git source
+  test "$(git -C source rev-parse HEAD)" = 4b0d2975d5edac38ec0033d3e2f843a36b3c95c4
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest discover -s tests -v
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" src/validate.py fixtures/valid-case.json
+)
+```
+
+Maintainer replay, 5 December 2026: 83/83 on Python 3.12.3. The case fixture returned VALID.
+
+## Personal Data Vault
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Uses only fixture values and an ephemeral key. It does not test durable storage, migration, or a production authentication boundary.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/personal-data-vault.git source
+  test "$(git -C source rev-parse HEAD)" = 937de0ef86a9b9186ef277ea27b4f37c644c4049
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 20/20 on Python 3.12.3. The demo reported PASS for a synthetic encrypted round trip.
+
+## Babel Fish
+
+Use Git and Node.js 20+ (npm). GitHub access is needed only to fetch the source. Runs an offline structured-intake demo. Its result is a draft, not a signed or submitted form.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/babelfish.git source
+  test "$(git -C source rev-parse HEAD)" = f919c6c7de7c554982dd34a1fc7ce7feb0c7357f
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm run demo
+)
+```
+
+Maintainer replay, 5 December 2026: 2/2 on Node.js 22.23.3. The demo correctly withheld readiness because a required fact was missing.
+
+## Roomit
+
+Use Git and Node.js 20+ (npm). GitHub access is needed only to fetch the source. Runs the static contract tests only. No browser, server, microphone, or speech provider is started; these tests do not establish usability or practice outcomes.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/roomit.git source
+  test "$(git -C source rev-parse HEAD)" = 63096f280cc2a60c51033584b0a262a0e5deee6f
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+)
+```
+
+Maintainer replay, 5 December 2026: 7/7 on Node.js 22.23.3, zero skips. No browser workflow was tested.

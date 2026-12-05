@@ -1397,6 +1397,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "4b0d2975d5edac38ec0033d3e2f843a36b3c95c4",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/dio.git source\n  test \"$(git -C source rev-parse HEAD)\" = 4b0d2975d5edac38ec0033d3e2f843a36b3c95c4\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m unittest discover -s tests -v\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" src/validate.py fixtures/valid-case.json\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "83/83 on Python 3.12.3. The case fixture returned VALID.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1471,6 +1483,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "937de0ef86a9b9186ef277ea27b4f37c644c4049",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/personal-data-vault.git source\n  test \"$(git -C source rev-parse HEAD)\" = 937de0ef86a9b9186ef277ea27b4f37c644c4049\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "20/20 on Python 3.12.3. The demo reported PASS for a synthetic encrypted round trip.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1502,6 +1526,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "f919c6c7de7c554982dd34a1fc7ce7feb0c7357f",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/babelfish.git source\n  test \"$(git -C source rev-parse HEAD)\" = f919c6c7de7c554982dd34a1fc7ce7feb0c7357f\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm run demo\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "2/2 on Node.js 22.23.3. The demo correctly withheld readiness because a required fact was missing.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1564,6 +1600,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "63096f280cc2a60c51033584b0a262a0e5deee6f",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/roomit.git source\n  test \"$(git -C source rev-parse HEAD)\" = 63096f280cc2a60c51033584b0a262a0e5deee6f\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "7/7 on Node.js 22.23.3, zero skips. No browser workflow was tested.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
