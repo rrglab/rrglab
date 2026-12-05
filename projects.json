@@ -196,6 +196,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "8a47507d1eed9669f734e32cceb23a9fce990f3f",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/jackets.git source\n  test \"$(git -C source rev-parse HEAD)\" = 8a47507d1eed9669f734e32cceb23a9fce990f3f\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir pytest\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "10/10 on Python 3.12.3 with pytest 9.2.0.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1007,6 +1019,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "a5b82c1e189a6803e1117731503ec9f83bc61f6e",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/speider.git source\n  test \"$(git -C source rev-parse HEAD)\" = a5b82c1e189a6803e1117731503ec9f83bc61f6e\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "35/35 on Python 3.12.3 with pytest 9.2.0; the demo parsed one synthetic RSS entry.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1038,6 +1062,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "69b9924b3abf3da70daa088704a5bf565793268e",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.2.0 https://github.com/rrglab/baro.git source\n  test \"$(git -C source rev-parse HEAD)\" = 69b9924b3abf3da70daa088704a5bf565793268e\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/pipeline_protocol_demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "20 tests and seven subtests passed on Python 3.12.3 with pytest 9.2.0; the demo created and verified a receipt for a synthetic signal.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {

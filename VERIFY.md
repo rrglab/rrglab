@@ -654,3 +654,68 @@ PY
 ```
 
 Maintainer replay, 5 December 2026: Eight schema definitions passed their meta-schema checks with jsonschema 4.26.0. The published vector lists 17 distinct cases; none were executed.
+
+## Speider
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Runs synthetic feed fixtures and the bundled offline demo. It does not establish live feed availability or coverage.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/speider.git source
+  test "$(git -C source rev-parse HEAD)" = a5b82c1e189a6803e1117731503ec9f83bc61f6e
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 35/35 on Python 3.12.3 with pytest 9.2.0; the demo parsed one synthetic RSS entry.
+
+## BARO
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Tests baseline comparisons and integrity of pipeline receipts on synthetic inputs. It does not establish whether the input observations are true or causal.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.2.0 https://github.com/rrglab/baro.git source
+  test "$(git -C source rev-parse HEAD)" = 69b9924b3abf3da70daa088704a5bf565793268e
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/pipeline_protocol_demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 20 tests and seven subtests passed on Python 3.12.3 with pytest 9.2.0; the demo created and verified a receipt for a synthetic signal.
+
+## Jackets
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Tests local, in-memory mandate and entitlement behavior. It does not authenticate issuers, authorize effects, or provide a production gateway.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/jackets.git source
+  test "$(git -C source rev-parse HEAD)" = 8a47507d1eed9669f734e32cceb23a9fce990f3f
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir pytest
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+)
+```
+
+Maintainer replay, 5 December 2026: 10/10 on Python 3.12.3 with pytest 9.2.0.
