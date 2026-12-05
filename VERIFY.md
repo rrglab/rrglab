@@ -2,6 +2,8 @@
 
 The GitHub account contains **43 public repositories: 42 project entries and this profile/catalogue repository**. The catalogue distinguishes REHT-hosted releases, the HEIMEL mirror with its canonical signed release in another repository, and upstream forks. A project can have a release without being production-ready. These are maintainer replays, not independent attestations.
 
+Each of the **41 pinned releases** has a maintainer-checked recipe in [projects.json](projects.json) under `quick_check`. Use the recipe from the catalogue, not unpinned clone commands in older release documents. Checks range from schema validation or a small demo to a test suite; see each recipe’s scope. The upstream Hermes Agent fork has no rrglab release and is not counted.
+
 ## Fetch the catalogue without the raw host
 
 - [Read projects.json on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) or open the [rendered project catalogue](CATALOG.md).
@@ -888,3 +890,91 @@ Use Git and Node.js 20+ (npm). GitHub access is needed to fetch the source. Runs
 ```
 
 Maintainer replay, 5 December 2026: 26/26 on Node.js 22.23.3, zero skips. No browser workflow was tested.
+
+## Revisjonsvakt
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Scans only the bundled synthetic example. Flags are heuristics, not proof of a defect. Real reports can include source text.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/revisjonsvakt.git source
+  test "$(git -C source rev-parse HEAD)" = 0d463052f282248688dd7d8ed04718c8a6281f2e
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[dev]'
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/rv" scan examples/sample --format json
+)
+```
+
+Maintainer replay, 5 December 2026: 21/21 on Python 3.12.3. The synthetic scan flagged one known test-coverage exclusion.
+
+## Agent Exposure Discovery
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Linux only. Runs the synthetic proc fixture tests and prints a policy template; it does not scan the host, enumerate live connections or send telemetry.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/agent-exposure-discovery.git source
+  test "$(git -C source rev-parse HEAD)" = d85731d5d012932827d78a998cc392c559ac01a7
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e .
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest discover -s tests -v
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/agent-exposure" policy-template
+)
+```
+
+Maintainer replay, 5 December 2026: 17/17 on Python 3.12.3 on Linux. The command printed only the default policy template.
+
+## VALO Transcription
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Tests mocked catalog responses and the CLI help. It does not fetch audio or model weights, run transcription, or verify transcript quality.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/valo-transcription.git source
+  test "$(git -C source rev-parse HEAD)" = 8f622fffa61f6b2802fdce215f57ff1001cae495
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest -v
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" transcribe.py --help
+)
+```
+
+Maintainer replay, 5 December 2026: 2/2 on Python 3.12.3. CLI help succeeded; no audio was fetched.
+
+## VoiceGuard
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. Tests declared provenance metadata, using no audio or biometric data. It does not authenticate speakers or verify consent.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/voiceguard.git source
+  test "$(git -C source rev-parse HEAD)" = e32e5a5f0792267d2f2881274b7feb31b3bfad76
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir pytest
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$work/venv/bin:$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 6/6 on Python 3.12.3. The demo rejected undeclared source fingerprint metadata.
