@@ -802,3 +802,89 @@ Use Git and Node.js 20+ (npm). GitHub access is needed only to fetch the source.
 ```
 
 Maintainer replay, 5 December 2026: 7/7 on Node.js 22.23.3, zero skips. No browser workflow was tested.
+
+## Factory Dashboard
+
+Use Git and Python 3.11+ with venv. Fetching source and installing build or test dependencies require network access. Renders a synthetic registry into a disposable HTML file. It does not check live factory status or open a browser.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/factory-dashboard.git source
+  test "$(git -C source rev-parse HEAD)" = 70a53855516c856bf65a14be335d878c82d5ffa7
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest discover -s tests -v
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" render.py examples/registry.json dashboard.html
+  test -s dashboard.html
+)
+```
+
+Maintainer replay, 5 December 2026: 6/6 on Python 3.12.3. The bundled registry rendered a nonempty HTML file.
+
+## EMOS
+
+Use Git and Python 3.11+ with venv. Fetching source and installing build or test dependencies require network access. Replays a synthetic enterprise world; the assumptions and outcomes are not market observations or forecasts.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/emos-game.git source
+  test "$(git -C source rev-parse HEAD)" = 9f70de424b56ed6d37b4a246000a354e81f64fdd
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 19/19 on Python 3.12.3. The bundled scenario produced a world digest and 106 synthetic actions.
+
+## Game Intelligence SDK
+
+Use Git and Python 3.11+ with venv. Fetching source and installing build or test dependencies require network access. Checks synthetic publisher manifests. It does not run candidate agents, verify their code or qualify them for a competition.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/game-intelligence-sdk.git source
+  test "$(git -C source rev-parse HEAD)" = 960397e25ceef27e3c79525144cfaf6cb0b8734e
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e .
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m unittest discover -s tests -v
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 8/8 on Python 3.12.3. The demo accepted the synthetic manifest's declared structure.
+
+## VALO Spatial
+
+Use Git and Node.js 20+ (npm). GitHub access is needed to fetch the source. Runs the local fixture suite only, without starting the demo server or validating a live renderer or browser.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/valo-spatial.git source
+  test "$(git -C source rev-parse HEAD)" = afed84f697fc1494fd269b4053adec76464481da
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+)
+```
+
+Maintainer replay, 5 December 2026: 26/26 on Node.js 22.23.3, zero skips. No browser workflow was tested.

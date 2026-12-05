@@ -1237,6 +1237,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "9f70de424b56ed6d37b4a246000a354e81f64fdd",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/emos-game.git source\n  test \"$(git -C source rev-parse HEAD)\" = 9f70de424b56ed6d37b4a246000a354e81f64fdd\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "19/19 on Python 3.12.3. The bundled scenario produced a world digest and 106 synthetic actions.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1569,6 +1581,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "70a53855516c856bf65a14be335d878c82d5ffa7",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/factory-dashboard.git source\n  test \"$(git -C source rev-parse HEAD)\" = 70a53855516c856bf65a14be335d878c82d5ffa7\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -r requirements.txt\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m unittest discover -s tests -v\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" render.py examples/registry.json dashboard.html\n  test -s dashboard.html\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "6/6 on Python 3.12.3. The bundled registry rendered a nonempty HTML file.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1643,6 +1667,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "960397e25ceef27e3c79525144cfaf6cb0b8734e",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/game-intelligence-sdk.git source\n  test \"$(git -C source rev-parse HEAD)\" = 960397e25ceef27e3c79525144cfaf6cb0b8734e\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e .\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m unittest discover -s tests -v\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "8/8 on Python 3.12.3. The demo accepted the synthetic manifest's declared structure.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1674,6 +1710,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "afed84f697fc1494fd269b4053adec76464481da",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/valo-spatial.git source\n  test \"$(git -C source rev-parse HEAD)\" = afed84f697fc1494fd269b4053adec76464481da\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "26/26 on Node.js 22.23.3, zero skips. No browser workflow was tested.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
