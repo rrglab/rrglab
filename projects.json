@@ -110,6 +110,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "0d97bada5d2823712ac1c61f0f2a27756dc5b587",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.5.0-draft.1 https://github.com/rrglab/reht-standard.git source\n  test \"$(git -C source rev-parse HEAD)\" = 0d97bada5d2823712ac1c61f0f2a27756dc5b587\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir jsonschema==4.26.0\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" - <<'PY'\nimport json\nfrom pathlib import Path\nfrom jsonschema.validators import validator_for\n\nschemas = sorted(Path(\"schemas\").glob(\"*.schema.json\"))\nassert len(schemas) == 8\nfor path in schemas:\n    schema = json.loads(path.read_text())\n    validator = validator_for(schema, default=None)\n    assert validator is not None, path\n    validator.check_schema(schema)\ncases = json.loads(Path(\"conformance/causal-execution-v0.5.json\").read_text())[\"cases\"]\nassert len(cases) == len({case[\"id\"] for case in cases}) == 17\nprint(f\"{len(schemas)} schema definitions checked; {len(cases)} distinct cases listed, not executed.\")\nPY\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "Eight schema definitions passed their meta-schema checks with jsonschema 4.26.0. The published vector lists 17 distinct cases; none were executed.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -841,6 +853,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "0f386ac6554d76e0e6a6d71f40937cd30c044932",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v1.1.0 https://github.com/rrglab/valo-function-fabric.git source\n  test \"$(git -C source rev-parse HEAD)\" = 0f386ac6554d76e0e6a6d71f40937cd30c044932\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "16/16 on Python 3.12.3 with pytest 9.2.0. The demo reported PASS for explicit type refinement.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1368,6 +1392,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "5d99260c0a99e8b2d4b719f712c15bfa1d94f47c",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/model-provenance-api.git source\n  test \"$(git -C source rev-parse HEAD)\" = 5d99260c0a99e8b2d4b719f712c15bfa1d94f47c\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "25/25 on Python 3.12.3, with 35 deprecation warnings. The demo recorded a synthetic model in memory.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {

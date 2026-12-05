@@ -574,3 +574,83 @@ Use Git and Python 3.11+ with venv. Setup fetches test dependencies. This checks
 ```
 
 Maintainer replay, 5 December 2026: 25/25 on Python 3.12.3 with pytest 9.2.0. The bundled demo returned AVAILABLE for example.parser.
+
+## VALO Function Fabric
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. The public extract checks declarative contract shapes and structural type compatibility. It does not run functions or confer authority.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v1.1.0 https://github.com/rrglab/valo-function-fabric.git source
+  test "$(git -C source rev-parse HEAD)" = 0f386ac6554d76e0e6a6d71f40937cd30c044932
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 16/16 on Python 3.12.3 with pytest 9.2.0. The demo reported PASS for explicit type refinement.
+
+## Model Provenance API
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. The demo uses an in-process test client with synthetic assertions and no server listener. It does not verify an identity, signature, or asserted lineage. The prototype has no authentication; do not expose it.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/model-provenance-api.git source
+  test "$(git -C source rev-parse HEAD)" = 5d99260c0a99e8b2d4b719f712c15bfa1d94f47c
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 25/25 on Python 3.12.3, with 35 deprecation warnings. The demo recorded a synthetic model in memory.
+
+## REHT Standard working draft
+
+Use Git and Python 3.11+ with venv. Fetching source and installing test dependencies require network access. This check validates the schema documents against their declared JSON Schema dialect and counts the published cases. It does not execute the cases or certify an implementation.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.5.0-draft.1 https://github.com/rrglab/reht-standard.git source
+  test "$(git -C source rev-parse HEAD)" = 0d97bada5d2823712ac1c61f0f2a27756dc5b587
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir jsonschema==4.26.0
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" - <<'PY'
+import json
+from pathlib import Path
+from jsonschema.validators import validator_for
+
+schemas = sorted(Path("schemas").glob("*.schema.json"))
+assert len(schemas) == 8
+for path in schemas:
+    schema = json.loads(path.read_text())
+    validator = validator_for(schema, default=None)
+    assert validator is not None, path
+    validator.check_schema(schema)
+cases = json.loads(Path("conformance/causal-execution-v0.5.json").read_text())["cases"]
+assert len(cases) == len({case["id"] for case in cases}) == 17
+print(f"{len(schemas)} schema definitions checked; {len(cases)} distinct cases listed, not executed.")
+PY
+)
+```
+
+Maintainer replay, 5 December 2026: Eight schema definitions passed their meta-schema checks with jsonschema 4.26.0. The published vector lists 17 distinct cases; none were executed.
