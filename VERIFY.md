@@ -531,3 +531,46 @@ Use Git and Python 3.10+ with venv. Setup fetches test dependencies. The synthet
 ```
 
 Maintainer replay, 5 December 2026: 75 tests and six subtests passed on Python 3.12.3, with nine warnings. The demo reported UNVERIFIED for unconfirmed scan evidence.
+
+## JevRouter
+
+Use Git and Node.js 20+ (npm). Setup downloads locked dependencies without running install scripts. The demo labels its routing decision; it does not call a provider, run a tool or qualify a production route. GitHub access is needed to fetch the source. The demo can report provider_response_received=true; runtime.source=demo identifies that response as local, not a live provider exchange.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/jevrouter.git source
+  test "$(git -C source rev-parse HEAD)" = 82eac774a489990ce12f15c00e965092e8a594f4
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm ci --ignore-scripts --no-audit --no-fund
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm run build
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" node dist/cli.js route --provider demo --request "Find original sources" --candidates '[{"name":"search_web","description":"Find original sources"},{"name":"summarize","description":"Condense notes into a short brief"}]'
+)
+```
+
+Maintainer replay, 5 December 2026: Build and demo succeeded on Node.js 22.23.3: status selected, tool label search_web, runtime source demo. No full test suite was run for this check.
+
+## VALO Skills Registry
+
+Use Git and Python 3.11+ with venv. Setup fetches test dependencies. This checks exact capability matching against synthetic declarations; it does not fetch or execute a skill, verify its contents, or authorize its use. GitHub access is needed to fetch the source.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/valo-skills-registry.git source
+  test "$(git -C source rev-parse HEAD)" = 6270967ce57d26e33b47e35671f15202b7af4049
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 25/25 on Python 3.12.3 with pytest 9.2.0. The bundled demo returned AVAILABLE for example.parser.

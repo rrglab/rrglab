@@ -583,6 +583,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "6270967ce57d26e33b47e35671f15202b7af4049",
+        "run_in": "new disposable POSIX shell with Git and Python 3.11+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/valo-skills-registry.git source\n  test \"$(git -C source rev-parse HEAD)\" = 6270967ce57d26e33b47e35671f15202b7af4049\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "25/25 on Python 3.12.3 with pytest 9.2.0. The bundled demo returned AVAILABLE for example.parser.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -860,6 +872,18 @@
         "mode": "provider-routing",
         "notes": "Documented demo and supported routing providers; live routing requires explicit configuration.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "82eac774a489990ce12f15c00e965092e8a594f4",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch source-v0.1.0-r1 https://github.com/rrglab/jevrouter.git source\n  test \"$(git -C source rev-parse HEAD)\" = 82eac774a489990ce12f15c00e965092e8a594f4\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm ci --ignore-scripts --no-audit --no-fund\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm run build\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" node dist/cli.js route --provider demo --request \"Find original sources\" --candidates '[{\"name\":\"search_web\",\"description\":\"Find original sources\"},{\"name\":\"summarize\",\"description\":\"Condense notes into a short brief\"}]'\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "Build and demo succeeded on Node.js 22.23.3: status selected, tool label search_web, runtime source demo. No full test suite was run for this check.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
