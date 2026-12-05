@@ -469,3 +469,65 @@ Use Git and Python 3.11+ with venv. Network access is needed to fetch source and
 ```
 
 Maintainer replay, 5 December 2026: 29 tests and 4 subtests passed on Python 3.12.3 with pytest 9.2.0.
+
+## CAVO
+
+Use Git and Node.js 20+ (npm). Setup may fetch locked dependencies; dependency install scripts are disabled. The demo reconciles synthetic spending records. This is not evidence of causal ROI. GitHub access is needed to fetch the source.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/cavo.git source
+  test "$(git -C source rev-parse HEAD)" = 874cbd35f4fb6738efd3612ab2363dd2bfceec65
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm ci --ignore-scripts --no-audit --no-fund
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" node examples/demo.mjs
+)
+```
+
+Maintainer replay, 5 December 2026: 43/43 on Node.js 22.23.3. The demo left unmatched spend visible and reported ROI NOT_ESTABLISHED.
+
+## Inquiry Engine
+
+Use Git and Node.js 22+ (npm). Only the offline synthetic fixture suite is run, not the provider-backed CLI. The checks do not establish the effectiveness of the inquiry method. GitHub access is needed to fetch the source.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/inquiry-engine.git source
+  test "$(git -C source rev-parse HEAD)" = f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" npm_config_update_notifier=false npm test
+)
+```
+
+Maintainer replay, 5 December 2026: 40/40 on Node.js 22.23.3, zero skips; no model calls.
+
+## VAIG
+
+Use Git and Python 3.10+ with venv. Setup fetches test dependencies. The synthetic example evaluates submitted evidence, not a live target; the output is not an authorization or a security certification. GitHub access is needed to fetch the source.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/vaig.git source
+  test "$(git -C source rev-parse HEAD)" = 759c70079814e691378ada85738e6966fa2c5234
+  cd source
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" python3 -m venv "$work/venv"
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" -m pytest -q
+  env -i PATH="$PATH" HOME="$work" TMPDIR="$work" "$work/venv/bin/python" examples/demo.py
+)
+```
+
+Maintainer replay, 5 December 2026: 75 tests and six subtests passed on Python 3.12.3, with nine warnings. The demo reported UNVERIFIED for unconfirmed scan evidence.

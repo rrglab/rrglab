@@ -1066,6 +1066,18 @@
         "mode": "optional-provider",
         "notes": "OpenAI-compatible endpoint configured with INQUIRY_BASE_URL, INQUIRY_MODEL and optional INQUIRY_API_KEY.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38",
+        "run_in": "new disposable POSIX shell with Git and Node.js 22+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/inquiry-engine.git source\n  test \"$(git -C source rev-parse HEAD)\" = f3a5ecb30ecb7e4f4fb6b482b1d9b0ef81d07e38\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "40/40 on Node.js 22.23.3, zero skips; no model calls.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1215,6 +1227,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "874cbd35f4fb6738efd3612ab2363dd2bfceec65",
+        "run_in": "new disposable POSIX shell with Git and Node.js 20+ (npm)",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.1 https://github.com/rrglab/cavo.git source\n  test \"$(git -C source rev-parse HEAD)\" = 874cbd35f4fb6738efd3612ab2363dd2bfceec65\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm ci --ignore-scripts --no-audit --no-fund\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" npm_config_update_notifier=false npm test\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" node examples/demo.mjs\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "43/43 on Node.js 22.23.3. The demo left unmatched spend visible and reported ROI NOT_ESTABLISHED.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
@@ -1246,6 +1270,18 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
+      },
+      "quick_check": {
+        "commit": "759c70079814e691378ada85738e6966fa2c5234",
+        "run_in": "new disposable POSIX shell with Git and Python 3.10+ with venv",
+        "setup_network_required": true,
+        "model_credentials_required": false,
+        "steps": [
+          "(\n  set -eu\n  work=$(mktemp -d)\n  trap 'rm -rf -- \"$work\"' EXIT\n  cd \"$work\"\n  GIT_TERMINAL_PROMPT=0 git -c advice.detachedHead=false -c credential.helper= clone -q --depth 1 --branch v0.1.0 https://github.com/rrglab/vaig.git source\n  test \"$(git -C source rev-parse HEAD)\" = 759c70079814e691378ada85738e6966fa2c5234\n  cd source\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" python3 -m venv \"$work/venv\"\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pip --disable-pip-version-check install --no-cache-dir -e '.[test]'\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" -m pytest -q\n  env -i PATH=\"$PATH\" HOME=\"$work\" TMPDIR=\"$work\" \"$work/venv/bin/python\" examples/demo.py\n)"
+        ],
+        "observed_on": "2026-12-05",
+        "observed_result": "75 tests and six subtests passed on Python 3.12.3, with nine warnings. The demo reported UNVERIFIED for unconfirmed scan evidence.",
+        "evidence_type": "maintainer_replay_not_independent_attestation"
       }
     },
     {
