@@ -1,6 +1,8 @@
 # JustYou and JustTP
 
-[Why we built this](WHY.txt) · [Install and run](START.txt) · [Agent entry](AGENTS.md) · [What was tested](VALIDATION.txt)
+**For people:** [Why we built this](WHY.txt) · [Install and run](START.txt)
+
+**For agents:** [Task index](llms.txt) · [Execution and evidence guide](AGENTS.md) · [What was tested](VALIDATION.txt)
 
 JustYou gives people control over digital identity and delegation. JustTP gives their systems a way to exchange state across tools and providers.
 

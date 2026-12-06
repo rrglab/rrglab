@@ -1,6 +1,6 @@
 # Agent entry: JustYou and JustTP
 
-Use [START.txt](START.txt) to choose and install a pinned component.
+Start with [the task index](llms.txt). Choose one task, then use [START.txt](START.txt) to install the corresponding pinned component. For a question about purpose rather than execution, use [the two use cases](WHY.txt).
 
 | Job | Choose | Stop when |
 | --- | --- | --- |
