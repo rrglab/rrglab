@@ -1,6 +1,6 @@
 # JustYou and JustTP
 
-[Install and run](START.txt) · [Agent entry](AGENTS.md) · [What was tested](VALIDATION.txt)
+[Why we built this](WHY.txt) · [Install and run](START.txt) · [Agent entry](AGENTS.md) · [What was tested](VALIDATION.txt)
 
 JustYou gives people control over digital identity and delegation. JustTP gives their systems a way to exchange state across tools and providers.
 
@@ -9,6 +9,12 @@ JustYou gives people control over digital identity and delegation. JustTP gives 
 | **[JustYou identity reference v0.1](reference/README.md)** | Runnable identity, address, delegation and signed-state reference. 35 local tests; no credentials or service required. |
 | **[JustTP protocol](justtp/README.md)** | State-offer profile, conformance cases and bounded benchmark evidence. |
 | **[JustTP source SDK v0.1.0](https://github.com/nsolland/justtp/releases/tag/v0.1.0)** | Source prerelease, pinned at [commit 45c6aa6](https://github.com/nsolland/justtp/tree/45c6aa6dc1b01cc0bd1217365163f9e455b21bfd). |
+
+## First use case: resume a research run on another worker
+
+A laptop starts a research run and goes offline. A server needs the latest usable checkpoint, not the whole session. JustYou models whose assignment it is and whether its scope is still valid. JustTP lets the server request or reuse the right state without downloading a superseded body. The research application decides whether it can safely resume.
+
+The goal is less recomputation and less rework when the executor changes. Use ordinary API calls for stateless work. [Read the background, what we measured, and what remains unproven](WHY.txt).
 
 ## Why they belong together
 

@@ -1,0 +1,53 @@
+WHY WE BUILT JUSTYOU AND JUSTTP
+REHT Research Group
+
+We want to be able to change the system doing the work without losing the
+work itself or giving up control over who can use it.
+
+AI work can span a laptop, a server, several models and more than one vendor.
+A worker can stop, the preferred model can change, or a connection can be too
+slow to resend large artifacts. Starting over can mean paying for the same
+work twice. Copying everything to a new worker can also carry state or access
+that the next worker does not need.
+
+THE FIRST USE CASE: CONTINUE A RESEARCH RUN ON ANOTHER WORKER
+
+A research job starts on a laptop. The laptop goes offline, and a server must
+continue from the last useful checkpoint.
+
+1. JustYou is the identity and delegation layer. It answers which worker is
+   acting for whom and whether the scope of the assignment is still current.
+   A previously delivered message does not restore a revoked permission.
+2. JustTP is the exchange layer. The server can check the revision and whether
+   the artifact fits its environment before requesting the body. It can reuse
+   what it already has and reject a superseded update before it is transferred.
+3. The research application owns the checkpoint and decides whether it is
+   sufficient to resume. If an artifact contains a learned adapter, the
+   application still has to qualify it for the recipient. Delivery alone
+   proves neither compatibility nor competence.
+
+This is useful when state is expensive to rebuild, large enough to move
+selectively, or likely to arrive out of date. An ordinary stateless API request
+usually does not need this extra protocol. We are starting with restartable
+research work because we can check exactly what state survived and what the
+receiver did with it.
+
+WHAT WE HAVE SHOWN
+
+The public local example separates a delivery receipt from a permission check:
+the envelope is delivered while the revoked operation remains denied. The
+native transport reference also carried inert artifacts over mutually
+authenticated QUIC. In one controlled, bandwidth-constrained trace with stale
+or incompatible updates, preflight used 49.7% fewer application bytes and
+completed 24.0% sooner than hash-based reuse. It was slower in the other three
+emulated conditions. See justtp/EVIDENCE.txt for the trace and limits.
+
+This is not a claim of arbitrary cross-model competence transfer, a
+production failover guarantee, or proof of WAN savings. The next product
+measure is useful work resumed per handoff: how much recomputation, state
+transfer and operator time were actually avoided without losing correctness or
+control.
+
+START
+Read README.md in this directory for the public references and START.txt for
+the no-credentials local examples.

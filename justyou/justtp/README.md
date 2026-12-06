@@ -10,6 +10,10 @@
 2. Use the [conformance cases](VECTORS.txt) to check an implementation.
 3. Read the [maintainer evidence](EVIDENCE.txt) before assuming a performance benefit.
 
+## First use case: move a checkpoint, not the whole session
+
+A research worker stops. Its replacement needs the latest usable state, and may already have some of the artifacts. JustTP lets it request what is missing and reject an obsolete or incompatible offer before the body is sent. The application still has to verify that the checkpoint can resume the job. [Why we built it and when it is worth using](../WHY.txt).
+
 ## How it works
 
 The sender offers a revision and the expected artifact. The receiver can request the body, use a verified cached copy, or refuse the offer before a large transfer. If it requests the body, it validates freshness and content again on arrival. The resulting receipt records what was accepted, not whether a model can use it or has authority to act.

@@ -33,3 +33,4 @@ The projects.json model_access field identifies documented provider, local-model
 ## Public specifications
 - [JustYou and JustTP](https://github.com/rrglab/rrglab/blob/main/justyou/README.md): [runnable identity reference](https://github.com/rrglab/rrglab/blob/main/justyou/reference/README.md), [JustTP v0.1 state-offer profile](https://github.com/rrglab/rrglab/blob/main/justyou/justtp/PROFILE-0.1.txt), [agent entry](https://github.com/rrglab/rrglab/blob/main/justyou/justtp/AGENTS.md). Local reference and specification candidate; no production authority.
 - [JustYou + JustTP install and agent entry](https://github.com/rrglab/rrglab/blob/main/justyou/AGENTS.md): installed local examples, a pinned transport SDK, and a synthetic delivery-versus-permission check.
+- [Why JustYou and JustTP exist](https://github.com/rrglab/rrglab/blob/main/justyou/WHY.txt): stateful research handoff, authority boundaries, measured tradeoffs and limits.
