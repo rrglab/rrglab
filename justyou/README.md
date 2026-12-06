@@ -16,6 +16,10 @@ A laptop starts a research run and goes offline. A server needs the latest usabl
 
 The goal is less recomputation and less rework when the executor changes. Use ordinary API calls for stateless work. [Read the background, what we measured, and what remains unproven](WHY.txt).
 
+## Agent-to-agent handoff
+
+A coding agent hands an independent reviewer the exact revision, existing receipts and open questions. The reviewer can request only the missing evidence, and gets its own review scope rather than the sender's credentials or permission to merge. This can happen on the same machine. [See the use case and limits](WHY.txt).
+
 ## Why they belong together
 
 A person can delegate work within a scope. JustYou models who is acting and which permission is current. JustTP can transport that agent's state or artifact. The receiver still checks peer binding, compatibility and permission where applicable. Receiving bytes is never permission to use them or cause an effect.

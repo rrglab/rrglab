@@ -32,6 +32,24 @@ usually does not need this extra protocol. We are starting with restartable
 research work because we can check exactly what state survived and what the
 receiver did with it.
 
+SECOND USE CASE: HAND WORK FROM ONE AGENT TO ANOTHER
+
+A coding agent finishes a change. An independent reviewer agent, possibly on
+a different model or on the same computer, must verify the exact revision.
+
+The handoff specifies the review goal, the commit, available test receipts
+and what remains unverified. The reviewer can reuse evidence it already has
+and ask for only the artifacts it needs. When a newer revision arrives, an
+older review cannot stand in for it. The reviewer receives permission to
+inspect and run the agreed checks, not the coding agent's credentials or
+permission to merge or deploy.
+
+The unit being moved is usable work state, not a copy of the first agent.
+JustYou separates the receiving agent's current authority from the sender's.
+JustTP supports exchange of versioned state. A work or review system still
+sets the task contract and determines whether the result meets it. This is a
+target use case, not a claim of a released agent review integration.
+
 WHAT WE HAVE SHOWN
 
 The public local example separates a delivery receipt from a permission check:

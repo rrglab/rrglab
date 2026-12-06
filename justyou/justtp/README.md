@@ -14,6 +14,8 @@
 
 A research worker stops. Its replacement needs the latest usable state, and may already have some of the artifacts. JustTP lets it request what is missing and reject an obsolete or incompatible offer before the body is sent. The application still has to verify that the checkpoint can resume the job. [Why we built it and when it is worth using](../WHY.txt).
 
+The same pattern applies to agents on one machine or across vendors: a coding agent can hand a reviewer a pinned revision and test evidence without copying its entire session. The reviewer still needs its own scope. [Agent-to-agent handoff](../WHY.txt) is a target use case, not a shipped review integration.
+
 ## How it works
 
 The sender offers a revision and the expected artifact. The receiver can request the body, use a verified cached copy, or refuse the offer before a large transfer. If it requests the body, it validates freshness and content again on arrival. The resulting receipt records what was accepted, not whether a model can use it or has authority to act.
