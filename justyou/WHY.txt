@@ -1,8 +1,33 @@
 WHY WE BUILT JUSTYOU AND JUSTTP
 REHT Research Group
 
-This is the narrow starting point. See CONTINUITY.txt for the wider goal,
-the evidence so far, and what remains a hypothesis.
+WHY AM I THE API?
+
+JustYou started with an email. Njål Solland sent a public body a proposal
+for improving a process. The email already contained the information the
+proposal needed. Instead of assessing it, the body asked him to re-enter
+the information through its form, including API setup, within a day.
+
+He did not fill in the form. He used a digital print-and-post service to
+send the same proposal as a letter, along with a request for access to
+records and a complaint about how the case had been handled. The proposal
+now came with two additional matters for the body to handle. By his
+estimate, the detour meant more than 109 hours of extra work for the
+body. That is his estimate, not an audited total. As of 6 December 2026,
+he reports that the original proposal still had not been assessed.
+
+Insisting on a different format did not make the work go away. In this
+case it shifted work onto the person and created more work for the
+recipient. That frustration became a line in the JustYou song: “Why am I
+the API? Why am I the parser?”
+
+The idea behind JustYou is that people should be able to say what they
+want and supply what they know once. Systems should handle translation
+and handoffs, and come back to the person when a decision or permission
+actually matters. This is the design goal, not a claim that JustYou
+already connects to public portals or can act without authorization.
+
+FROM THE ORIGINAL PROBLEM TO THE FIRST TESTABLE USE CASE
 
 We want to be able to change the system doing the work without losing the
 work itself or giving up control over who can use it.

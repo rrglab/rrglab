@@ -14,6 +14,10 @@ JustYou gives people control over digital identity and delegation. JustTP gives 
 | **[JustTP protocol](justtp/README.md)** | State-offer profile, conformance cases and bounded benchmark evidence. |
 | **[JustTP source SDK v0.1.0](https://github.com/nsolland/justtp/releases/tag/v0.1.0)** | Source prerelease, pinned at [commit 45c6aa6](https://github.com/nsolland/justtp/tree/45c6aa6dc1b01cc0bd1217365163f9e455b21bfd). |
 
+## Why we started
+
+A public body asked for a complete improvement proposal to be re-entered through its own form. That turned the sender into the system’s integration layer. JustYou starts from the opposite premise: tell the system what you need and let it do the translation, while you keep control of decisions that matter. [Read the origin story](WHY.txt).
+
 ## First use case: resume a research run on another worker
 
 A laptop starts a research run and goes offline. A server needs the latest usable checkpoint, not the whole session. JustYou models whose assignment it is and whether its scope is still valid. JustTP lets the server request or reuse the right state without downloading a superseded body. The research application decides whether it can safely resume.

@@ -6,7 +6,7 @@
 
 - **Understand the wider research agenda.** Read [Vendor-independent continuity for AI work](CONTINUITY.txt). It distinguishes demonstrated references from unverified cross-provider and cross-model continuity.
 
-- **Understand why these exist.** Read [Why we built them](WHY.txt). Start with the researcher changing workers or the coding agent handing work to a reviewer.
+- **Understand why these exist.** Read [Why we built them](WHY.txt). It opens with the administrative case that inspired JustYou, then separates that account from the research and agent handoff use cases and their evidence.
 - **Check who may act.** Use the [JustYou identity reference](reference/README.md) and its [local test guide](reference/AGENTS.md). Use Python in an isolated environment. Expected result: scoped read allowed, revoked read denied, 35 tests pass. No live identity or service.
 - **Move or reuse current state.** Read the [JustTP state-offer profile](justtp/PROFILE-0.1.txt). For software use the [published JustTP source SDK v0.1.0 prerelease](https://github.com/nsolland/justtp/tree/45c6aa6dc1b01cc0bd1217365163f9e455b21bfd). The stock SDK and the state-offer candidate are distinct. Expected local result: latest replaceable snapshot delivered, no port required.
 - **Test delivery versus permission.** Use the [joint local example](reference/examples/justtp_boundary.py) and [install guide](START.txt). Expected: envelope delivered; scoped read still denied after revocation; no artifact activated.
