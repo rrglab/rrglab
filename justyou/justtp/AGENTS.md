@@ -1,5 +1,7 @@
 # JustTP agent entry
 
+For actual installation, follow the [shared agent entry](../AGENTS.md) and [pinned SDK quick start](../START.txt). This directory is the specification and evidence, not the package.
+
 This is a public specification candidate, not a runtime, SDK, or authority source.
 
 1. Read [PROFILE-0.1.txt](PROFILE-0.1.txt) at the selected Git revision.

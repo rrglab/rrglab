@@ -11,3 +11,19 @@ Counts are request and reply application JSON bytes, not total packets. The mixe
 
 Private raw observation SHA-256: a8c3327b4fe328097b4a14eca13bdb4c10ef371b86b18734c260692ef16e8b30
 This identifies the maintainer record, not a downloadable dataset or independent attestation.
+
+FOLLOW-UP — CONTROLLED NETWORK EMULATION
+
+Same stock QUIC and fixtures. Linux network emulation added 25 ms per packet traversal. Compared delay-only with the same delay plus 5 Mbit/s. Four runs per strategy and workload in each regime, all 32 accepted state sequences matched the oracle. Median trace-completion seconds, excluding setup and close:
+
+Condition                  Workload                 Hash reuse     State offer
+Delay only                 Stale/incompatible            1.875          2.062
+Delay only                 Cold valid burst              1.716          2.339
+Delay and 5 Mbit/s         Stale/incompatible            4.020          3.055
+Delay and 5 Mbit/s         Cold valid burst              3.179          3.791
+
+In the bandwidth-constrained mixed trace, the offer profile reduced time by 24.0% and application bytes by 49.7% versus hash reuse. It was slower in the other three conditions. Use preflight where rejected bodies are costly enough to justify extra round trips, not as a universal default. These are local emulation results, not real WAN measurements or a claim of inference savings.
+
+Private raw observation SHA-256:
+- Delay only: db1089043fe56cad335c41777c5e35bf644b9ed4c6d2c295fc5a03634db0adfe
+- Delay and 5 Mbit/s: e26327f252af07a39b3d667f7f20a2f377bdd3a54a86517753ad71f2cafa5d82

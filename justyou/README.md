@@ -1,5 +1,7 @@
 # JustYou and JustTP
 
+[Install and run](START.txt) · [Agent entry](AGENTS.md) · [What was tested](VALIDATION.txt)
+
 JustYou gives people control over digital identity and delegation. JustTP gives their systems a way to exchange state across tools and providers.
 
 | Start here | What is public |

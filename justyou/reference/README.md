@@ -1,12 +1,18 @@
 # JustYou identity reference v0.1
 
+[Install the source package and run the first example](../START.txt) · [Agent entry](AGENTS.md)
+
 A small runnable reference for separating actor identity and endpoint bindings from scoped delegation. It includes canonical address handling, the in-memory identity model, message envelopes and Ed25519-signed state-chain examples. It is not a production identity provider, hardware custody proof, access-control service or evidence of EUDI conformity.
 
-## Run the checks
+## Install and run the checks
 
 Use Python 3.12 in an isolated environment. Install `cryptography` and `pytest` if unavailable; installing dependencies may require network access. The tests use only local synthetic data and need no keys, identity accounts or network.
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "./justyou/reference[test]"
+python -m identity_layer
 cd justyou/reference
 sha256sum -c SHA256SUMS
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 \

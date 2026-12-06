@@ -1,0 +1,30 @@
+JUSTYOU + JUSTTP — INSTALL AND RUN
+Choose one: JustYou = local identity and delegation reference. JustTP = transport SDK.
+Examples run locally with synthetic data, no credentials or service. Use isolated environments. Network access is needed to fetch source and install dependencies if not cached.
+
+JustYou (Python source package; tested on Python 3.12)
+1. Download a pinned rrglab/rrglab source revision containing justyou/reference.
+2. From its root:
+   python3 -m venv .venv
+   . .venv/bin/activate
+   python -m pip install "./justyou/reference[test]"
+   python -m identity_layer
+   cd justyou/reference
+   PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests
+Expected: "Scoped read: allowed; after revocation: denied." and 35 tests pass.
+
+JustTP (published source SDK 0.1.0 prerelease)
+1. Download https://github.com/nsolland/justtp/tree/45c6aa6dc1b01cc0bd1217365163f9e455b21bfd
+2. From that source root:
+   python3 -m venv .venv
+   . .venv/bin/activate
+   python -m pip install .
+   python examples/local_snapshots.py
+This demonstrates local snapshot replacement; it does not open a port. See the SDK release guide for the optional Rust QUIC build, ephemeral mTLS example and native test prerequisites. A package registry upload and a hosted service are not provided.
+
+Run both together (no network after dependencies are installed)
+Put both source folders on disk. In one isolated environment install the two local packages:
+   python -m pip install /path/to/rrglab/justyou/reference /path/to/justtp
+   python /path/to/rrglab/justyou/reference/examples/justtp_boundary.py
+Expected: "Envelope delivered; scoped read denied after revocation; no artifact activated."
+This proves the local reference boundary only. The example is not authenticated networking or production revocation.

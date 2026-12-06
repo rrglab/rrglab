@@ -1,5 +1,7 @@
 # JustTP v0.1: state exchange for distributed intelligence
 
+[Install and run the pinned SDK](../START.txt) · [Agent entry](AGENTS.md)
+
 **Status: public specification candidate.** JustTP is an application-layer protocol for exchanging state and artifacts over existing network carriers. It does not replace QUIC, choose a model, issue identities, or authorize execution.
 
 ## Start here

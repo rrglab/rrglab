@@ -1,0 +1,8 @@
+PUBLIC ENTRY SMOKE TEST — 6 DECEMBER 2026
+Verified in a fresh Python 3.12 virtual environment with pre-existing local build and test dependencies; installs performed with package indexing disabled. Anonymous source fetch at explicitly pinned commits, both packages built and installed locally. No API keys, provider calls or production services.
+
+- JustYou installed example: scoped read permitted, then denied after revocation.
+- JustTP pinned SDK local example: latest of ten replaceable snapshots delivered.
+- Joint local example: transport receipt issued, but revoked permission remained denied.
+- JustYou suite: 35 passed.
+- JustTP suite in this run: 14 passed and 21 native checks skipped because native binaries were not supplied. No new native certification or benchmark reproduction in this smoke test; see justtp/EVIDENCE.txt for the separate native lab work.
