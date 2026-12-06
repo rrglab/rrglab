@@ -1,5 +1,7 @@
 # JustYou and JustTP
 
+**The bigger idea:** [Vendor-independent continuity for AI work](CONTINUITY.txt)
+
 **For people:** [Why we built this](WHY.txt) · [Install and run](START.txt)
 
 **For agents:** [Task index](llms.txt) · [Execution and evidence guide](AGENTS.md) · [What was tested](VALIDATION.txt)

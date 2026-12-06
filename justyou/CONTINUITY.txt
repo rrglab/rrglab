@@ -1,0 +1,92 @@
+VENDOR-INDEPENDENT CONTINUITY FOR AI WORK
+REHT Research Group
+
+People should be able to change the AI system doing the work without losing
+the work, the knowledge it accumulated, or control over who may continue it.
+
+Much AI work is organized around the infrastructure that executes it. Work
+that spans an assistant, a local machine, a hosted model and a research
+worker can be costly to move. The problem is larger than moving a file. An
+executor change puts five different things at risk:
+
+1. Completed work and the value of prior computation.
+2. Accumulated context and competence.
+3. Identity and accountability.
+4. Control over delegated and revoked permissions.
+5. Continuity of the original objective.
+
+A checkpoint may preserve completed computation. A successful delivery may
+preserve bytes. Neither alone establishes who can act, whether a new model
+can use the competence, or whether the work is still advancing the same goal.
+
+THREE DISTINCT CONTRIBUTIONS
+
+JustYou addresses identity and delegation: who acts for whom and within
+which current scope.
+
+JustTP addresses exchange: how a receiver can obtain or reuse relevant
+versioned state, rather than accepting stale or unnecessary data.
+
+Synapse is research into whether learned competence and the capacity to learn
+can be preserved, transferred, or developed beyond the original environment.
+
+The workflow owner still has to preserve the objective and decide what
+counts as success. These components are not interchangeable and the
+combination is not a verified general system.
+
+WHAT HAS BEEN SHOWN
+
+Public identity and transport references show scoped local revocation,
+authenticated state exchange and a separation between receipt and permission.
+The separate JustTP measurements show a benefit for preflight in one specific
+bandwidth-limited emulation, not a universal speedup.
+
+In an early two-machine research experiment, a newly trained adapter on a
+small model was moved to another machine running the same base model. All
+18 trials preserved the donor's four predictions (three correct) without
+replaying training, and a synthetic export permission revoked before resume
+stayed denied. The comparison arms also did this. We did not establish an
+advantage over checkpoint copy with a fresh authorization check and
+hash-based reuse. This was not a change of model vendor or a full recovery
+after loss of the original worker.
+
+WHAT REMAINS A HYPOTHESIS
+
+A research team should be able to start work in one environment and finish
+it in another provider's environment while preserving useful prior work,
+relevant context, identity and authority, without requiring cooperation from
+the original model vendor where the user owns the portable state. Robust
+cross-model competence transfer is a separate and less mature question. We
+do not claim that provider-owned weights, arbitrary agent memory, or all
+checkpoints can be exported or reused.
+
+The next meaningful proof is an independent-provider handoff with the same
+work objective and separately enforced current permissions. Compare it with
+a strong baseline: checkpoint copy, verified reuse and fresh least-privilege
+authorization. Count correctly resumed work, repeated compute, time to the
+first correct result and outcomes under revocation. If ordinary tooling
+matches the result, we have not demonstrated incremental value in that case.
+
+WHY OPEN INTERFACES MATTER
+
+The economic opportunity is for the user to retain value accumulated by AI
+systems and choose where work runs. Research teams are a practical first
+audience because rework and loss are measurable. The wider market is a
+hypothesis. A closed portability layer could recreate the dependency it
+claims to remove. Open, independently implementable interfaces are therefore
+part of the goal, not a claim that every current component already ships
+under an open-source license.
+
+The EU Data Act is relevant context, not evidence of demand or compliance.
+Article 29 removes switching charges from 12 January 2027 for covered
+switching processes, subject to the Act's scope and exceptions. That is not a
+right to obtain a provider's model weights, or an end to ordinary service
+charges. See Regulation (EU) 2023/2854, Articles 23–31:
+https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng
+
+START WITH THE NARROW PROOF
+
+- WHY.txt: the research and agent handoff use cases.
+- START.txt: the local references, install steps and first checks.
+- llms.txt: task-oriented agent entry.
+- justtp/EVIDENCE.txt: transport measurements and their limitations.

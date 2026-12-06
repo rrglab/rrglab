@@ -1,6 +1,9 @@
 WHY WE BUILT JUSTYOU AND JUSTTP
 REHT Research Group
 
+This is the narrow starting point. See CONTINUITY.txt for the wider goal,
+the evidence so far, and what remains a hypothesis.
+
 We want to be able to change the system doing the work without losing the
 work itself or giving up control over who can use it.
 
