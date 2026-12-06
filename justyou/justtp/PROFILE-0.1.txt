@@ -1,0 +1,17 @@
+JUSTTP v0.1 — STATE-OFFER PROFILE, SPECIFICATION CANDIDATE
+
+Scope. This optional application profile transports inert state and artifact references. It does not grant authority, load weights, execute requests, or replace the underlying transport.
+
+Envelope. Reuse envelope_id, principal_id, kind, source, target, payload, consequence and cnp_binding. The state-only profile sets kind to state or artifact, consequence to false and cnp_binding to null. A native carrier was verified on mutually authenticated QUIC (ALPN justtp/1); negotiate this application profile separately. TLS success alone is not application profile negotiation.
+
+Offer. Put opt-in profile identifier state-reference-0.1, stream, positive increasing revision, complete artifact SHA-256 digest, byte size and target requirements in payload metadata. In the CCP reference case, match the exact target model. No credentials or private signing material are sent in the envelope.
+
+Decision. The receiving host checks authenticated peer identity, recipient requirements and current stream state. It can request a body, reuse a verified cached body, or refuse with a reason. A request to send a body confers no permission to activate it. Any offer lease must bind the authenticated peer, stream, revision, target, digest and size. It is short-lived on the receiver's monotonic clock and single-use.
+
+Body. Revalidate the offer and current state, exact size, artifact digest and format-specific requirements before storing or updating state. Refuse stale revisions, a conflicting digest for an already accepted revision, invalid or expired leases, and malformed or incompatible bodies. A duplicate must not create a second acceptance. Supersession may apply to complete replaceable snapshots, not ordered deltas that depend on a base.
+
+Receipts. Transport delivery, application acceptance, recipient qualification and authorized activation are distinct. Host policy owns durable acceptance, clock/expiry policy and replay across restarts. The lab used an in-memory host-owned state oracle; durable acceptance and cross-host clock semantics were not qualified. Uncertain delivery does not authorize a retry or activation.
+
+Boundaries. JustYou owns identity and delegation; the applicable governance layer owns consequential authority; CCP owns competence package formats and recipient qualification. JustTP owns the exchange. A separate application profile can specify delta base digests without changing this profile.
+
+See EVIDENCE.txt and VECTORS.txt.

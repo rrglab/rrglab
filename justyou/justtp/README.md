@@ -1,0 +1,19 @@
+# JustTP v0.1: state exchange for distributed intelligence
+
+**Status: public specification candidate.** JustTP is an application-layer protocol for exchanging state and artifacts over existing network carriers. It does not replace QUIC, choose a model, issue identities, or authorize execution.
+
+## Start here
+
+1. Read the [state-offer profile](PROFILE-0.1.txt) for the envelope and the offer/body exchange.
+2. Use the [conformance cases](VECTORS.txt) to check an implementation.
+3. Read the [maintainer evidence](EVIDENCE.txt) before assuming a performance benefit.
+
+## How it works
+
+The sender offers a revision and the expected artifact. The receiver can request the body, use a verified cached copy, or refuse the offer before a large transfer. If it requests the body, it validates freshness and content again on arrival. The resulting receipt records what was accepted, not whether a model can use it or has authority to act.
+
+In 36 loopback runs all policies reached the expected state. Optional preflight used **49.7% fewer application bytes** than hash reuse in the trace with stale or incompatible updates, but did not improve delivery time. With valid content it can add a round trip. Treat preflight as an option for expensive bodies at risk of rejection, not as a default.
+
+This publication includes the specification, conformance cases and bounded benchmark evidence. It does not ship a public SDK, executable native benchmark, production identity integration or interoperable deployment.
+
+[JustYou: identity and delegation](../README.md) · [Agent guide](AGENTS.md) · [REHT Research Group](../../README.md)

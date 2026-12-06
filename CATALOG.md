@@ -163,3 +163,7 @@ Bounded public examples for voice, spatial, game and human-facing workflows.
 
 - **[VoiceGuard](https://github.com/rrglab/voiceguard)** · [Start](https://github.com/rrglab/voiceguard/blob/main/README.md) · [Agent guide](https://github.com/rrglab/voiceguard/blob/main/AGENTS.md) · [v0.1.0](https://github.com/rrglab/voiceguard/releases/tag/v0.1.0) · [release start](https://github.com/rrglab/voiceguard/blob/e32e5a5f0792267d2f2881274b7feb31b3bfad76/README.md) · MIT · source release
   Describe voice source fingerprints, rights references and revocation metadata. No audio synthesis or identity, consent or permission verification.
+
+## Public specifications in this repository
+
+[JustYou and JustTP](justyou/README.md) includes the [JustTP v0.1 state-offer profile](justyou/justtp/README.md). This is an in-repository specification candidate, not an additional project repository or pinned software release.

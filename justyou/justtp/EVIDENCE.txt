@@ -1,0 +1,13 @@
+JUSTTP v0.1 — MAINTAINER EVIDENCE (6 DECEMBER 2026)
+
+36/36 runs matched the expected accepted state sequence. Same stock native QUIC carrier, ephemeral mutual TLS, fixture bytes and envelope across all arms. Four shuffled-order runs per scenario and arm. No inference, model activation, WAN or production operations.
+
+Scenario                 Full body bytes   Hash reuse    State offer
+Stable repeated package        2,132,272      270,433        271,156
+Mixed stale/incompatible       2,132,113    1,600,183        804,177
+Cold valid burst               2,132,176    1,068,316      1,070,878
+
+Counts are request and reply application JSON bytes, not total packets. The mixed trace used 49.7% fewer application bytes with preflight versus hash reuse; median loopback time was 687.5 ms versus 664.8 ms. Cold valid burst: 773.0 ms versus 575.9 ms. The trace replayed logical arrival order and host-owned expiry, not measured remote network impairment. Correctly rejected bytes were avoided; receiving policy was the same across all arms.
+
+Private raw observation SHA-256: a8c3327b4fe328097b4a14eca13bdb4c10ef371b86b18734c260692ef16e8b30
+This identifies the maintainer record, not a downloadable dataset or independent attestation.

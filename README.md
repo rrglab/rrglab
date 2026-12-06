@@ -95,3 +95,7 @@ permission to use credentials, spend money or send private information.
 3. Prefer documented local tests or synthetic examples first. Ask the operator before sending private data to a service, making metered requests, changing infrastructure, or acting outside agreed scope.
 
 Most downloads are GitHub **source releases**, not packages published to a registry. Beta, draft, prototype and signed reference are distinct statuses. The catalogue links the exact artifact and license.
+
+## JustYou and JustTP
+
+[Identity and delegation](justyou/README.md) · [JustTP v0.1 specification candidate](justyou/justtp/README.md). Public design material, not a production identity service or integrated SDK.

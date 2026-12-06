@@ -1,0 +1,16 @@
+JUSTTP v0.1 — CONFORMANCE CASES
+
+These are implementation-neutral cases, not an executable test suite or certification. On failures, assert that accepted state and the verified cache remain unchanged.
+
+1. Fresh offer, content missing: request body with one-use lease; no state update.
+2. Fresh offer, exact verified digest cached: no body needed; apply normal revision checks.
+3. Matching body and current lease: inert state may be accepted; receipt binds revision and digest.
+4. Matching already accepted revision and digest: duplicate, no second acceptance.
+5. Same revision with different digest, or old revision arriving after a newer one: refuse, no state change.
+6. Expired offer or wrong recipient model: refuse before receiving body.
+7. Wrong scope, expired lease, or reused lease: refuse body, no state change.
+8. Wrong size or digest: refuse without putting it in the verified cache.
+9. Newer full snapshot may supersede an older waiting full snapshot. Ordered deltas are not eligible.
+10. Receiving a body or acknowledging it never authorizes activation.
+
+Restart persistence, interoperable independent implementations and adverse WAN behavior require separate qualification.
