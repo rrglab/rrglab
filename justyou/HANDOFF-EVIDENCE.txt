@@ -1,0 +1,63 @@
+HANDOFF EVIDENCE — 6 DECEMBER 2026
+REHT Research Group maintainer experiments
+
+1. Real two-machine handoff on a private network
+
+See handoff-trials.csv for all 18 measurements, not just averages. The CSV is
+a public projection of the client and receiver receipts. It excludes internal
+network addresses, routes, private source, credentials, and unrelated traces.
+
+One machine locally trained a small adapter for SmolLM2-135M on six synthetic
+examples. On four separate prompts, the donor improved from 0/4 to 3/4
+unrestricted next-token predictions. A second machine ran the same base
+model and loaded the digest-checked checkpoint without replaying training.
+Each arm kept the same receiver policy: testing access was present initially;
+the host revoked the synthetic export permission before resume and checked
+it again at the boundary. No operational credentials or real exports were used.
+
+There were three repetitions per method under cold and warm cache conditions.
+Method order was shuffled. All methods used the same authenticated HTTPS
+carrier, machines, model and test prompts.
+
+- copy: send the complete digest-checked checkpoint and recheck current scope.
+- hash: check whether the receiving cache already has the exact digest first.
+- offer: use a digest-bound offer, then send or reuse the offered checkpoint.
+
+The timer starts after the session and optional cache priming; it includes the
+revocation check and runs until the new result batch arrives. Warm-cache priming
+is not included. Application bytes include serialized requests and responses in
+that interval, not TLS overhead. These timings are a small engineering sample,
+not a throughput benchmark.
+
+                         Median seconds            Median application bytes
+Method                   cold       warm           cold       warm
+copy                     1.050      0.845          531859     531860
+hash                     1.476      0.925          532287       1415
+offer                    1.243      0.879          532295       1423
+
+All 18 destination trials matched all four donor predictions (three correct),
+replayed zero training examples and denied the revoked export. The offer did
+not establish incremental benefit versus the strongest relevant baseline.
+This is same-model continuation of a synthetic research task, not independent
+validation of cross-model transfer, WAN performance or production custody.
+
+Original maintainer client-receipt SHA-256:
+de879cf9a67fea79719567d2b512d04b5bcfc3655ec9c5f5ac2f367762d84343
+
+2. Separate synthetic switch of compute provider
+
+A small neural network trained for 240 steps on a REHT server. It resumed on a
+private Kaggle CPU batch for 120 more steps. Plain checkpoint copy and a
+versioned JustTP envelope both matched the uninterrupted source run's weights
+and optimizer arrays exactly, scoring 437/512. A restart from zero with the
+same 120-step destination budget scored 370/512. Both continuing paths
+rejected the superseded signed grant; wrong audience and tampering controls
+were also rejected.
+
+The checkpoint was embedded in the private batch test. This demonstrates
+cross-environment training continuity, not a live cross-provider transport
+benchmark or JustTP advantage. The task and identity assertions were synthetic
+and the model did not change.
+
+Original maintainer destination-receipt SHA-256:
+e7d5a987c5684bed264f59b26952601ac3f02fd8aef615e8f77d64e70c11fc6a

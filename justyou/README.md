@@ -1,6 +1,6 @@
 # JustYou and JustTP
 
-**The bigger idea:** [Vendor-independent continuity for AI work](CONTINUITY.txt)
+**The bigger idea:** [Vendor-independent continuity for AI work](CONTINUITY.txt) · [Handoff evidence and 18 trial rows](HANDOFF-EVIDENCE.txt)
 
 **For people:** [Why we built this](WHY.txt) · [Install and run](START.txt)
 

@@ -3,6 +3,8 @@ REHT Research Group
 
 People should be able to change the AI system doing the work without losing
 the work, the knowledge it accumulated, or control over who may continue it.
+The more useful work a system accumulates, the more value a team stands to
+lose when it cannot move that work. That is why this is worth testing.
 
 Much AI work is organized around the infrastructure that executes it. Work
 that spans an assistant, a local machine, a hosted model and a research
@@ -48,7 +50,13 @@ replaying training, and a synthetic export permission revoked before resume
 stayed denied. The comparison arms also did this. We did not establish an
 advantage over checkpoint copy with a fresh authorization check and
 hash-based reuse. This was not a change of model vendor or a full recovery
-after loss of the original worker.
+after loss of the original worker. See HANDOFF-EVIDENCE.txt and
+handoff-trials.csv for the method and all 18 observations.
+
+In a separate synthetic training test, both plain checkpoint copy and a
+JustTP envelope resumed on a different compute provider and matched an
+uninterrupted source run. This establishes continuity for that workload, not
+an advantage over copying or a live network handoff. See HANDOFF-EVIDENCE.txt.
 
 WHAT REMAINS A HYPOTHESIS
 
@@ -60,7 +68,8 @@ cross-model competence transfer is a separate and less mature question. We
 do not claim that provider-owned weights, arbitrary agent memory, or all
 checkpoints can be exported or reused.
 
-The next meaningful proof is an independent-provider handoff with the same
+The next meaningful proof is a live independent-provider handoff on a real
+research workload with the same
 work objective and separately enforced current permissions. Compare it with
 a strong baseline: checkpoint copy, verified reuse and fresh least-privilege
 authorization. Count correctly resumed work, repeated compute, time to the
@@ -84,9 +93,22 @@ right to obtain a provider's model weights, or an end to ordinary service
 charges. See Regulation (EU) 2023/2854, Articles 23–31:
 https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng
 
+RESEARCH PARTNERS
+
+We are looking for research groups and compute providers willing to run a
+controlled handoff between independently operated environments. A good
+starting workload has a meaningful cost to restarting, a checkable next
+result, and a task that can be tested with non-sensitive data. We want to
+compare against the team's strongest existing method, not replace it by
+assumption. Start with a brief description of the workload and candidate
+environments at https://github.com/rrglab/rrglab/issues/new
+Do not post credentials, private checkpoints or unpublished data.
+
 START WITH THE NARROW PROOF
 
 - WHY.txt: the research and agent handoff use cases.
 - START.txt: the local references, install steps and first checks.
 - llms.txt: task-oriented agent entry.
 - justtp/EVIDENCE.txt: transport measurements and their limitations.
+- HANDOFF-EVIDENCE.txt and handoff-trials.csv: two-machine methodology and
+  all 18 observations, plus the separate synthetic provider switch.
