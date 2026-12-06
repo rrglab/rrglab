@@ -14,6 +14,6 @@ The sender offers a revision and the expected artifact. The receiver can request
 
 In 36 loopback runs all policies reached the expected state. Optional preflight used **49.7% fewer application bytes** than hash reuse in the trace with stale or incompatible updates, but did not improve delivery time. With valid content it can add a round trip. Treat preflight as an option for expensive bodies at risk of rejection, not as a default.
 
-This publication includes the specification, conformance cases and bounded benchmark evidence. It does not ship a public SDK, executable native benchmark, production identity integration or interoperable deployment.
+This publication includes the specification, conformance cases and bounded benchmark evidence. The separate [JustTP source SDK v0.1.0 prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0) exposes stock transport and local snapshot behavior. The state-offer benchmark and original fixtures are not part of that SDK.
 
 [JustYou: identity and delegation](../README.md) · [Agent guide](AGENTS.md) · [REHT Research Group](../../README.md)

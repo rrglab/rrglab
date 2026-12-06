@@ -1,10 +1,17 @@
 # JustYou and JustTP
 
-JustYou gives people control over digital identity and delegation. JustTP gives independent systems a way to exchange state without treating delivery as permission.
+JustYou gives people control over digital identity and delegation. JustTP gives their systems a way to exchange state across tools and providers.
 
-- **JustYou** explores portable identity and scoped delegation: who is acting, on whose behalf, and under what authority.
-- **[JustTP v0.1](justtp/README.md)** defines how a sender can offer state and how a receiver can request, reuse or refuse it. A delivered artifact is not an authorized action.
+| Start here | What is public |
+| --- | --- |
+| **[JustYou identity reference v0.1](reference/README.md)** | Runnable identity, address, delegation and signed-state reference. 35 local tests; no credentials or service required. |
+| **[JustTP protocol](justtp/README.md)** | State-offer profile, conformance cases and bounded benchmark evidence. |
+| **[JustTP source SDK v0.1.0](https://github.com/nsolland/justtp/releases/tag/v0.1.0)** | Source prerelease, pinned at [commit 45c6aa6](https://github.com/nsolland/justtp/tree/45c6aa6dc1b01cc0bd1217365163f9e455b21bfd). |
 
-This page introduces the two REHT Research Group initiatives. It does not publish the JustYou runtime or issuer, a hosted identity service, or a claim that these systems are production-ready.
+## Why they belong together
+
+A person can delegate work within a scope. JustYou models who is acting and which permission is current. JustTP can transport that agent's state or artifact. The receiver still checks peer binding, compatibility and permission where applicable. Receiving bytes is never permission to use them or cause an effect.
+
+The public JustYou source is a small reference, not the private JustYou product, a hosted identity service, or a claim that the references are production-qualified together.
 
 [REHT Research Group](../README.md)

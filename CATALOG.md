@@ -166,4 +166,4 @@ Bounded public examples for voice, spatial, game and human-facing workflows.
 
 ## Public specifications in this repository
 
-[JustYou and JustTP](justyou/README.md) includes the [JustTP v0.1 state-offer profile](justyou/justtp/README.md). This is an in-repository specification candidate, not an additional project repository or pinned software release.
+[JustYou and JustTP](justyou/README.md) includes the [JustTP v0.1 state-offer profile](justyou/justtp/README.md). It also links to the [runnable JustYou identity reference](justyou/reference/README.md) and the separate [JustTP source SDK prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0). The in-repository reference is not an additional project repository.

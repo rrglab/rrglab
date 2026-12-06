@@ -98,4 +98,4 @@ Most downloads are GitHub **source releases**, not packages published to a regis
 
 ## JustYou and JustTP
 
-[Identity and delegation](justyou/README.md) · [JustTP v0.1 specification candidate](justyou/justtp/README.md). Public design material, not a production identity service or integrated SDK.
+[JustYou identity reference](justyou/reference/README.md) · [JustTP v0.1 specification](justyou/justtp/README.md) · [JustTP source SDK prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0). Companion references, not a production identity service or a qualified integration.
