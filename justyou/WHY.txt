@@ -55,10 +55,13 @@ WHAT WE HAVE SHOWN
 The public local example separates a delivery receipt from a permission check:
 the envelope is delivered while the revoked operation remains denied. The
 native transport reference also carried inert artifacts over mutually
-authenticated QUIC. In one controlled, bandwidth-constrained trace with stale
-or incompatible updates, preflight used 49.7% fewer application bytes and
-completed 24.0% sooner than hash-based reuse. It was slower in the other three
-emulated conditions. See justtp/EVIDENCE.txt for the trace and limits.
+authenticated QUIC. In one locally emulated, bandwidth-constrained network
+trace (5 Mbit/s plus delay) with stale or incompatible updates, preflight used
+49.7% fewer application bytes and reduced median trace-completion time by
+24.0% versus hash-based reuse (4.020 to 3.055 seconds). It was slower in the
+other three emulated conditions. In the separate unshaped local loopback
+comparison, it was also slower on the mixed trace (687.5 vs 664.8 milliseconds).
+See justtp/EVIDENCE.txt for the traces and limits.
 
 This is not a claim of arbitrary cross-model competence transfer, a
 production failover guarantee, or proof of WAN savings. The next product
