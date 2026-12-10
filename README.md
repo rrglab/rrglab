@@ -1,14 +1,47 @@
+<a href="https://reht.dev/"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/reht-profile-banner.svg" alt="REHT Research Group — Your Imagination, Realized." width="100%"/></a>
+
 # REHT Research Group
 
-<a href="https://reht.dev/"><img src="assets/reht-logo.svg" width="176" alt="REHT logo"></a>
+We research and build systems that turn intelligence into reusable capability. Our work spans AI intelligence and research, applied AI, AI value and reliability, and physical AI as a research direction. We develop tools to explore ideas, orchestrate work, retain learning and verify what has actually been achieved.
 
-**Your Imagination, Realized.**
+[Website](https://reht.dev/) · [Public projects](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Machine-readable catalogue](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Verification guide](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
-We build tools to help teams **run AI with explicit authority, verify the results, and retain what they learn** without tying their work to a single model provider. We treat model capacity as an input. The longer-lived value is the evidence, workflows and capabilities a team can govern and reuse.
+## Start with your need
 
-The public collection is a set of separately licensed tools, contracts and experiments. It is **not** one hosted platform or a claim that the components are integrated, certified or production-ready.
+- **Explore:** [Try Oracle in your browser](https://rrglab.github.io/oracle-simulator/) · [Browse demonstrations](#explore-the-work)
+- **Build:** [Public project catalogue](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Reproducible examples](https://github.com/rrglab/rrglab/blob/main/VERIFY.md) · [JevRouter](https://github.com/rrglab/jevrouter)
+- **Agents:** [AGENTS.md](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [llms.txt](https://github.com/rrglab/rrglab/blob/main/llms.txt) · [projects.json](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Hermes Unlimited beta](https://github.com/rrglab/hermes-unlimited)
 
-[REHT website](https://reht.dev/) · [Browse every public project](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent quick start](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Project data on GitHub](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Reproduce the checks](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
+## Explore our capabilities
+
+- **Intelligence & research** — Discover signals, form hypotheses and explore alternatives. [Speider](https://github.com/rrglab/speider) · [BARO](https://github.com/rrglab/baro) · [Idea Factory](https://github.com/rrglab/idea-factory) · [Inquiry Engine](https://github.com/rrglab/inquiry-engine) · [Oracle](https://github.com/rrglab/oracle-simulator)
+- **Agents & execution** — Run, coordinate and inspect AI-assisted work. [Hermes Unlimited (beta)](https://github.com/rrglab/hermes-unlimited) · [World Commander](https://github.com/rrglab/world-commander) · [Agent Harness](https://github.com/rrglab/agent-harness) · [Dirigent](https://github.com/rrglab/dirigent)
+- **Model access & skills** — Find model capacity and describe reusable capabilities. [JevRouter](https://github.com/rrglab/jevrouter) · [Captain’s Bridge](https://github.com/rrglab/captains-bridge) · [Skills Registry](https://github.com/rrglab/valo-skills-registry) · [Workflow ISA](https://github.com/rrglab/workflow-isa-compiler)
+- **Learning & continuity** — Retain context, evidence and work across sessions. [Dyade](https://github.com/rrglab/dyade) · [Varde](https://github.com/rrglab/varde) · [Janus](https://github.com/rrglab/janus)
+- **Value & reliability** — Understand cost, verify outcomes and define authority. [Cavo](https://github.com/rrglab/cavo) · [Quality Factory Lite](https://github.com/rrglab/pr-verification-lab) · [Veritas](https://github.com/rrglab/veritas) · [HEIMEL](https://github.com/rrglab/heimel) · [REHT Standard](https://github.com/rrglab/reht-standard)
+- **Applied & spatial AI** — Explore human-facing, spatial and multimodal applications. [Roomit](https://github.com/rrglab/roomit) · [Spatial](https://github.com/rrglab/valo-spatial) · [Game Intelligence SDK](https://github.com/rrglab/game-intelligence-sdk) · [VoiceGuard](https://github.com/rrglab/voiceguard) · [Transcription](https://github.com/rrglab/valo-transcription)
+
+[See all projects, licenses, release references and limitations →](https://github.com/rrglab/rrglab/blob/main/CATALOG.md)
+
+## Explore the work
+
+Four documented entry points. Illustrations represent the examples, not product screenshots.
+
+<table>
+<tr><td width="50%" align="center"><a href="https://rrglab.github.io/oracle-simulator/"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/explore-oracle.svg" alt="Explore alternative futures" width="100%"/></a><br/><a href="https://rrglab.github.io/oracle-simulator/">Open the browser simulator</a></td><td width="50%" align="center"><a href="https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/explore-receipt.svg" alt="Prove what actually ran" width="100%"/></a><br/><a href="https://github.com/rrglab/rrglab/blob/main/VERIFY.md#quality-factory-lite--get-one-receipt">Run a local test and inspect its receipt</a></td></tr>
+<tr><td width="50%" align="center"><a href="https://github.com/rrglab/rrglab/tree/main/demos/sovereignty"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/explore-continuity.svg" alt="Test dependency resilience" width="100%"/></a><br/><a href="https://github.com/rrglab/rrglab/tree/main/demos/sovereignty">Download the offline example</a></td><td width="50%" align="center"><a href="https://github.com/rrglab/rrglab/tree/main/demos/governance"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/explore-authority.svg" alt="Distinguish intent from authority" width="100%"/></a><br/><a href="https://github.com/rrglab/rrglab/tree/main/demos/governance">Download the offline example</a></td></tr>
+</table>
+
+The two offline demos use synthetic data and require no account or API key after download. The local receipt example verifies one test run, not the entire system. Oracle explores assumptions, not predictions.
+
+## Research & experimentation
+
+[Idea Factory](https://github.com/rrglab/idea-factory) · [Inquiry Engine](https://github.com/rrglab/inquiry-engine) · [Oracle Simulator](https://github.com/rrglab/oracle-simulator) · [Independent incident coding](https://github.com/rrglab/rrglab/tree/main/methods/independent-incident-coding) · [JustYou / JustTP](#justyou-and-justtp)
+
+The public collection consists of separately licensed tools, reference contracts and experiments at different maturity levels. It is not one hosted platform or a claim that all components are integrated, certified or production-ready. Physical AI is a research direction, not a claim of a public physical AI product.
+
+<details>
+<summary><b>Technical starting points, evidence and model access</b></summary>
 
 ## Start here
 
@@ -96,8 +129,11 @@ permission to use credentials, spend money or send private information.
 
 Most downloads are GitHub **source releases**, not packages published to a registry. Beta, draft, prototype and signed reference are distinct statuses. The catalogue links the exact artifact and license.
 
+</details>
+
 ## JustYou and JustTP
 
-[JustYou identity reference](justyou/reference/README.md) · [JustTP v0.1 specification](justyou/justtp/README.md) · [JustTP source SDK prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0). Companion references, not a production identity service or a qualified integration.
+[JustYou identity reference](https://github.com/rrglab/rrglab/blob/main/justyou/reference/README.md) · [JustTP v0.1 specification](https://github.com/rrglab/rrglab/blob/main/justyou/justtp/README.md) · [JustTP source SDK prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0). Companion references, not a production identity service or a qualified integration.
 
-[Why we built them](justyou/WHY.txt): continue stateful AI work on another worker without repeating the work or carrying over permission by accident.
+[Why we built them](https://github.com/rrglab/rrglab/blob/main/justyou/WHY.txt): continue stateful AI work on another worker without repeating the work or carrying over permission by accident.
+
