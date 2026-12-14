@@ -1,0 +1,31 @@
+REHT COMMERCIAL SUBSCRIPTION POLICY
+Version 1.0 — adopted 2026-12-14
+Scope: RRGlab and HEIMEL paid subscription offerings; prospective application.
+
+1. Customers choosing a paid subscription receive a seven-day free trial.
+   Collect a valid payment method at enrollment. Clearly disclose the
+   exact price, currency, billing interval, trial end timestamp and
+   automatic renewal terms before obtaining explicit agreement.
+2. The trial lasts seven days (168 hours) from confirmed activation.
+   The subscription converts immediately at trial expiry and the first
+   agreed recurring charge becomes due, unless the customer cancels
+   before expiry. There is no additional indefinite free hosted tier.
+3. Provide a readily accessible cancellation mechanism and confirmation.
+   Send trial-end reminders where required, and honor applicable consumer
+   protection, withdrawal, notice, refund and payment rules. Never charge
+   without valid authorization or after timely cancellation.
+4. Trial conversion and payment success are distinct events. Record actual
+   payment receipts; failed or pending payment is not paid conversion.
+   Handle retries, access and cancellation under the disclosed terms.
+5. RSAL-1.0 free self-hosting rights remain unchanged. The trial applies
+   only to voluntarily selected paid offerings, not to free license use.
+   Existing customers and contracts retain their agreed terms.
+6. Implement using the existing Venture Studio and payment infrastructure;
+   do not create a separate billing platform. Track trial starts, first
+   successful payments, cancellations, renewals, retention, acquisition
+   cost, refunds and net contribution from verified events.
+7. Before live activation for each product, configure approved price and
+   billing interval, verify checkout disclosures and applicable local
+   rules, and test conversion, pre-expiry cancellation, failed payment,
+   duplicate webhook handling and renewal. Do not assume a policy commit
+   activates payment processing.
