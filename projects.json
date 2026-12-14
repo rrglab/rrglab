@@ -79,7 +79,9 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
-      }
+      },
+      "main_license": "Apache-2.0; prospective RSAL 1.0 for separately designated new product code",
+      "main_license_url": "https://github.com/rrglab/heimel/blob/main/README.md"
     },
     {
       "id": "reht-standard",
@@ -122,7 +124,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "Eight schema definitions passed their meta-schema checks with jsonschema 4.26.0. The published vector lists 17 distinct cases; none were executed.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/reht-standard/blob/main/LICENSE"
     },
     {
       "id": "racs",
@@ -165,7 +169,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "15/15 passed on Python 3.12.3 with pytest 9.2.0, jsonschema 4.26.0 and jsoncanon 0.2.4.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/racs/blob/main/LICENSE"
     },
     {
       "id": "jackets",
@@ -208,7 +214,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "10/10 on Python 3.12.3 with pytest 9.2.0.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/jackets/blob/main/LICENSE"
     },
     {
       "id": "veritas",
@@ -251,7 +259,9 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/veritas/blob/main/LICENSE"
     },
     {
       "id": "pr-verification-lab",
@@ -295,7 +305,9 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/pr-verification-lab/blob/main/LICENSE"
     },
     {
       "id": "site-release-check",
@@ -339,7 +351,9 @@
         "mode": "external-agent",
         "notes": "Use the documented interfaces and offline examples through any agent; no common built-in model provider is asserted.",
         "browser_url": null
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/site-release-check/blob/main/LICENSE"
     },
     {
       "id": "uiux-verifier",
@@ -383,7 +397,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "11/11 tests passed with Playwright 1.62.0. The synthetic browser demo returned passed=true at 390, 768 and 1440 px, with one screenshot per width and a receipt.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/uiux-verifier/blob/main/LICENSE"
     },
     {
       "id": "revisjonsvakt",
@@ -426,7 +442,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "21/21 on Python 3.12.3. The synthetic scan flagged one known test-coverage exclusion.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/revisjonsvakt/blob/main/LICENSE"
     },
     {
       "id": "agent-exposure-discovery",
@@ -469,7 +487,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "17/17 on Python 3.12.3 on Linux. The command printed only the default policy template.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/agent-exposure-discovery/blob/main/LICENSE"
     },
     {
       "id": "no-it-phone-home",
@@ -513,7 +533,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "10/10 passed on Python 3.12.3; the synthetic allowlisted flow returned ALLOW and the other returned DENY.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/no-it-phone-home/blob/main/LICENSE"
     },
     {
       "id": "agent-harness",
@@ -557,7 +579,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "13/13 passed on Python 3.12.3. The file demo verified the result on attempt 2, not on the first worker claim.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/agent-harness/blob/main/LICENSE"
     },
     {
       "id": "captains-bridge",
@@ -600,7 +624,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "15/15 tests passed on Node.js 22.23.3; the synthetic inventory check passed.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/captains-bridge/blob/main/LICENSE"
     },
     {
       "id": "valo-skills-registry",
@@ -643,7 +669,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "25/25 on Python 3.12.3 with pytest 9.2.0. The bundled demo returned AVAILABLE for example.parser.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/valo-skills-registry/blob/main/LICENSE"
     },
     {
       "id": "dirigent",
@@ -686,7 +714,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "11/11 on Python 3.12.3, including a worker switch after actual process death and rejection of a false success claim. The demo returned PASS: verified synthetic mission.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/dirigent/blob/main/LICENSE"
     },
     {
       "id": "world-commander",
@@ -729,7 +759,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "29 tests and 4 subtests passed on Python 3.12.3 with pytest 9.2.0.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/world-commander/blob/main/LICENSE"
     },
     {
       "id": "dyade",
@@ -772,7 +804,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "8/8 on Python 3.12.3 with pytest 9.2.0; CLI help also succeeded.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/dyade/blob/main/LICENSE"
     },
     {
       "id": "varde",
@@ -815,7 +849,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "16/16 tests passed on Node.js 22.23.3. The demo reported COMPLETE coverage and READY context, with execution_authorized: false.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/varde/blob/main/LICENSE"
     },
     {
       "id": "workflow-isa-compiler",
@@ -858,7 +894,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "37/37 on Python 3.12.3 with pytest 9.2.0 and Pydantic 2.14.4.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/workflow-isa-compiler/blob/main/LICENSE"
     },
     {
       "id": "valo-function-fabric",
@@ -901,7 +939,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "16/16 on Python 3.12.3 with pytest 9.2.0. The demo reported PASS for explicit type refinement.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/valo-function-fabric/blob/main/LICENSE"
     },
     {
       "id": "jevrouter",
@@ -944,7 +984,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "Build and demo succeeded on Node.js 22.23.3: status selected, tool label search_web, runtime source demo. No full test suite was run for this check.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "MIT (upstream rights preserved)",
+      "main_license_url": "https://github.com/rrglab/jevrouter/blob/main/LICENSE"
     },
     {
       "id": "hermes-unlimited",
@@ -988,7 +1030,9 @@
         "mode": "host-plugin",
         "notes": "Uses an approved Hermes Agent host; the public plugin does not grant dispatch authority.",
         "browser_url": null
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/hermes-unlimited/blob/main/LICENSE"
     },
     {
       "id": "hermes-agent",
@@ -1012,7 +1056,9 @@
         "mode": "upstream-provider",
         "notes": "Upstream provider selection via hermes model; use source-specific setup instructions.",
         "browser_url": null
-      }
+      },
+      "main_license": "MIT (upstream rights preserved)",
+      "main_license_url": "https://github.com/rrglab/hermes-agent/blob/main/LICENSE"
     },
     {
       "id": "speider",
@@ -1055,7 +1101,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "35/35 on Python 3.12.3 with pytest 9.2.0; the demo parsed one synthetic RSS entry.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "MIT; RSAL 1.0 for expressly designated new REHT-owned additions",
+      "main_license_url": "https://github.com/rrglab/speider/blob/main/LICENSE-RSAL.txt"
     },
     {
       "id": "baro",
@@ -1098,7 +1146,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "20 tests and seven subtests passed on Python 3.12.3 with pytest 9.2.0; the demo created and verified a receipt for a synthetic signal.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/baro/blob/main/LICENSE"
     },
     {
       "id": "idea-factory",
@@ -1142,7 +1192,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "12/12 passed on Node.js 22.23.3. The synthetic 100-run example returned JSON with a comparison and suggested next tests.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/idea-factory/blob/main/LICENSE"
     },
     {
       "id": "inquiry-engine",
@@ -1186,7 +1238,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "40/40 on Node.js 22.23.3, zero skips; no model calls.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/inquiry-engine/blob/main/LICENSE"
     },
     {
       "id": "oracle-simulator",
@@ -1230,7 +1284,9 @@
         "observed_on": "2026-12-04",
         "observed_result": "37/37 core tests and the static build plus web/Node parity passed on Node.js 22.23.3; no live provider calls.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/oracle-simulator/blob/main/LICENSE"
     },
     {
       "id": "emos-game",
@@ -1273,7 +1329,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "19/19 on Python 3.12.3. The bundled scenario produced a world digest and 106 synthetic actions.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/emos-game/blob/main/LICENSE"
     },
     {
       "id": "janus",
@@ -1316,7 +1374,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "19/19 on Python 3.12.3 with pytest 9.2.0, Pydantic 2.14.4 and jsonschema 4.26.0.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/janus/blob/main/LICENSE"
     },
     {
       "id": "cavo",
@@ -1359,7 +1419,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "43/43 on Node.js 22.23.3. The demo left unmatched spend visible and reported ROI NOT_ESTABLISHED.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "MIT; RSAL 1.0 for expressly designated new REHT-owned additions",
+      "main_license_url": "https://github.com/rrglab/cavo/blob/main/LICENSE-RSAL.txt"
     },
     {
       "id": "vaig",
@@ -1402,7 +1464,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "75 tests and six subtests passed on Python 3.12.3, with nine warnings. The demo reported UNVERIFIED for unconfirmed scan evidence.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/vaig/blob/main/LICENSE"
     },
     {
       "id": "dio",
@@ -1445,7 +1509,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "83/83 on Python 3.12.3. The case fixture returned VALID.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/dio/blob/main/LICENSE"
     },
     {
       "id": "model-provenance-api",
@@ -1488,7 +1554,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "25/25 on Python 3.12.3, with 35 deprecation warnings. The demo recorded a synthetic model in memory.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/model-provenance-api/blob/main/LICENSE"
     },
     {
       "id": "personal-data-vault",
@@ -1531,7 +1599,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "20/20 on Python 3.12.3. The demo reported PASS for a synthetic encrypted round trip.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/personal-data-vault/blob/main/LICENSE"
     },
     {
       "id": "babelfish",
@@ -1574,7 +1644,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "2/2 on Node.js 22.23.3. The demo correctly withheld readiness because a required fact was missing.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/babelfish/blob/main/LICENSE"
     },
     {
       "id": "factory-dashboard",
@@ -1617,7 +1689,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "6/6 on Python 3.12.3. The bundled registry rendered a nonempty HTML file.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/factory-dashboard/blob/main/LICENSE"
     },
     {
       "id": "roomit",
@@ -1660,7 +1734,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "7/7 on Node.js 22.23.3, zero skips. No browser workflow was tested.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/roomit/blob/main/LICENSE"
     },
     {
       "id": "game-intelligence-sdk",
@@ -1703,7 +1779,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "8/8 on Python 3.12.3. The demo accepted the synthetic manifest's declared structure.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/game-intelligence-sdk/blob/main/LICENSE"
     },
     {
       "id": "valo-spatial",
@@ -1746,7 +1824,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "26/26 on Node.js 22.23.3, zero skips. No browser workflow was tested.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/valo-spatial/blob/main/LICENSE"
     },
     {
       "id": "valo-transcription",
@@ -1789,7 +1869,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "2/2 on Python 3.12.3. CLI help succeeded; no audio was fetched.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/valo-transcription/blob/main/LICENSE"
     },
     {
       "id": "voiceguard",
@@ -1832,7 +1914,9 @@
         "observed_on": "2026-12-05",
         "observed_result": "6/6 on Python 3.12.3. The demo rejected undeclared source fingerprint metadata.",
         "evidence_type": "maintainer_replay_not_independent_attestation"
-      }
+      },
+      "main_license": "LicenseRef-RSAL-1.0 (rights-controlled software; earlier grants preserved)",
+      "main_license_url": "https://github.com/rrglab/voiceguard/blob/main/LICENSE"
     }
   ],
   "version_note": "Default-branch guidance is always indexed. When release.agent_instructions is null, that historical artifact has no AGENTS.md; use its release start guide and use main only to orient.",
@@ -1884,5 +1968,12 @@
     "provider_required": false,
     "guide": "https://github.com/rrglab/rrglab/blob/main/AGENTS.md",
     "boundary": "Public interfaces only. No automatic provider calls, credentials, private data or external effects."
+  },
+  "license_policy": {
+    "release_license_field": "license",
+    "main_branch_license_field": "main_license",
+    "note": "Release licenses remain valid for previously licensed artifacts. Current branch licensing is scoped by each repository's license or notice.",
+    "rsal": "https://github.com/rrglab/rrglab/blob/main/RSAL-1.0.txt",
+    "subscription": "https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt"
   }
 }

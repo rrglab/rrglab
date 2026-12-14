@@ -167,3 +167,7 @@ Bounded public examples for voice, spatial, game and human-facing workflows.
 ## Public specifications in this repository
 
 [JustYou and JustTP](justyou/README.md) includes the [JustTP v0.1 state-offer profile](justyou/justtp/README.md). It also links to the [runnable JustYou identity reference](justyou/reference/README.md) and the separate [JustTP source SDK prerelease](https://github.com/nsolland/justtp/releases/tag/v0.1.0). The in-repository reference is not an additional project repository.
+
+## Licensing and commercial use
+
+From 14 December 2026, RRGlab-owned software follows [RSAL 1.0](RSAL-1.0.txt) within each repository's stated scope. Up to two commercial human users may use covered software without a license fee; a third requires a commercial license. AI agents are not human users. Earlier MIT/Apache grants and third-party licenses remain valid. The catalogue's historical release licenses remain unchanged; see `main_license` in [projects.json](projects.json) for the current branch policy. Paid offerings follow the [seven-day subscription policy](COMMERCIAL-SUBSCRIPTION-POLICY.txt).
