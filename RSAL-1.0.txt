@@ -1,0 +1,82 @@
+REHT SOURCE-AVAILABLE LICENSE (RSAL) 1.0
+License identifier: LicenseRef-RSAL-1.0
+Policy adopted: 2026-12-14
+
+This is the canonical licensing template for prospective RRGlab and HEIMEL
+releases. It is not an OSI-approved open source license, and publication
+of this template alone does not relicense any software. To apply it,
+the copyright holder must expressly identify the covered release and
+files and the legal licensor in that release's LICENSE or scope notice.
+
+1. Grant. Subject to these terms, the Licensor grants you a worldwide,
+nonexclusive, royalty-free copyright license to use, copy, study, modify
+and distribute the Covered Software for the permitted purposes below.
+"Covered Software" means only the files or portions expressly designated
+by a copyright holder authorized to grant this license.
+
+2. Free use. Private noncommercial use, noncommercial research and
+education are permitted without a user limit. Internal commercial use
+is permitted without a license fee when at most two natural persons
+across the commercial organization (including controlled affiliates)
+are authorized to use or operate the Covered Software. Employees,
+contractors and other authorized human operators count; AI agents,
+automated processes and machine instances do not count as persons.
+A person who merely receives an output and does not use or operate
+the software is not counted. Do not evade the limit by splitting
+accounts or organizations.
+
+3. Commercial license. Before authorizing a third human user for
+commercial use, or offering the Covered Software or a derivative as
+a commercial hosted service, embedding it in a commercial product
+distributed to others, or commercially reselling or sublicensing it,
+obtain a separate written commercial license from the Licensor.
+The free-use grant does not include a right to demand hosting,
+support, certification or infrastructure at no charge.
+
+4. Distribution. Noncommercial redistribution of Covered Software
+and modified versions is permitted if the recipient receives this
+license, applicable copyright and attribution notices, a clear
+notice of modifications, and the corresponding source of the
+distributed Covered Software. No additional restrictions may be
+imposed on the rights granted under this license. Commercial
+redistribution requires a separate written license.
+
+5. Prior grants and third-party material. Nothing in this license
+revokes, narrows or supersedes rights already granted under another
+license for any earlier release or any portion otherwise licensed.
+Third-party code, dependencies, data, fonts, documentation and
+other material retain their own applicable licenses and notices.
+This license does not claim rights that the Licensor does not own
+or control. It grants no trademark or certification rights and no
+patent rights beyond any separately applicable grant.
+
+6. Termination. Rights under this license terminate upon material
+breach; rights may be reinstated in writing by the Licensor.
+Previously granted rights under independent licenses remain unaffected.
+
+7. Disclaimer. To the extent permitted by applicable law, the
+Covered Software is provided AS IS without warranties of any kind,
+express or implied, including merchantability, fitness for a
+particular purpose and noninfringement. To the extent permitted by
+applicable law, the Licensor is not liable for damages arising from
+use or inability to use the Covered Software. Mandatory statutory
+rights are not excluded.
+
+Implementation rules (not additional license terms):
+- Default for newly created, eligible REHT-owned product releases:
+  RSAL-1.0. Preserve original license texts and attribution for
+  third-party or previously granted material.
+- For existing repositories record the original license, release and
+  commit boundaries, contributor rights and any required consents.
+  Do not label legacy code exclusively RSAL if independent grants remain.
+- Forks and public standards require file-level scope review; preserve
+  upstream rights, package metadata, and signed releases.
+- The public HEIMEL v0.2.0 release remains Apache-2.0. New HEIMEL code
+  may be designated RSAL only through a separately identified release
+  and verified copyright scope. Mirror and canonical source must agree.
+- No repository deletion, history rewrite, tag mutation or removal
+  of legally required notices is needed to adopt this policy.
+- Source-available terminology is mandatory for RSAL-covered software.
+- This custom template has not been reviewed by legal counsel; verify
+  the legal licensor, contributor rights and local enforceability before
+  issuing any new release or commercial agreement.
