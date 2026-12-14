@@ -1,5 +1,5 @@
 REHT COMMERCIAL SUBSCRIPTION POLICY
-Version 1.0 — adopted 2026-12-14
+Version 1.1 — approved 2026-12-14
 Scope: RRGlab and HEIMEL paid subscription offerings; prospective application.
 
 1. Customers choosing a paid subscription receive a seven-day free trial.
@@ -29,3 +29,22 @@ Scope: RRGlab and HEIMEL paid subscription offerings; prospective application.
    rules, and test conversion, pre-expiry cancellation, failed payment,
    duplicate webhook handling and renewal. Do not assume a policy commit
    activates payment processing.
+
+8. Standard RSAL commercial self-hosted license pricing, owner-approved
+   2026-12-14: EUR 9.00 per month per additional authorized natural
+   person beyond the first two, per product, excluding applicable VAT.
+   Billable quantity = max(0, authorized commercial humans - 2).
+   Monthly pre-tax total = 900 EUR minor units x billable quantity.
+   Examples: 2 users EUR 0; 3 EUR 9; 5 EUR 27; 10 EUR 72;
+   50 EUR 432; 100 EUR 882. AI agents do not count.
+   The seven-day free trial applies before the first recurring charge.
+   Hosting and compute are separate; enterprise, white-label and resale
+   require separate agreements. Existing grants and contracts remain valid.
+9. Stripe must use an approved EUR monthly recurring price of 900 minor
+   units for each eligible product's RSAL commercial license. Quantity
+   equals billable additional humans, not total humans. A zero quantity
+   requires no paid checkout. Resolve quantity from authorized human
+   users and disclose it before customer consent; do not infer payment
+   authorization from the license threshold. Product-specific tax status
+   and checkout/renewal/cancellation/access verification remain required
+   before launch. No retroactive or unconsented charges.
