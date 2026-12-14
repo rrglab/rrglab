@@ -1,0 +1,441 @@
+{
+  "schema": "reht.license-portfolio.v1",
+  "observed_date": "2026-12-14",
+  "scope": "All 65 repositories returned for RRGlab owner inventory; canonical HEIMEL tracked separately",
+  "policy": "https://github.com/rrglab/rrglab/blob/main/RSAL-1.0.txt",
+  "subscription_policy": "https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt",
+  "counts": {
+    "rsal_root_license_observed": 48,
+    "upstream_license_preserved": 12,
+    "rsal_scoped_license_observed": 3,
+    "prospective_rsal_notice_observed": 2
+  },
+  "repositories": [
+    {
+      "repository": "rrglab/agent-exposure-discovery",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/agent-exposure-discovery/blob/2fbea945d7c5b571002f6ac703eb096835bea7c0/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/agent-harness",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/agent-harness/blob/8ae8a445ea15138d41d1946632e4931a5ce7b800/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/AnyJev",
+      "status": "upstream_license_preserved",
+      "license": "Apache-2.0",
+      "evidence": "https://github.com/rrglab/AnyJev/blob/35311c58955716cb8955ce1368a665988bc63735/LICENSE",
+      "reason": "Nokia applied research upstream; model and data terms separate",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/babelfish",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/babelfish/blob/bbc673b59ad223a1c72a4a0d957939aa5d8d532c/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/baro",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/baro/blob/c5b871581d05be285ca21fdef82b48718d3edb73/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/captains-bridge",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/captains-bridge/blob/91090fb3bba617e9373b3c81253dde5c4b243678/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/cavo",
+      "status": "rsal_scoped_license_observed",
+      "evidence": "https://github.com/rrglab/cavo/blob/f19edb853a99418177ce909316dc5e835461baa1/LICENSE-RSAL.txt",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/coderabbit",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/coderabbit/blob/e241771890017bd603fe0d3bdab3405beb0606aa/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/communication-protocol",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/communication-protocol/blob/3ca1ed6430a9e17555d8676c14c49f96c34decf2/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/comunica-feature-mcp",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/comunica-feature-mcp/blob/373cec6593112e96bd96c7b28e68a288ec8f73d7/LICENSE.txt",
+      "reason": "Ruben Taelman / Ghent University–imec",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/design-skills",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/design-skills/blob/725c962a70d3f318d194097497b1ca5f982dbf4a/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/dio",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/dio/blob/eca5e16f405d3df5ddef6f02147be9ee0d978760/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/dirigent",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/dirigent/blob/23620287f939e344125d579b202b9c0405a35bb8/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/dotfiles",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/dotfiles/blob/9f3c6bbf8c7f4a492201efa297ed6de5581680bc/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/dyade",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/dyade/blob/0fb46402db909308ed99a8183aec4c24cec01b0e/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/emos-game",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/emos-game/blob/9b92bdbb6ea4405fc2e61d7a4157319939a4e7a4/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/factory-dashboard",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/factory-dashboard/blob/aadcb8f01140379b2a0db00dfaa0f893d8f2e70d/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/financial-research-sdk",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/financial-research-sdk/blob/ce7e96ef8d00bd9758ce8a35310675d92043ca7d/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/game-intelligence-sdk",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/game-intelligence-sdk/blob/b8f7b6c07abab3546889f71a8420e51610c01894/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/graphify-fork",
+      "status": "upstream_license_preserved",
+      "license": "Apache-2.0",
+      "evidence": "https://github.com/rrglab/graphify-fork/blob/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a/LICENSE",
+      "reason": "Graphify upstream",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/heimel",
+      "status": "prospective_rsal_notice_observed",
+      "license": "Apache-2.0",
+      "evidence": "https://github.com/rrglab/heimel/blob/1af616778624f11eeed545fc3d34beb5459d56d6/README.md",
+      "reason": "Signed v0.2.0 remains Apache-2.0; RSAL only on expressly designated future rights-controlled releases."
+    },
+    {
+      "repository": "rrglab/hermes-agent",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/hermes-agent/blob/6978018859bd41ebcce4f7ea04e3f158eb5f7086/LICENSE",
+      "reason": "Nous Research",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/hermes-unlimited",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/hermes-unlimited/blob/e9d8ee2ef1c2e2fa4b053218fe71ea1358ff43e1/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/idea-factory",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/idea-factory/blob/2eb8b6edadec0cbd9996c60e17d1b09581494235/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/inquiry-engine",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/inquiry-engine/blob/c79bc14cfd51af8eeece6190bb5572b50f3ec5de/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/jackets",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/jackets/blob/e37558daf27b8c559fb7ad392fca3cfa901e3f30/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/janus",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/janus/blob/45e68f3026e4a5a50b4eb1cc11a5c7237ce31d76/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/jevrouter",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/jevrouter/blob/40ac45d2ae8726bcacc857e2d49006d97ad7cd1e/LICENSE",
+      "reason": "JevRouter contributors; first-party additions need file-level provenance and prior grant review",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/macro-fork",
+      "status": "upstream_license_preserved",
+      "license": "AGPL-3.0",
+      "evidence": "https://github.com/rrglab/macro-fork/blob/8d27174a725df4d697d1ea607f7533f270637d39/LICENSE.txt",
+      "reason": "Macro upstream; no additional restrictions on AGPL-covered work",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/mistet-kvittering",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/mistet-kvittering/blob/dfe1fa8950857c2dde1e50bf2217ea7345f1d103/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/model-provenance-api",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/model-provenance-api/blob/5332590ce151bb4cb49769eb5b6f104f5df9891f/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/no-it-phone-home",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/no-it-phone-home/blob/ed52c4d914f0546d81d008866779d78ceacd2e1e/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/opcore---fork",
+      "status": "upstream_license_preserved",
+      "license": "Apache-2.0",
+      "evidence": "https://github.com/rrglab/opcore---fork/blob/a83675763fd04d60f42205c4ced4ed1aa106ffec/LICENSE",
+      "reason": "The Open Engine upstream",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/open-capture",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/open-capture/blob/53419372ab96728a49d3b182ffd3c9ffee122883/LICENSE",
+      "reason": "Open Capture Contributors",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/openface-fork",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/openface-fork/blob/fd43c9f529bcc5f47255fa095e47f30b333817f7/LICENSE",
+      "reason": "OpenFace Contributors; model weights separately licensed",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/oracle-simulator",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/oracle-simulator/blob/767512ce6b2bc4f1530b73b4f0475928947800e8/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/participation",
+      "status": "rsal_scoped_license_observed",
+      "evidence": "https://github.com/rrglab/participation/blob/6451fa549509073efe7998ecbea259f3e695884c/LICENSE-RSAL.txt",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/paseo---fork",
+      "status": "upstream_license_preserved",
+      "license": "Apache-2.0 with separate third-party terms",
+      "evidence": "https://github.com/rrglab/paseo---fork/blob/29f49cf9852522c57ee9dffed3eb17fb5620b4cc/LICENSE",
+      "reason": "Mohamed Boudra / third parties",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/personal-data-vault",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/personal-data-vault/blob/ae9e6cad290eb8ba26006b657dcee39e76bd5f6d/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/pr-verification-lab",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/pr-verification-lab/blob/5361f5e6b1ac6d40a1ce679bf92afbdf4ac3dd52/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/racs",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/racs/blob/6e2852e4ccf8104ff9fcb19400e28faab189438c/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/reht-context",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/reht-context/blob/d0d015c569a7f3aacad817451a19282cbf8589f7/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/reht-privacy-shield",
+      "status": "prospective_rsal_notice_observed",
+      "license": "Mixed third-party licenses; private application source",
+      "evidence": "https://github.com/rrglab/reht-privacy-shield/blob/1aee2c1444daa3d0020c5cb46b73913239321ffa/README.md",
+      "reason": "Preserve free v0.9.0 preview, NOTICE and separate model rights; RSAL only on expressly designated future source distributions."
+    },
+    {
+      "repository": "rrglab/reht-standard",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/reht-standard/blob/bb1adac508e7ca578c87d156eacf974241fb3051/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/revisjonsvakt",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/revisjonsvakt/blob/4ae959b6f78f00531048d17c18407ecc9b6537f8/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/roomit",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/roomit/blob/34c6109758b275e09a58fc34c9738636d2b1fedd/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/rrglab",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/rrglab/blob/40e524f4d40080799ff9247a10d181414dd2989a/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/site-release-check",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/site-release-check/blob/2c8275348d764e7efed414a4401d820d15faa5b2/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/speider",
+      "status": "rsal_scoped_license_observed",
+      "evidence": "https://github.com/rrglab/speider/blob/3cb72822a4eb551b3c66a6ea3ab0796102cb2092/LICENSE-RSAL.txt",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/taotu",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/taotu/blob/e304217830e4ae2638d5bc4d77e8c35bbc4c7cc8/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/turbo-ddcm--fork",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/turbo-ddcm--fork/blob/77353e47383a6c10b00587629f65cc73c1464266/LICENSE",
+      "reason": "Amit Vaisman",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    },
+    {
+      "repository": "rrglab/uiux-verifier",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/uiux-verifier/blob/e07eb57c979ad53f6f597d4ecd174901b7dc23f1/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/vaig",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/vaig/blob/1623ff999f39aa3ec0cd85bf5f22b2fd04bcf3ed/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valo-function-fabric",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valo-function-fabric/blob/12ca5d6401dbfae2199df5d6fa42e876bdb6a095/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valo-skills-registry",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valo-skills-registry/blob/0ca68c6cffb61b4052b7def97812a9858eb47d5f/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valo-spatial",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valo-spatial/blob/e7b3c3b12c4254d5111401327b6cd0564e373441/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valo-spatial-live",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valo-spatial-live/blob/70bd05534ac9e3131f27571da95564ac37002e38/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valo-transcription",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valo-transcription/blob/d03009c328e2aaafd719423c2f80dd26c2707cd0/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/valoresearch.org",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/valoresearch.org/blob/66fd724110b50304a9c790a96a1df24c16bccf44/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/varde",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/varde/blob/ceb8db58cda4c1230c4dd551ddb96125cb69771e/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/veritas",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/veritas/blob/6d89db882f3b449b47b369e287a5753a511bc49e/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/voiceguard",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/voiceguard/blob/1e1182a60ca965f1a1c4ac1bc0717538aa8bc4e8/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/workflow-isa-compiler",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/workflow-isa-compiler/blob/e825fdb510fb3b72583b19bb8893198571a6e81b/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/world-commander",
+      "status": "rsal_root_license_observed",
+      "evidence": "https://github.com/rrglab/world-commander/blob/98b6b5f93b81126e49e0276c033c56c4cd8db2b7/LICENSE",
+      "verification": "indexed license text; not a file-level ownership audit"
+    },
+    {
+      "repository": "rrglab/zeroshot-fork",
+      "status": "upstream_license_preserved",
+      "license": "MIT",
+      "evidence": "https://github.com/rrglab/zeroshot-fork/blob/4cffb68dd5c8ad170342877d051577e8b786c86a/LICENSE",
+      "reason": "The Open Engine Company",
+      "commercial_scope": "Separate REHT-owned services and independently licensed additions only; no new restrictions on upstream work."
+    }
+  ],
+  "related": [
+    {
+      "repository": "Heimel-open/Heimel-",
+      "status": "prospective_rsal_notice_observed",
+      "license": "Apache-2.0",
+      "evidence": "https://github.com/Heimel-open/Heimel-/blob/828707e909d5a367af236806bf2dbc2beced228c/README.md",
+      "reason": "Preserve signed release and prior grants; separately scope future RSAL product code."
+    }
+  ],
+  "interpretation": "All inventoried repositories are classified; this is not proof of exclusive copyright, legal enforceability, or billing activation. Existing grants are preserved. Upstream exceptions are intentional; do not replace licenses or restrict covered code. Any new first-party scope needs file-level evidence before release."
+}

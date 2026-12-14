@@ -140,3 +140,5 @@ Most downloads are GitHub **source releases**, not packages published to a regis
 ## Licensing and commercial use
 
 From 14 December 2026, RRGlab-owned software follows [RSAL 1.0](RSAL-1.0.txt) within each repository's stated scope. Up to two commercial human users may use covered software without a license fee; a third requires a commercial license. AI agents are not human users. Earlier MIT/Apache grants and third-party licenses remain valid. The catalogue's historical release licenses remain unchanged; see `main_license` in [projects.json](projects.json) for the current branch policy. Paid offerings follow the [seven-day subscription policy](COMMERCIAL-SUBSCRIPTION-POLICY.txt).
+
+The [portfolio licensing register](license-portfolio.json) records every inventoried repository, including upstream exceptions and prospective notices. It distinguishes observed license files from copyright verification and commercial billing activation.
