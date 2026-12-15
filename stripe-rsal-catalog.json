@@ -1,0 +1,39 @@
+{
+  "schema": "reht.stripe.rsal.catalog.v1",
+  "account": "acct_1TdVA9KZeBKqIsGo",
+  "mode": "live_catalog_only",
+  "approved_policy": "COMMERCIAL-SUBSCRIPTION-POLICY.txt",
+  "currency": "eur",
+  "unit_amount_minor": 900,
+  "interval": "month",
+  "free_human_users": 2,
+  "trial_days": 7,
+  "checkout_enabled": false,
+  "notes": "Stripe products and prices are inactive. Catalog mapping only. Do not enable until tax, seller, customer consent, checkout lifecycle, webhook fulfillment and product access verified. Existing one-time Dyade offers remain unchanged.",
+  "products": [
+    {
+      "repository": "rrglab/dyade",
+      "product_id": "prod_VoVSUqwjNgjgWI",
+      "price_id": "price_1UmsRLKZeBKqIsGoyokvi0K7",
+      "product_active": false,
+      "price_active": false,
+      "offering": "commercial self-hosted RSAL seat license"
+    },
+    {
+      "repository": "rrglab/varde",
+      "product_id": "prod_VoVSrdcbLrpIrP",
+      "price_id": "price_1UmsRNKZeBKqIsGohX9m1NSb",
+      "product_active": false,
+      "price_active": false,
+      "offering": "commercial self-hosted RSAL seat license"
+    },
+    {
+      "repository": "rrglab/reht-standard",
+      "product_id": "prod_VoVSBRNP4t3Z6w",
+      "price_id": "price_1UmsRPKZeBKqIsGoEbFGKUzh",
+      "product_active": false,
+      "price_active": false,
+      "offering": "commercial self-hosted RSAL seat license"
+    }
+  ]
+}
