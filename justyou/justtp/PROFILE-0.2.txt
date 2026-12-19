@@ -1,0 +1,243 @@
+JUSTTP v0.2 — STATE-OFFER AND WAG INTEROPERABILITY PROFILES
+PUBLIC SPECIFICATION CANDIDATE — 19 DECEMBER 2026
+
+Implementation basis: nsolland/justtp main at
+9f1012d181af6e25669a34f6068280e1acd78e66 (PR #5, merged 2026-12-18).
+Normative implementation descriptions: WAG_JUSTTP.md and HTTP_SURFACE.md in
+that repository at that revision.
+
+Status and framing. This directory is the public specification and evidence,
+not the package. It is not a runtime, SDK or authority source. The
+implementation lives in nsolland/justtp. Nothing in this profile is a
+production-deployment claim: production key custody, HEIMEL and Execution
+Permit lookups, TLS termination, supervision and rate limiting remain
+operator-owned.
+
+1. Two profiles, kept distinct
+
+A. State-offer profile. This optional application profile transports inert
+state and artifact references. It does not grant authority, load weights,
+execute requests or replace the underlying transport. Its wire identifier
+remains state-reference-0.1; v0.2 does not silently change that identifier.
+
+B. WAG interoperability profile 1. This optional profile adds authenticated
+workload exchange, session binding and signed receipts. It is mandatory for
+consequence envelopes. WAG is adopted as an interoperability mechanism inside
+existing REHT infrastructure; it does not replace Execution Permits, does not
+make JustTP depend on Agentgateway and does not make REHT depend on an
+external identity provider.
+
+Responsibility split:
+
+- Credentials owns workload identity and WAG signing/issuance; it never owns
+  mandate or consequence.
+- HEIMEL owns owner, delegation and mandate; it never owns transport or token
+  format.
+- Execution Permits own the concrete action and exact consequence; they never
+  own workload identity.
+- JustTP owns secure transport, session binding and signed receipts; it never
+  owns authority to cause an effect.
+- Agentgateway, if used, owns only optional external OAuth token exchange.
+
+2. State-offer exchange
+
+Envelope. Reuse envelope_id, principal_id, kind, source, target, payload,
+consequence and cnp_binding. The state-only profile sets kind to state or
+artifact, consequence to false and cnp_binding to null. A native carrier was
+verified on mutually authenticated QUIC (ALPN justtp/1); negotiate this
+application profile separately. TLS success alone is not application-profile
+negotiation.
+
+Offer. Put opt-in profile identifier state-reference-0.1, stream, positive
+increasing revision, complete artifact SHA-256 digest, byte size and target
+requirements in payload metadata. In the CCP reference case, match the exact
+target model. No credentials or private signing material are sent in the
+envelope.
+
+Decision. The receiving host checks authenticated peer identity, recipient
+requirements and current stream state. It can request a body, reuse a verified
+cached body, or refuse with a reason. A request to send a body confers no
+permission to activate it. Any offer lease must bind the authenticated peer,
+stream, revision, target, digest and size. It is short-lived on the receiver's
+monotonic clock and single-use.
+
+Body. Revalidate the offer and current state, exact size, artifact digest and
+format-specific requirements before storing or updating state. Refuse stale
+revisions, a conflicting digest for an already accepted revision, invalid or
+expired leases, and malformed or incompatible bodies. A duplicate must not
+create a second acceptance. Supersession may apply to complete replaceable
+snapshots, not ordered deltas that depend on a base.
+
+Receipts. Transport delivery, application acceptance, recipient qualification
+and authorized activation are distinct. Uncertain delivery does not authorize
+a retry or activation.
+
+Evidence boundary for this state-offer profile. The v0.1 lab used an
+in-memory host-owned state oracle; durable acceptance and cross-host clock
+semantics were not qualified for the state-offer carrier. The persistent
+SQLite requirements in section 6 apply to the runnable WAG HTTP surface and
+do not retroactively qualify durable state-offer acceptance.
+
+3. WAG exchange and hardening
+
+Direct flow. HEIMEL first decides owner, workload, mandate, scopes, resources,
+actors and expiry. Credentials issues a WAG with typ oauth-wag+jwt, immutable
+sub, single-AS aud, iat/exp/jti, asserted scope and REHT binding claims for
+principal, mandate, resource, session and cnf.jkt. The workload presents it by
+RFC 7523 JWT-bearer grant with mandatory RFC 8707 resource indication. The
+authorization server verifies only registered keys, checks the HEIMEL mandate
+and revocation, consumes jti replay state, attenuates scope and returns a
+resource-bound access token. No refresh token is issued.
+
+Delegation uses RFC 8693. The subject token is the subject workload WAG; an
+optional actor token is a distinct actor WAG or access token and becomes act.
+The actor must be named in the HEIMEL mandate and share principal, mandate,
+resource and session binding. Impersonation is not offered. Scope and resource
+can only attenuate; a re-issued WAG never extends lifetime.
+
+The profile closes gaps left open by the WAG draft:
+
+- maximum WAG lifetime 60 seconds, default 45 seconds; an access token never
+  outlives the WAG;
+- mandatory single-use jti, retained until expiry plus clock skew;
+- sender constraint by cnf.jkt plus a host-held session-key proof;
+- mandatory resource indication and exactly one resource audience;
+- registered keys only; jwk, jku, x5u and x5c token-header key material is
+  rejected;
+- nickname is display-only and never an authorization input;
+- revocation is checked at exchange, acceptance and reconnect for workload,
+  mandate, session, token and permit;
+- reconnect requires a fresh token, the same session key and monotonic
+  sequence; identity or key switch is rejected.
+
+The legacy JustTP envelope keeps exactly its eight fields and a
+credential-free payload. Authentication is a separate frame, never payload
+material. Legacy acceptance remains available only for non-consequence state
+or artifact envelopes when the receiver explicitly allows it.
+
+4. Consequence envelopes and Execution Permits
+
+A consequence envelope additionally requires a valid, unrevoked, single-use
+Execution Permit bound to mandate, workload, resource and the exact effect
+digest. A WAG or access token alone never authorizes a consequence. The
+receiver checks principal, workload and session binding, proof, sequence,
+envelope replay, revocation and permit binding/single-use before acceptance.
+Mismatch, expiry or revocation is rejected before acceptance and before a
+receipt is issued for the attempted consequence.
+
+5. Signed receiver observation
+
+A receiver observation is a separate evidence object, not a flag carried by
+the application. In the composed profile it is signed by a named receiver
+identity/key and must verify against an explicitly configured, out-of-band
+ReceiverTrustStore. A self-supplied key, an unregistered receiver or a
+modified observation cannot produce PASS.
+
+Final PASS requires a valid signed receipt, a trusted observation signature,
+an observation whose signed content represents collection as independent, at
+least one arrival, and an observed payload hash exactly equal to the
+Execution Permit effect digest. A sealed observation of zero arrivals is FAIL;
+missing or application-only observation is INCONCLUSIVE. The signed
+independence representation is a claim about collection topology, not by
+itself proof of an independent operator; operator independence requires
+separate evidence about who operated the receiver and under what identity.
+
+6. Runnable HTTP reference surface
+
+The implementation includes a stdlib-only HTTP surface in justtp_http.py:
+
+- POST /oauth/token: form-encoded RFC 7523 JWT-bearer WAG exchange and
+  RFC 8693 token-exchange dispatch; no refresh token is ever issued;
+- POST /justtp/accept: JSON legacy envelope plus separate auth frame, with a
+  signed receiver receipt;
+- POST /justtp/reconnect: fresh access token with the same session key;
+- GET /.well-known/oauth-authorization-server: authorization-server metadata;
+- GET /.well-known/justtp-receiver: receiver identity document;
+- GET /healthz.
+
+Wire parsing is strict: exact key sets, duplicate JSON or form members are
+rejected, content types are enforced, bodies are bounded and request data is
+not logged.
+
+The server factory is fail-closed. It refuses in-memory replay or receiver
+state for this surface: authorization-server and receiver replay must use
+persistent SQLite state, and receiver session/sequence state must also be
+persistent SQLite state, so WAG jti, envelope, permit and sequence replay
+survive restart. Non-loopback binds require TLS; plain HTTP is loopback-only.
+
+A receipt binds the preregistered receiver_id and receipt_kid inside the
+signed body. Clients pin receiver_id, receipt_kid and the receipt public key
+out of band and verify only against that pinned identity. The identity
+document endpoint is for discovery and consistency checking; a key that the
+server merely presents never self-qualifies a receipt.
+
+A receipt proves JustTP acceptance under the stated profile. It does not prove
+execution, correctness or goal attainment.
+
+7. RFC 10092 cross-domain transport profile
+
+REHT adopts RFC 10092 as transport and chaining under the existing
+authorization architecture. REHT does not build a competing cross-domain
+grant transport, authorization-server discovery mechanism or chaining
+specification.
+
+RFC 10092 by itself does not preserve any particular claim across a hop: an
+authorization server may add, remove or change transcribed claims, grants are
+bearer artifacts and grant reuse is contemplated. Therefore a REHT
+consequence chain over RFC 10092 MUST satisfy this profile:
+
+- https://reht.dev/claims/effect_digest and
+  https://reht.dev/claims/permit_id are mandatory claims in both the JWT
+  authorization grant and the access token issued from it, together with the
+  applicable mandate and principal binding claims;
+- transcription is verbatim-or-refuse for those two claims: a
+  chaining authorization server that cannot carry them unchanged MUST deny
+  the exchange or issuance; attenuation applies to scope and resource only,
+  never to the digest;
+- grants for consequence flows are single-use, with jti consumption at each
+  authorization server; the RFC's contemplated grant-reuse mode is not used;
+- single-audience grants are a MUST, not merely recommended;
+- actor carriage preserves the nested RFC 8693 act chain;
+- the final receiver MUST resolve the permit out of band and compare the
+  digest of the attempted effect with the permit/token digest before
+  execution or acceptance, reject on mismatch and consume the permit
+  single-use in persistent state.
+
+These are profile requirements for an RFC 10092 deployment, not a claim that
+the current JustTP code already implements or has verified two-authorization-
+server chaining. The qualification analysis found that current JustTP is an
+intra-authorization-server implementation and flattens act to {iss, sub}; the
+outbound foreign-AS grant role, inbound foreign-grant role and nested actor
+chain remain implementation work. Qualified cross-domain effect today: zero.
+
+8. Boundaries and production limits
+
+JustYou owns identity and delegation; the applicable governance layer owns
+consequential authority; CCP owns competence package formats and recipient
+qualification; JustTP owns the exchange.
+
+The public reciprocal receiver at https://receiver.reht.dev is a separate
+REHT-operated ASNB/3 receiver used in the ASIN-HHC exchange. It is not the
+JustTP HTTP reference surface and is not a production JustTP deployment. Its
+receipts state their own limits: declared sender not authenticated, ASNB/3
+seal unkeyed, verdict semantics only and synthetic receiver key.
+
+Production integration still requires the operator to register real
+Credentials issuers and keys, wire mandate_lookup to HEIMEL and permit_lookup
+to Execution Permits, keep private keys in host or HSM custody, provision
+receiver identities out of band, terminate TLS and provide supervision and
+rate limiting. Test servers, synthetic keys and loopback results must not be
+described as production deployment or real-key verification.
+
+Related profiles are separate. A JustTP adapter for the Personal Agent
+Protocol (PAP) is a written plan only at this publication date: no adapter
+code, PAP conformance vectors, pilot or upstream adoption are claimed, and
+none is part of JustTP v0.2. A separate REHT evidence profile for MCP has
+its own phase-1 specification, implementation and vectors; it is not a
+JustTP profile, its results are not evidence for JustTP, and phase 1 was not
+production-activated or independently live-verified. JustTP acceptance or a
+JustTP receipt also does not itself effect economic settlement; settlement
+belongs to a separate instrument boundary and requires its own verified
+conditions.
+
+See EVIDENCE.txt and VECTORS.txt.
