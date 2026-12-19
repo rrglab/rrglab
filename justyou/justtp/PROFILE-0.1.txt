@@ -1,3 +1,20 @@
+JUSTTP v0.1 — SUPERSEDED HISTORICAL PROFILE
+
+Superseded by PROFILE-0.2.txt on 19 December 2026 for current public reading.
+This file retains the complete v0.1 profile text below so that links to the
+original publication remain resolvable and the historical scope remains
+inspectable. Do not use this v0.1 file alone to describe the current
+implementation: it predates the signed receiver-observation requirement, the
+runnable HTTP surface, persistent SQLite replay/session state in that surface,
+the 2026-12-18 independent-operator exchanges and the RFC 10092 profile
+conclusion.
+
+This directory remains a public specification and evidence publication. It is
+not the package, a runtime, an SDK or an authority source. The implementation
+lives in nsolland/justtp.
+
+---
+
 JUSTTP v0.1 — STATE-OFFER PROFILE, SPECIFICATION CANDIDATE
 
 Scope. This optional application profile transports inert state and artifact references. It does not grant authority, load weights, execute requests, or replace the underlying transport.

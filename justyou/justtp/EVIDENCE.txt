@@ -5,7 +5,7 @@ JUSTTP v0.1 — MAINTAINER EVIDENCE (6 DECEMBER 2026)
 Scenario                 Full body bytes   Hash reuse    State offer
 Stable repeated package        2,132,272      270,433        271,156
 Mixed stale/incompatible       2,132,113    1,600,183        804,177
-Cold valid burst               2,132,176    1,068,316      1,070,878
+Cold valid burst               2,132,176    1,068,316    1,070,878
 
 Counts are request and reply application JSON bytes, not total packets. The mixed trace used 49.7% fewer application bytes with preflight versus hash reuse; median loopback time was 687.5 ms versus 664.8 ms. Cold valid burst: 773.0 ms versus 575.9 ms. The trace replayed logical arrival order and host-owned expiry, not measured remote network impairment. Correctly rejected bytes were avoided; receiving policy was the same across all arms.
 
@@ -27,3 +27,174 @@ In the bandwidth-constrained mixed trace, the offer profile reduced time by 24.0
 Private raw observation SHA-256:
 - Delay only: db1089043fe56cad335c41777c5e35bf644b9ed4c6d2c295fc5a03634db0adfe
 - Delay and 5 Mbit/s: e26327f252af07a39b3d667f7f20a2f377bdd3a54a86517753ad71f2cafa5d82
+
+---
+
+JUSTTP v0.2 — IMPLEMENTATION AND INTEROPERABILITY EVIDENCE UPDATE
+(19 DECEMBER 2026)
+
+Implementation basis: nsolland/justtp main
+9f1012d181af6e25669a34f6068280e1acd78e66.
+
+A. PR #4 — signed receiver observation (merged 2026-12-18)
+
+PR #4, “Require trusted signed receiver observations,” merged into main at
+0e3ca82180613fe59d2fdacae1b504496ee2f643. Each receiver observation is signed
+with a named receiver identity/key and verified only against an explicit
+ReceiverTrustStore. Tampered observations and unregistered receiver identities
+are rejected. An unsigned or self-asserted collector_independent flag no longer
+qualifies an observation by itself.
+
+Implementation verification reported for the merged change: 64 tests total,
+43 passed and 21 native tests skipped because the Rust binaries were not
+built; Python compile checks passed. This is a reference implementation and
+test result, not a production deployment.
+
+B. PR #5 — runnable HTTP surface (merged 2026-12-18)
+
+PR #5, “Add runnable JustTP HTTP surface with persistent replay,” merged into
+main at 9f1012d181af6e25669a34f6068280e1acd78e66. The stdlib-only surface
+provides POST /oauth/token for RFC 7523 JWT-bearer WAG exchange and RFC 8693
+dispatch, POST /justtp/accept for the legacy envelope plus separate auth frame
+and signed receiver receipt, reconnect, discovery and health endpoints.
+
+The wiring is fail-closed: in-memory replay/state is refused for this surface;
+authorization-server and receiver replay use persistent SQLite state, as does
+receiver session/sequence state. Non-loopback binds require TLS. A receipt
+binds the preregistered receiver_id and receipt_kid, and verification uses
+only an out-of-band pinned receiver identity.
+
+Implementation documentation reports 69 tests in total, with 21 native tests
+skipped until their Rust binaries are built. The five HTTP tests run over a
+real loopback socket and cover exchange plus consequence acceptance,
+preregistered receipt verification and rejection, WAG/envelope replay, restart
+survival of replay and sequence state, strict parsing and wiring refusals.
+
+Not a production deployment claim: key custody, mandate/permit lookups, TLS
+termination, supervision and rate limiting remain operator-owned. The bundled
+keys and test servers are synthetic/test material, not real production keys.
+
+C. Independent-operator exchanges (2026-12-18)
+
+NTI / Abisheak P. The operators exchanged vectors in both directions. REHT ran
+Abisheak's reciprocal bundle with 31/31 cases matching the expected verdicts
+and exit codes; the regenerated results file was byte-identical to the supplied
+results file, and the bundle manifest checked 47/47. Abisheak's own run of
+REHT's six vectors against NTI conformance tooling was 4/6 exact. The two
+non-exact cases were structural, not hidden: replayed jti and stolen bearer
+are rejected by REHT before a receipt is minted, so an arrival-only receipt
+verifier has no receipt to judge. In the separate gate-signed mutated-effect
+sub-case, NTI returned PASS because its profile carried no expected payload
+hash; that is NTI issue #161. REHT's separate receipt-binding rule addresses
+the analogous gap in REHT's composition by requiring exact equality between
+the authorized effect digest and the observed payload hash. It does not
+modify NTI and does not close issue #161 upstream. On 19 December the
+operators agreed to address NTI revision 2 first and to use an
+authorizer-bound expected-digest approach in a future joint vector/extension;
+at this publication date no joint vector draft or extension text had been
+received, so that agreement is not implementation evidence.
+
+Limit: the 31/31 reciprocal run used the author's vectors and the author's
+verifier. It establishes consistency between those artifacts, not an
+independent implementation written from the specification alone. The eight
+thread receipts in that bundle are NTI-side artifacts, not output from the
+JustTP implementation.
+
+ASIN-HHC / Dennis M. Christie. Dennis ran REHT's six vectors against the
+ASIN-HHC production receipt layer with 6/6 outcomes as expected, including
+NOT_APPLICABLE where ASIN-HHC does not authenticate the actor. REHT then ran
+Dennis's eight reciprocal vectors: six matched the expected outcomes and two
+were initially NOT_APPLICABLE because REHT lacked ASNB packet replay and
+per-sender sequence/previous-packet linkage. That initial reciprocal run
+evaluated data contained in the fixture itself; REHT did not fetch or execute
+the referenced external packets or cold-check code in that run. The later
+receiver work below separately fetched the four public case-810 packets as
+data and replayed them with REHT-written code.
+
+Live receiver exchange, REHT as sender. REHT operated a synthetic-key sender
+against Dennis's independently operated receiver. The valid chain passed;
+a mutated effect was rejected for digest mismatch; an authorized retry passed;
+a byte-identical replay was absorbed as a duplicate with no second delivery;
+pending settlement was recorded separately as PENDING_MANUAL_REVIEW. An
+isolated rerun then produced a receiver rejection for a sealed claim with zero
+arrivals. Dennis reported that his receiver log matched REHT's results entry
+for entry.
+
+Live receiver exchange, REHT as receiver. REHT deployed a separate public
+reciprocal receiver at https://receiver.reht.dev. REHT implemented ASNB/3
+packet replay and per-sender seq/prev linkage from the published specification
+and reproduced the public case-810 packets as data: the replay verdict was
+FAIL solely because one builder result hash did not recompute, while the other
+packets and both declared heads checked as recorded. Dennis verified the
+signed case-810 receipt and reported that the live /v1/identity response
+matched the identity pinned out of band.
+
+Limits for the live exchanges: synthetic keys, an unkeyed ASNB/3 seal, a
+declared sender that is not authenticated by that seal, manual-review
+settlement semantics and verdict semantics only. They are not production
+operation, real-key deployment or proof that a represented action was
+legitimate in the world. The public reciprocal receiver is a separate ASNB/3
+receiver, not the JustTP HTTP reference surface.
+
+D. RFC 10092 qualification (analysis, 19 December 2026)
+
+REHT qualified RFC 10092 as cross-domain transport under the REHT profile.
+Conclusion: adopt the standard for transport and chaining; do not build a
+competing transport. The profile requires mandatory effect_digest and
+permit_id claims, verbatim-or-refuse transcription, single-use grants,
+single-audience grants as a MUST, preservation of the nested actor chain and
+a final-receiver rule to resolve the permit and compare the attempted effect
+digest before execution or acceptance.
+
+This is analysis, not implementation evidence. Current JustTP implements the
+RFC 7523 and RFC 8693 halves inside one authorization server under a stricter
+profile. Two-authorization-server chaining is not yet implemented or verified,
+and the current code flattens the actor chain to {iss, sub}. Qualified
+cross-domain effect today: zero.
+
+E. What this evidence does not establish
+
+- No production JustTP deployment is claimed.
+- No real production keys, HSM custody, production TLS termination or
+  production supervision are evidenced here.
+- Independent-operator evidence is bounded to the vectors, implementations,
+  synthetic keys and receiver exchanges described above.
+- A receipt proves acceptance under a profile; it does not by itself prove
+  execution, correctness, legitimate authorization or goal attainment.
+- The RFC 10092 profile conclusion is a requirement for future cross-domain
+  work, not a current interoperability result.
+
+F. Related REHT work — boundaries, not JustTP evidence
+
+Receipt-to-effect binding. REHT also maintains a separate receipt-binding
+composition in its authorization stack: an upstream receipt verdict can
+remain PASS only when the observed payload hash exactly equals the
+authorized effect digest; a missing or malformed expected or observed digest
+is INCONCLUSIVE and a mismatch is FAIL. This composition was merged and
+test-verified separately from nsolland/justtp. It supports the same boundary
+rule, but it is not shipped as part of the JustTP implementation basis above
+and must not be cited as an independently reproducible JustTP test result
+from this folder.
+
+Economic-instrument hardening. REHT's separate TraXin economic-instrument
+boundary was hardened on 19 December with persistent replay consumption,
+signed requests, key windows/revocation, role separation, a Merkle
+transparency log and an independent verifier process. Those results concern
+economic receipts and settlement in that separate boundary, with simulated
+settlement only. They do not make a JustTP receipt a settlement, do not
+deploy a TraXin HTTP service or mTLS certificates, and do not involve real
+money, a payment rail, custody or a legal wrapper. Transparency inclusion
+proves commitment to a comparable history; it does not prove that a
+receipt's claim about the world is true.
+
+PAP adapter. The JustTP/PAP adapter is a plan dated 19 December 2026. No
+adapter implementation, PAP vectors, live pilot, design-partner acceptance
+or upstream adoption had occurred at this publication date. Qualified PAP
+adapter effect: zero.
+
+MCP evidence profile. A separate REHT evidence profile for MCP completed a
+phase-1 implementation and tests elsewhere on 19 December 2026. It shares
+mechanisms with this evidence core but is a different profile for MCP tool
+calls. It was not production-activated with separated production trust
+domains and had not been run by an independent operator against a live
+profile. Its results are not JustTP conformance evidence.

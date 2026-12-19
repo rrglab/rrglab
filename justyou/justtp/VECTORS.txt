@@ -1,6 +1,11 @@
-JUSTTP v0.1 — CONFORMANCE CASES
+JUSTTP v0.2 — CONFORMANCE CASES
 
-These are implementation-neutral cases, not an executable test suite or certification. On failures, assert that accepted state and the verified cache remain unchanged.
+These are implementation-neutral cases, not an executable test suite or
+certification. Executable tests live in nsolland/justtp. On failures, assert
+that accepted state and the verified cache remain unchanged, and that no
+consequence receipt is issued for a rejected attempt.
+
+STATE-OFFER CASES (carried forward from v0.1)
 
 1. Fresh offer, content missing: request body with one-use lease; no state update.
 2. Fresh offer, exact verified digest cached: no body needed; apply normal revision checks.
@@ -13,4 +18,84 @@ These are implementation-neutral cases, not an executable test suite or certific
 9. Newer full snapshot may supersede an older waiting full snapshot. Ordered deltas are not eligible.
 10. Receiving a body or acknowledging it never authorizes activation.
 
-Restart persistence, interoperable independent implementations and adverse WAN behavior require separate qualification.
+WAG, PERMIT AND RECEIVER CASES (v0.2)
+
+11. Consequence envelope with a valid WAG/access token but no Execution
+    Permit: reject. A token alone never authorizes a consequence.
+12. Valid WAG, valid single-use permit and exact effect digest: the receiver
+    may accept and issue a signed receipt. Acceptance alone is not PASS.
+13. Attempted effect digest differs from the permit digest: reject before
+    acceptance, receipt issuance or permit consumption for that attempt. A
+    separately authorized retry with the exact digest may pass.
+14. Replayed WAG jti, replayed envelope or reused single-use permit: reject.
+    The result must be the same after a restart when the profile requires
+    persistent SQLite replay state.
+15. Stolen bearer token presented without the bound session key/proof:
+    reject.
+16. Scope or resource escalation, wrong audience, wrong tenant, unregistered
+    signing key, or token-header key material supplied through jwk, jku, x5u
+    or x5c: reject.
+17. Revoked workload, mandate, session, token or permit at exchange,
+    acceptance or reconnect: reject. Reconnect with a different identity or
+    session key, or with a non-monotonic sequence: reject.
+18. Receiver observation with a tampered body, a self-supplied key or an
+    unregistered receiver identity: reject the observation; it cannot produce
+    PASS. Verification is only against the explicit ReceiverTrustStore.
+19. Missing observation, or observation collected only by the application
+    path: INCONCLUSIVE, never PASS. A signed independence flag alone does not
+    prove an independent operator.
+20. Trusted observation with zero arrivals and an open/unsealed state:
+    INCONCLUSIVE. The same observation sealed as complete with zero arrivals:
+    FAIL.
+21. Trusted signed observation whose signed content represents collection
+    as independent, with at least one arrival and observed payload hash
+    exactly equal to the authorized effect digest, together with a valid
+    signed receipt: PASS. Any payload-hash mismatch: FAIL. The signed
+    independence representation satisfies this profile input; it is not, by
+    itself, proof of an independent operator.
+
+HTTP REFERENCE-SURFACE CASES (v0.2)
+
+22. RFC 7523 exchange and consequence acceptance over HTTP succeed only with
+    the separate auth frame and permit; auth=null is not available for a
+    consequence envelope.
+23. A signed receipt verified against a different preregistered receiver_id,
+    receipt_kid or public key: reject. A key merely presented by the server
+    does not qualify the receipt.
+24. WAG, envelope, permit and receiver sequence state survive restart over
+    the same persistent SQLite stores; replay after restart is rejected.
+25. Server wiring that attempts to use in-memory replay/state for the HTTP
+    surface, or plain HTTP on a non-loopback bind: refuse to start. Non-
+    loopback requires TLS.
+26. Duplicate JSON/form members, unexpected keys, wrong content type or an
+    oversized body: reject without changing accepted state.
+
+RFC 10092 PROFILE CASES (requirements for a future cross-domain deployment)
+
+27. A hop removes, renames or changes the claims
+    https://reht.dev/claims/effect_digest or
+    https://reht.dev/claims/permit_id: the next authorization server must
+    refuse the exchange or issuance. Verbatim transcription is required;
+    attenuation may narrow scope/resource only.
+28. A grant presented to more than one audience, or a consequence grant
+    reused after first use: reject. Single-audience and single-use are MUSTs
+    under the REHT profile.
+29. Actor information is carried across more than one hop: preserve the
+    nested RFC 8693 act chain. A flattened actor record is not sufficient
+    evidence of the full chain.
+30. At the final receiver, resolve the permit out of band and compare the
+    attempted effect digest before execution or acceptance. Mismatch:
+    reject and do not execute. Match alone does not prove execution; verdicts
+    still require the receipt and observation rules above.
+
+Cases 27–30 state REHT profile conformance requirements for RFC 10092. They
+must not be cited as evidence that current JustTP two-authorization-server
+chaining has been implemented or independently verified; it has not.
+
+Restart persistence for the state-offer profile outside the HTTP surface,
+interoperable independent implementations of every case and adverse WAN
+behavior require separate qualification.
+
+The planned PAP adapter has no JustTP conformance cases yet. The separate
+MCP evidence profile has its own six phase-1 vectors. Neither set is included
+in, or passed by, cases 1–30 above.
