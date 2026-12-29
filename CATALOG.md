@@ -2,11 +2,11 @@
 
 [Organization profile](https://github.com/rrglab) · [Agent quick start](AGENTS.md) · [Machine-readable catalogue](projects.json)
 
-This catalogue covers 42 project entries; the 43rd public repository is this profile/catalogue itself. See [reproducible start paths and catalogue checks](VERIFY.md).
+This catalogue covers 45 project entries; the 46th public repository is this profile/catalogue itself. The machine-readable catalogue (projects.json) covers the 42 entries that have a pinned release. See [reproducible start paths and catalogue checks](VERIFY.md).
 
 Each project has a human start on the default branch, an agent guide, and a versioned artifact when available. **Start** is documentation on main. **Release** is a pinned piece of source or the canonical signed reference. For exact behavior, read the start guide at the release revision rather than assuming it matches main. Use local synthetic examples before any optional live action.
 
-Five historical artifacts have no agent guide at the release commit: Agent Harness, HEIMEL, Idea Factory, Site Release Check and UI/UX Verifier. The **Agent guide** links still give current orientation; **Release start** links identify documents in the released tree, not commands guaranteed to check out that tree. Prefer [the pinned quick checks](VERIFY.md) where offered. Historical tags were not moved.
+Five historical artifacts have no agent guide at the release commit: Agent Harness, HEIMEL, Idea Factory, Site Release Check and UI/UX Verifier. The **Agent guide** links still give current orientation; **Release start** links identify documents in the released tree, not commands guaranteed to check out that tree. Prefer [the pinned quick checks](VERIFY.md) where offered. Historical tags were not moved. Genesis, Intelligence Lifecycle and Empirical Validation Center are catalogued below without an agent guide or a pinned release; for them the Start link on main is the current orientation, and they are not yet in the machine-readable catalogue.
 
 ## Authority and conformance
 
@@ -50,6 +50,12 @@ Measure observed behavior and verify receipts, tests or web releases.
 
 - **[No IT Phone Home](https://github.com/rrglab/no-it-phone-home)** · [Start](https://github.com/rrglab/no-it-phone-home/blob/main/README.md) · [Agent guide](https://github.com/rrglab/no-it-phone-home/blob/main/AGENTS.md) · [v0.1.0](https://github.com/rrglab/no-it-phone-home/releases/tag/v0.1.0) · [release start](https://github.com/rrglab/no-it-phone-home/blob/82e040404416768b02c7fa5f49f424fa57667f1a/README.md) · MIT · prototype
   Render default-deny egress policy and evaluate example flows offline. Start with offline render/evaluate. Live enforcement is unverified; applying rules can break connectivity. Do not use the install/remove paths in a quick start or apply firewall changes on an occupied machine.
+
+- **[Intelligence Lifecycle](https://github.com/rrglab/intelligence-lifecycle)** · [Start](https://github.com/rrglab/intelligence-lifecycle/blob/main/README.md) · Apache-2.0 · no pinned release
+  Experimental framework for qualifying complete AI delivery configurations, not only models. No agent guide or pinned release yet; read main as the current state, not a qualified release.
+
+- **[Empirical Validation Center](https://github.com/rrglab/empirical-validation-center)** · [Start](https://github.com/rrglab/empirical-validation-center/blob/main/README.md) · MIT · no pinned release
+  Executable prototype for evidence-first outcome validation. No agent guide or pinned release yet; read main as the current state, not a qualified release.
 
 ## Agent execution and continuity
 
@@ -138,6 +144,9 @@ Record evidence and reconcile costs without turning assertions into proof.
 
 - **[Personal Data Vault](https://github.com/rrglab/personal-data-vault)** · [Start](https://github.com/rrglab/personal-data-vault/blob/main/README.md) · [Agent guide](https://github.com/rrglab/personal-data-vault/blob/main/AGENTS.md) · [v0.1.0](https://github.com/rrglab/personal-data-vault/releases/tag/v0.1.0) · [release start](https://github.com/rrglab/personal-data-vault/blob/937de0ef86a9b9186ef277ea27b4f37c644c4049/README.md) · MIT · prototype
   Prototype for encrypted, compartmentalized in-memory JSON. Not durable storage or a production secret manager. Do not migrate existing encrypted data.
+
+- **[Genesis](https://github.com/rrglab/genesis)** · [Start](https://github.com/rrglab/genesis/blob/main/README.md) · Apache-2.0 · no pinned release
+  AI-assisted development provenance; document human decisions, tools and verification in a checkable artifact record. No agent guide or pinned release yet; read main as the current state, not a qualified release.
 
 ## Applied and experimental tools
 

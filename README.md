@@ -1,4 +1,4 @@
-<a href="https://reht.dev/"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/reht-profile-banner.svg" alt="REHT Research Group — Your Imagination, Realized." width="100%"/></a>
+<a href="https://reht.dev/"><img src="https://raw.githubusercontent.com/rrglab/rrglab/main/assets/reht-profile-banner.svg" alt="REHT Research Group: turn recurring AI expenditure into verified, reusable competence." width="100%"/></a>
 
 # REHT Research Group
 
