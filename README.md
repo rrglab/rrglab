@@ -6,6 +6,12 @@ We research and build systems that turn intelligence into reusable capability. O
 
 [Website](https://reht.dev/) · [Public projects](https://github.com/rrglab/rrglab/blob/main/CATALOG.md) · [Agent guide](https://github.com/rrglab/rrglab/blob/main/AGENTS.md) · [Machine-readable catalogue](https://github.com/rrglab/rrglab/blob/main/projects.json) · [Verification guide](https://github.com/rrglab/rrglab/blob/main/VERIFY.md)
 
+## Open-source contributions
+
+**29 December 2026 — Contribution acknowledged by Nous Research.** A maintainer of Hermes Agent has carried forward both parts of RRGlab’s earlier Telegram proxy-integrity contribution in two upstream pull requests, with RRGlab credited as co-author in the corresponding commits. The changes concern reliable use of the configured proxy and failure rather than unintended direct sending. Both pull requests were open at the time of publication; they are not yet merged or released.
+
+[Upstream PR #179030](https://github.com/NousResearch/hermes-agent/pull/179030) · [Upstream PR #179414](https://github.com/NousResearch/hermes-agent/pull/179414) · [Maintainer acknowledgement](https://github.com/NousResearch/hermes-agent/pull/163779#issuecomment-8201466632)
+
 ## Start with your need
 
 - **Explore:** [Try Oracle in your browser](https://rrglab.github.io/oracle-simulator/) · [Browse demonstrations](#explore-the-work)
